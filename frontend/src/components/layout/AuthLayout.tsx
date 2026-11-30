@@ -1,5 +1,15 @@
-import { Box, Container, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Box, Container } from "@mui/material";
+import { BrandLogo } from "../common/BrandLogo";
+import { colors } from "../../theme/theme";
+
+// Same dotted navy band as the landing page's closing section, so the step
+// from 「アカウントを作る」 to this form looks like one site.
+const dottedNavy = {
+  bgcolor: colors.navy,
+  backgroundImage:
+    "radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1.2px, transparent 1.4px)",
+  backgroundSize: "18px 18px",
+};
 
 export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
   <Box
@@ -13,43 +23,38 @@ export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
     <Box
       component="header"
       sx={{
+        bgcolor: "background.paper",
         borderBottom: "1px solid",
-        borderColor: "#CFC6B8",
+        borderColor: "divider",
         px: { xs: 2, sm: 3 },
         height: 64,
         display: "flex",
         alignItems: "center",
       }}
     >
-      <Typography
-        component={Link}
-        to="/dashboard"
-        sx={{
-          display: "inline-flex",
-          alignItems: "center",
-          minHeight: 44,
-          fontWeight: 700,
-          fontSize: "1.05rem",
-          letterSpacing: "0.04em",
-          color: "text.primary",
-          textDecoration: "none",
-          borderRadius: 1,
-        }}
-      >
-        Nipporia AI Academy
-      </Typography>
+      <BrandLogo to="/dashboard" />
     </Box>
 
     <Box
       component="main"
       sx={{
         flex: 1,
-        display: "flex",
-        alignItems: { xs: "flex-start", sm: "center" },
+        position: "relative",
         py: { xs: 3, sm: 6 },
       }}
     >
-      <Container maxWidth="sm" sx={{ px: { xs: 2, sm: 3 } }}>
+      <Box
+        aria-hidden="true"
+        sx={{
+          ...dottedNavy,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: { xs: 140, sm: 220 },
+        }}
+      />
+      <Container maxWidth="sm" sx={{ position: "relative", px: { xs: 2, sm: 3 } }}>
         {children}
       </Container>
     </Box>

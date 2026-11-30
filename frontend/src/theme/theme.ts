@@ -1,30 +1,44 @@
 import { alpha, createTheme, responsiveFontSizes } from '@mui/material/styles';
 
-// Colors from the course landing page (marketing/course1).
+// Colors from the course landing page (landing/claude-code, the "designmark" design).
+// Navy is the brand colour, yellow is for highlights on navy or as a soft tint,
+// and orange-red (cta) is kept for the main action buttons.
 export const colors = {
-  paper: '#F4F1EB',
-  card: '#FFFDF9',
-  ink: '#23211D',
-  muted: '#5F5B54',
-  line: '#E3DDD2',
-  lineStrong: '#CFC6B8',
-  accent: '#AE4A24',
-  accentHover: '#8F3B1B',
-  accentSoft: '#F8E6DD',
-  blue: '#3C5A80',
-  blueHover: '#2F4766',
-  success: '#3F6B4A',
-  successSoft: '#E4EEE3',
-  error: '#A23B2E',
-  errorSoft: '#F6E1DC',
+  paper: '#F4F6FB',
+  card: '#FFFFFF',
+  ink: '#1C2033',
+  body: '#343A4F',
+  muted: '#5A6178',
+  line: '#E2E6F0',
+  lineStrong: '#CBD2E3',
+  navy: '#1A2659',
+  navyDark: '#111A42',
+  yellow: '#FFD43B',
+  yellowSoft: '#FFF6D6',
+  cta: '#CC3D0A',
+  ctaHover: '#A9320A',
+  ctaEdge: '#8A2905',
+  // Brand accents used across components (selected states, icons, borders).
+  accent: '#1A2659',
+  accentHover: '#24336F',
+  accentSoft: '#FFF6D6',
+  blue: '#2456D6',
+  blueHover: '#1B43AC',
+  success: '#2F6B45',
+  successSoft: '#E3F1E7',
+  error: '#B3261E',
+  errorSoft: '#FBE4E1',
   warning: '#8A5A12',
-  warningSoft: '#F6ECD7',
-  info: '#3C5A80',
-  infoSoft: '#E3E9F1',
+  warningSoft: '#FFF1D2',
+  info: '#2456D6',
+  infoSoft: '#E6EEFC',
 } as const;
 
 export const fontFamily =
-  '"Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+  '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
+
+// Latin display font for the logo and big numbers, as on the landing page.
+export const brandFontFamily = `"Montserrat", ${fontFamily}`;
 
 const focusRing = {
   outline: `3px solid ${colors.blue}`,
@@ -35,9 +49,9 @@ export const theme = responsiveFontSizes(
   createTheme({
     palette: {
       primary: {
-        main: colors.accent,
-        dark: colors.accentHover,
-        light: colors.accentSoft,
+        main: colors.navy,
+        dark: colors.navyDark,
+        light: colors.yellowSoft,
         contrastText: '#FFFFFF',
       },
       secondary: {
@@ -88,7 +102,7 @@ export const theme = responsiveFontSizes(
         styleOverrides: {
           body: {
             backgroundColor: colors.paper,
-            color: colors.ink,
+            color: colors.body,
             fontFeatureSettings: '"palt"',
             letterSpacing: '0.02em',
             lineHeight: 1.75,
@@ -115,22 +129,27 @@ export const theme = responsiveFontSizes(
           },
           sizeSmall: { minHeight: 36, paddingLeft: 14, paddingRight: 14 },
           sizeLarge: { minHeight: 52, paddingLeft: 26, paddingRight: 26, fontSize: '1rem' },
+          // Main actions use the landing page's orange-red button with its darker bottom edge.
           containedPrimary: {
-            backgroundColor: colors.accent,
-            '&:hover': { backgroundColor: colors.accentHover, boxShadow: 'none' },
+            backgroundColor: colors.cta,
+            boxShadow: `0 3px 0 ${colors.ctaEdge}`,
+            '&:hover': { backgroundColor: colors.ctaHover, boxShadow: `0 3px 0 ${colors.ctaEdge}` },
+            '&:active': { boxShadow: `0 1px 0 ${colors.ctaEdge}`, transform: 'translateY(2px)' },
+            '&.Mui-disabled': { boxShadow: 'none' },
           },
           outlined: {
             borderColor: colors.lineStrong,
             backgroundColor: colors.card,
           },
           outlinedPrimary: {
-            borderColor: colors.accent,
-            color: colors.accentHover,
-            '&:hover': { backgroundColor: colors.accentSoft, borderColor: colors.accentHover },
+            borderColor: colors.navy,
+            borderWidth: 2,
+            color: colors.navy,
+            '&:hover': { backgroundColor: colors.paper, borderColor: colors.navy, borderWidth: 2 },
           },
           textPrimary: {
-            color: colors.accentHover,
-            '&:hover': { backgroundColor: colors.accentSoft },
+            color: colors.navy,
+            '&:hover': { backgroundColor: colors.paper },
           },
         },
       },
@@ -163,9 +182,9 @@ export const theme = responsiveFontSizes(
         defaultProps: { elevation: 0, color: 'inherit' },
         styleOverrides: {
           root: {
-            backgroundColor: colors.paper,
+            backgroundColor: colors.card,
             color: colors.ink,
-            borderBottom: `1px solid ${colors.lineStrong}`,
+            borderBottom: `1px solid ${colors.line}`,
             boxShadow: 'none',
           },
         },
@@ -175,7 +194,7 @@ export const theme = responsiveFontSizes(
           paper: {
             borderRadius: 14,
             border: `1px solid ${colors.line}`,
-            boxShadow: '0 18px 40px -24px rgba(60,40,20,.35)',
+            boxShadow: '0 18px 40px -24px rgba(26,38,89,.30)',
           },
         },
       },
@@ -183,7 +202,7 @@ export const theme = responsiveFontSizes(
         styleOverrides: {
           paper: {
             border: `1px solid ${colors.line}`,
-            boxShadow: '0 12px 28px -18px rgba(60,40,20,.35)',
+            boxShadow: '0 12px 28px -18px rgba(26,38,89,.30)',
           },
         },
       },
@@ -191,7 +210,7 @@ export const theme = responsiveFontSizes(
         styleOverrides: {
           paper: {
             border: `1px solid ${colors.line}`,
-            boxShadow: '0 12px 28px -18px rgba(60,40,20,.35)',
+            boxShadow: '0 12px 28px -18px rgba(26,38,89,.30)',
           },
         },
       },
@@ -238,7 +257,7 @@ export const theme = responsiveFontSizes(
             backgroundColor: colors.card,
             '& .MuiOutlinedInput-notchedOutline': { borderColor: colors.lineStrong },
             '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: colors.muted },
-            '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: colors.accent, borderWidth: 2 },
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: colors.navy, borderWidth: 2 },
           },
         },
       },
@@ -246,7 +265,7 @@ export const theme = responsiveFontSizes(
         styleOverrides: {
           root: {
             '& .MuiFormLabel-asterisk': { color: colors.error },
-            '&.Mui-focused': { color: colors.accentHover },
+            '&.Mui-focused': { color: colors.navy },
           },
         },
       },
@@ -256,14 +275,14 @@ export const theme = responsiveFontSizes(
             textTransform: 'none',
             fontWeight: 700,
             minHeight: 48,
-            '&.Mui-selected': { color: colors.accentHover },
+            '&.Mui-selected': { color: colors.navy },
             '&.Mui-focusVisible': focusRing,
           },
         },
       },
       MuiTabs: {
         styleOverrides: {
-          indicator: { backgroundColor: colors.accent, height: 3 },
+          indicator: { backgroundColor: colors.navy, height: 3 },
         },
       },
       MuiLinearProgress: {
@@ -286,7 +305,7 @@ export const theme = responsiveFontSizes(
       },
       MuiAvatar: {
         styleOverrides: {
-          colorDefault: { backgroundColor: colors.accentSoft, color: colors.accentHover, fontWeight: 700 },
+          colorDefault: { backgroundColor: colors.yellowSoft, color: colors.navy, fontWeight: 700 },
         },
       },
       MuiListItemButton: {

@@ -125,11 +125,11 @@ export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
         sx={{
           position: "relative",
           paddingTop: "56.25%",
-          bgcolor: "#23211D",
+          bgcolor: "#11183A",
           borderRadius: "12px",
           border: "1px solid",
           borderColor: "divider",
-          boxShadow: "0 18px 40px -24px rgba(60,40,20,.35)",
+          boxShadow: "0 18px 40px -24px rgba(26,38,89,.30)",
           overflow: "hidden",
           userSelect: "none",
           WebkitUserSelect: "none",

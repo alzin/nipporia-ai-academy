@@ -153,8 +153,8 @@ export const SlideRenderer: React.FC<SlideComponentProps> = (props) => {
             <Paper
               sx={{
                 p: 2,
-                bgcolor: "#23211D",
-                color: "#FFFDF9",
+                bgcolor: "#11183A",
+                color: "#FFFFFF",
                 fontFamily: "monospace",
                 overflow: "auto",
                 maxHeight: "60vh",

@@ -53,8 +53,8 @@ interface AnalyticsData {
   engagement: Array<{ day: string; lessons: number; posts: number }>;
 }
 
-const CHART_ACCENT = '#AE4A24';
-const CHART_BLUE = '#3C5A80';
+const CHART_ACCENT = '#CC3D0A';
+const CHART_BLUE = '#1A2659';
 
 const formatYen = (value: number) => `¥${value.toLocaleString('ja-JP')}`;
 

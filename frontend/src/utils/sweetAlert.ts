@@ -21,7 +21,7 @@ export const useSweetAlert = () => {
       text: options.text || '',
       icon: options.icon || 'info',
       confirmButtonText: options.confirmButtonText || 'OK',
-      confirmButtonColor: options.confirmButtonColor || '#AE4A24',
+      confirmButtonColor: options.confirmButtonColor || '#CC3D0A',
       customClass: {
         popup: 'sweet-alert-popup',
         title: 'sweet-alert-title',
@@ -40,8 +40,8 @@ export const useSweetAlert = () => {
       showCancelButton: true,
       confirmButtonText: options.confirmButtonText || 'はい',
       cancelButtonText: options.cancelButtonText || 'キャンセル',
-      confirmButtonColor: options.confirmButtonColor || '#AE4A24',
-      cancelButtonColor: options.cancelButtonColor || '#5F5B54',
+      confirmButtonColor: options.confirmButtonColor || '#CC3D0A',
+      cancelButtonColor: options.cancelButtonColor || '#5A6178',
       customClass: {
         popup: 'sweet-alert-popup',
         title: 'sweet-alert-title',

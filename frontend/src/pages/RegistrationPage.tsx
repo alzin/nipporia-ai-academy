@@ -14,7 +14,7 @@ import {
   Checkbox,
   Link,
 } from "@mui/material";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { CheckCircleOutline, Visibility, VisibilityOff } from "@mui/icons-material";
 
 import { GoogleSignInButton, PasswordStrengthMeter, StepIndicator } from "../components/auth";
 import { FormInput } from "../components/ui/FormInput";
@@ -28,6 +28,9 @@ const PLAN_LABELS: Record<string, string> = {
 };
 
 const toggleSx = { width: 44, height: 44 };
+
+// Short reassurances under the form, in the landing page's wording.
+const REASSURANCES = ["登録は無料です", "プランは登録のあとで選べます", "いつでも解約できます"];
 
 export const RegistrationPage: React.FC = () => {
   const {
@@ -225,6 +228,24 @@ export const RegistrationPage: React.FC = () => {
           </Box>
         </CardContent>
       </Card>
+      {!planLabel && (
+        <Stack
+          component="ul"
+          direction={{ xs: "column", sm: "row" }}
+          spacing={{ xs: 1, sm: 3 }}
+          justifyContent="center"
+          sx={{ listStyle: "none", p: 0, m: 0, mt: 3 }}
+        >
+          {REASSURANCES.map((text) => (
+            <Stack component="li" key={text} direction="row" spacing={0.75} alignItems="center">
+              <CheckCircleOutline aria-hidden sx={{ fontSize: 20, color: "primary.main" }} />
+              <Typography variant="body2" sx={{ fontWeight: 700, color: "text.primary" }}>
+                {text}
+              </Typography>
+            </Stack>
+          ))}
+        </Stack>
+      )}
     </AuthLayout>
   );
 };

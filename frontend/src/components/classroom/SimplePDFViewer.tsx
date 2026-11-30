@@ -357,7 +357,7 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                         p: 1,
                         borderRadius: 999,
                         bgcolor: 'background.paper',
-                        boxShadow: '0 12px 28px -18px rgba(60,40,20,.35)',
+                        boxShadow: '0 12px 28px -18px rgba(26,38,89,.30)',
                     }}
                 >
                     <Stack direction="row" spacing={1}>

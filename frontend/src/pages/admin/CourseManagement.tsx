@@ -426,7 +426,7 @@ export const CourseManagement: React.FC = () => {
                   <Box
                     sx={{
                       height: 120,
-                      bgcolor: "#F8E6DD",
+                      bgcolor: "#FFF6D6",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",

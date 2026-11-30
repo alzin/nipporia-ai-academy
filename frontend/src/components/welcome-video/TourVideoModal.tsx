@@ -50,7 +50,7 @@ const YouTubePlayer: React.FC<{
         height: height,
         borderRadius: '12px',
         overflow: 'hidden',
-        bgcolor: '#23211D',
+        bgcolor: '#11183A',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
@@ -81,7 +81,7 @@ const S3VideoPlayer: React.FC<{ videoUrl: string }> = ({ videoUrl }) => {
         width: '100%',
         borderRadius: '12px',
         overflow: 'hidden',
-        bgcolor: '#23211D'
+        bgcolor: '#11183A'
       }}
     >
       <video

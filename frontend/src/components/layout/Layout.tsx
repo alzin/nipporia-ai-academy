@@ -8,7 +8,6 @@ import {
   Button,
   Toolbar,
   IconButton,
-  Typography,
   Menu,
   MenuItem,
   Drawer,
@@ -41,6 +40,7 @@ import {
   hideTourModal,
 } from '../../store/slices/videoSlice';
 import { TourVideoModal } from '../welcome-video/TourVideoModal';
+import { BrandLogo } from '../common/BrandLogo';
 
 export const BRAND_NAME = 'Nipporia AI Academy';
 
@@ -121,7 +121,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const drawer = (
     <Box component="nav" aria-label="メインメニュー" sx={{ width: 260 }}>
       <Toolbar sx={{ minHeight: { xs: 64 } }}>
-        <Typography sx={{ fontWeight: 700, letterSpacing: '0.04em' }}>{BRAND_NAME}</Typography>
+        <BrandLogo />
       </Toolbar>
       <Divider />
       <List>
@@ -182,24 +182,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </IconButton>
           )}
 
-          <Typography
-            component={Link}
-            to="/dashboard"
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              minHeight: 44,
-              fontWeight: 700,
-              fontSize: isMobile ? '0.95rem' : '1.1rem',
-              letterSpacing: '0.04em',
-              color: 'text.primary',
-              textDecoration: 'none',
-              whiteSpace: 'nowrap',
-              borderRadius: 1,
-            }}
-          >
-            {BRAND_NAME}
-          </Typography>
+          <BrandLogo to="/dashboard" compact />
 
           {!isMobile && (
             <Stack

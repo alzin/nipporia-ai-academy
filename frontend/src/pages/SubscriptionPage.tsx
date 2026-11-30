@@ -27,7 +27,8 @@ import {
   PlanType,
 } from "../utils/planStorage";
 import { useSweetAlert } from "../utils/sweetAlert";
-import { colors } from "../theme/theme";
+import { brandFontFamily, colors } from "../theme/theme";
+import { BrandLogo } from "../components/common/BrandLogo";
 import {
   PLANS,
   PLAN_FEATURES,
@@ -246,8 +247,8 @@ export const SubscriptionPage: React.FC = () => {
       <Box
         component="header"
         sx={{
-          bgcolor: "background.default",
-          borderBottom: `1px solid ${colors.lineStrong}`,
+          bgcolor: "background.paper",
+          borderBottom: `1px solid ${colors.line}`,
         }}
       >
         <Container
@@ -260,22 +261,7 @@ export const SubscriptionPage: React.FC = () => {
             gap: 2,
           }}
         >
-          <Box
-            component={RouterLink}
-            to="/dashboard"
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              minHeight: 44,
-              fontWeight: 700,
-              letterSpacing: "0.04em",
-              color: "text.primary",
-              textDecoration: "none",
-              borderRadius: 1,
-            }}
-          >
-            Nipporia AI Academy
-          </Box>
+          <BrandLogo to="/dashboard" compact />
           <Button
             startIcon={<Logout aria-hidden />}
             onClick={handleLogout}
@@ -326,7 +312,8 @@ export const SubscriptionPage: React.FC = () => {
                   display: "flex",
                   flexDirection: "column",
                   borderWidth: highlighted ? 2 : 1,
-                  borderColor: highlighted ? colors.accent : colors.line,
+                  borderColor: highlighted ? colors.navy : colors.line,
+                  boxShadow: highlighted ? "0 18px 40px -28px rgba(26,38,89,.45)" : "none",
                 }}
               >
                 <CardContent
@@ -355,7 +342,11 @@ export const SubscriptionPage: React.FC = () => {
                       <Typography
                         variant="body2"
                         sx={{
-                          color: colors.accentHover,
+                          color: colors.navy,
+                          bgcolor: colors.yellow,
+                          borderRadius: 999,
+                          px: 1.5,
+                          py: 0.25,
                           fontWeight: 700,
                           flexShrink: 0,
                         }}
@@ -370,8 +361,10 @@ export const SubscriptionPage: React.FC = () => {
                       <Typography
                         component="p"
                         sx={{
+                          fontFamily: brandFontFamily,
                           fontSize: { xs: "2.25rem", md: "2.5rem" },
-                          fontWeight: 700,
+                          fontWeight: 800,
+                          color: colors.navy,
                           lineHeight: 1.3,
                           fontVariantNumeric: "tabular-nums",
                         }}
