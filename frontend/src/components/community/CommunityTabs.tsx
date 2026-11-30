@@ -11,12 +11,15 @@ interface CommunityTabsProps {
   onChange: (event: React.SyntheticEvent, newValue: number) => void;
   /** Feedback needs login to read */
   showFeedback?: boolean;
+  /** お知らせ stays hidden unless a link opens it (?tab=announcements) */
+  showAnnouncements?: boolean;
 }
 
 export const CommunityTabs: React.FC<CommunityTabsProps> = ({
   value,
   onChange,
   showFeedback = true,
+  showAnnouncements = false,
 }) => {
   return (
     <Tabs
@@ -28,14 +31,17 @@ export const CommunityTabs: React.FC<CommunityTabsProps> = ({
       allowScrollButtonsMobile
       aria-label="コミュニティのタブ"
     >
-      <Tab label="お知らせ" icon={<Campaign />} iconPosition="start" />
-      <Tab label="みんなの投稿" icon={<People />} iconPosition="start" />
+      <Tab value={1} label="みんなの投稿" icon={<People />} iconPosition="start" />
       {showFeedback && (
         <Tab
+          value={2}
           label="質問・フィードバック"
           icon={<FeedbackIcon />}
           iconPosition="start"
         />
+      )}
+      {showAnnouncements && (
+        <Tab value={0} label="お知らせ" icon={<Campaign />} iconPosition="start" />
       )}
     </Tabs>
   );

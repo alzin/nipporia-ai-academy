@@ -1,16 +1,10 @@
 import { Box, Container } from "@mui/material";
-import { BrandLogo } from "../common/BrandLogo";
-import { colors } from "../../theme/theme";
+import { BrandLogo, LANDING_PATH } from "../common/BrandLogo";
+import { PhotoBand } from "../common/PhotoBand";
 
-// Same dotted navy band as the landing page's closing section, so the step
-// from 「アカウントを作る」 to this form looks like one site.
-const dottedNavy = {
-  bgcolor: colors.navy,
-  backgroundImage:
-    "radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1.2px, transparent 1.4px)",
-  backgroundSize: "18px 18px",
-};
-
+// The same navy photo band as the landing page's hero, so the step from
+// 「アカウントを作る」 to this form looks like one site. The form card sits
+// over the lower edge of the band.
 export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
   <Box
     sx={{
@@ -32,7 +26,7 @@ export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
         alignItems: "center",
       }}
     >
-      <BrandLogo to="/dashboard" />
+      <BrandLogo to={LANDING_PATH} />
     </Box>
 
     <Box
@@ -43,15 +37,15 @@ export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
         py: { xs: 3, sm: 6 },
       }}
     >
-      <Box
-        aria-hidden="true"
+      <PhotoBand
+        src="/images/auth-photo.webp"
+        position="78% 30%"
         sx={{
-          ...dottedNavy,
           position: "absolute",
           top: 0,
           left: 0,
           right: 0,
-          height: { xs: 140, sm: 220 },
+          height: { xs: 170, sm: 320, md: 380 },
         }}
       />
       <Container maxWidth="sm" sx={{ position: "relative", px: { xs: 2, sm: 3 } }}>

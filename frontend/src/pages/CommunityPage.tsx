@@ -160,7 +160,12 @@ export const CommunityPage: React.FC = () => {
         (canWrite ? <PostInput onShowSnackbar={showSnackbar} /> : <JoinPrompt />)}
 
       {/* Tabs */}
-      <CommunityTabs value={tabValue} onChange={handleTabChange} showFeedback={!isGuest} />
+      <CommunityTabs
+        value={tabValue}
+        onChange={handleTabChange}
+        showFeedback={!isGuest}
+        showAnnouncements={tabValue === 0}
+      />
 
       {/* Render appropriate tab content */}
       {tabValue === 0 && (

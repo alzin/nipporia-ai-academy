@@ -11,14 +11,15 @@ interface UseCommunityTabsReturn {
 export const useCommunityTabs = (): UseCommunityTabsReturn => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [tabValue, setTabValue] = useState<TabValue>(0);
+  // みんなの投稿 is the main tab. お知らせ only opens from a ?tab=announcements link.
+  const [tabValue, setTabValue] = useState<TabValue>(1);
 
   // Handle URL parameters on mount and URL changes
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const tabParam = urlParams.get("tab");
 
-    if (tabParam === "posts") {
+    if (!tabParam || tabParam === "posts") {
       setTabValue(1);
     } else if (tabParam === "announcements") {
       setTabValue(0);

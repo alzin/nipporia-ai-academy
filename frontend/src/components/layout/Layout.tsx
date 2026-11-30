@@ -40,7 +40,7 @@ import {
   hideTourModal,
 } from '../../store/slices/videoSlice';
 import { TourVideoModal } from '../welcome-video/TourVideoModal';
-import { BrandLogo } from '../common/BrandLogo';
+import { BrandLogo, LANDING_PATH } from '../common/BrandLogo';
 
 export const BRAND_NAME = 'Nipporia AI Academy';
 
@@ -48,11 +48,18 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const navItems = [
-  { title: 'ホーム', icon: <Home sx={{ fontSize: 20 }} />, path: '/dashboard' },
+// ホーム is the member's dashboard; visitors who are not signed in go back to the landing page.
+const getNavItems = (isAuthenticated: boolean) => [
+  {
+    title: 'ホーム',
+    icon: <Home sx={{ fontSize: 20 }} />,
+    path: isAuthenticated ? '/dashboard' : LANDING_PATH,
+  },
   { title: '講座', icon: <School sx={{ fontSize: 20 }} />, path: '/classroom' },
   { title: 'コミュニティ', icon: <Groups sx={{ fontSize: 20 }} />, path: '/community' },
 ];
+
+const isLanding = (path: string) => path.startsWith(LANDING_PATH);
 
 export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const theme = useTheme();
@@ -113,9 +120,16 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const isActive = (path: string) =>
     location.pathname === path || location.pathname.startsWith(path + '/');
 
+  const navItems = getNavItems(isAuthenticated);
+  const homePath = navItems[0].path;
+
   const goFromDrawer = (path: string) => {
-    navigate(path);
     setMobileOpen(false);
+    if (isLanding(path)) {
+      window.location.assign(path);
+      return;
+    }
+    navigate(path);
   };
 
   const drawer = (
@@ -182,7 +196,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </IconButton>
           )}
 
-          <BrandLogo to="/dashboard" compact />
+          <BrandLogo to={homePath} compact />
 
           {!isMobile && (
             <Stack
@@ -194,9 +208,10 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             >
               {navItems.map((item) => (
                 <Button
-                  key={item.path}
-                  component={Link}
-                  to={item.path}
+                  key={item.title}
+                  {...(isLanding(item.path)
+                    ? { href: item.path }
+                    : { component: Link, to: item.path })}
                   color="inherit"
                   aria-current={isActive(item.path) ? 'page' : undefined}
                   sx={{

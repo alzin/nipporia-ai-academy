@@ -28,6 +28,7 @@ import {
 } from "../utils/planStorage";
 import { useSweetAlert } from "../utils/sweetAlert";
 import { brandFontFamily, colors } from "../theme/theme";
+import { PhotoBand } from "../components/common/PhotoBand";
 import { BrandLogo } from "../components/common/BrandLogo";
 import {
   PLANS,
@@ -272,15 +273,21 @@ export const SubscriptionPage: React.FC = () => {
         </Container>
       </Box>
 
-      <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 } }}>
-        <Box textAlign="center" sx={{ mb: { xs: 4, md: 5 } }}>
-          <Typography variant="h3" component="h1" gutterBottom>
+      <PhotoBand src="/images/plans-photo.webp" position="65% 60%">
+        <Container
+          maxWidth="md"
+          sx={{ position: "relative", textAlign: "center", py: { xs: 5, md: 7 } }}
+        >
+          <Typography variant="h3" component="h1" gutterBottom sx={{ color: "#fff" }}>
             {hasSubscription ? "サブスクリプション管理" : "プランを選ぶ"}
           </Typography>
-          <Typography variant="body1" color="text.secondary">
+          <Typography variant="body1" sx={{ color: "rgba(255,255,255,.86)" }}>
             メンバーになると、すべてのレッスンを見られます。コミュニティへの投稿やコメントもできます。
           </Typography>
-        </Box>
+        </Container>
+      </PhotoBand>
+
+      <Container maxWidth="md" sx={{ py: { xs: 4, md: 6 } }}>
 
         {error && (
           <Alert severity="error" sx={{ mb: 3 }} onClose={() => setError("")}>

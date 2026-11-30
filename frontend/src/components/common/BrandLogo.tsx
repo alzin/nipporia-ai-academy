@@ -2,6 +2,9 @@ import { Box } from "@mui/material";
 import { Link } from "react-router-dom";
 import { brandFontFamily, colors } from "../../theme/theme";
 
+/** The landing page (served by Express, not by the React router). */
+export const LANDING_PATH = "/claude-code";
+
 interface IBrandLogoProps {
   /** Where the logo links to. Leave empty for a plain (non-link) logo. */
   to?: string;
@@ -68,6 +71,15 @@ export const BrandLogo = ({ to, compact = false }: IBrandLogoProps) => {
     textDecoration: "none",
     borderRadius: 1,
   } as const;
+
+  // The landing page is a static page outside the React app, so it needs a full page load.
+  if (to && to.startsWith(LANDING_PATH)) {
+    return (
+      <Box component="a" href={to} aria-label="Nipporia AI Academy" sx={sx}>
+        {content}
+      </Box>
+    );
+  }
 
   return to ? (
     <Box component={Link} to={to} aria-label="Nipporia AI Academy" sx={sx}>
