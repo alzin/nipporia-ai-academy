@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<!-- Saved design sample (not the live page). No tracking. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code を安全に使いこなす動画講座｜Nipporia AI Academy</title>
+<meta name="description" content="頼み方、結果の確かめ方、権限とデータの守り方。Claude Code を効率よく安全に使うための動画講座が、ひとつのメンバーシップで全部見られます。いまは4講座・全56回。各講座の約3割は登録なしで無料。質問できるコミュニティつき。">
+<meta property="og:title" content="Claude Code を安全に使いこなす動画講座｜Nipporia AI Academy">
+<meta property="og:description" content="頼み方、確かめ方、権限とデータの守り方。4講座・全56回と、これから増える講座、質問できるコミュニティを、ひとつのメンバーシップで。">
+<meta property="og:image" content="https://academy.nipporia.com/claude-code/media/og-academy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://academy.nipporia.com/claude-code/">
+<link rel="canonical" href="https://academy.nipporia.com/claude-code/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code を安全に使いこなす動画講座｜Nipporia AI Academy">
+<meta name="twitter:description" content="頼み方、確かめ方、権限とデータの守り方。4講座・全56回と、これから増える講座、質問できるコミュニティを、ひとつのメンバーシップで。">
+<meta name="twitter:image" content="https://academy.nipporia.com/claude-code/media/og-academy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<!--
+  公開先：https://academy.nipporia.com/claude-code/（視聴サイトと同じサーバー）。
+  価格：メンバーシップ（月額 ¥4,980 / 年額 ¥49,800、税込）。視聴サイトの Stripe の価格と同じにしておくこと。
+  講座の回数・無料の回・タイトルは、/api/courses と /api/courses/:id/lessons の内容と合わせておくこと（2026-11-30 に確認）。
+  「今後追加予定」の講座は準備中。公開の時期は書かない。
+  デザイン案 05（第2版）。アイコンは Lucide（ISC）。画像は講座の本物の画面と、もとの LP のイラスト。
+-->
+<style>
+:root{
+  --ink:#1F2A2E;--muted:#4B5563;--line:#DCE7E4;
+  --teal:#0B6E66;--teal-d:#103532;--mint:#EAF5F2;--mint2:#F6FAF9;
+  --cta:#C2410C;--cta-d:#9A3412;--cream:#FFF4E5;--yellow:#FFD24A;
+  --r:18px;--max:1160px;--header:68px;
+  --shadow:0 18px 40px -22px rgba(16,53,50,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:20px}
+@media (min-width:760px){html{scroll-padding-top:calc(var(--header) + 16px)}}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;font-weight:500;font-size:1rem;line-height:1.85;letter-spacing:.02em;font-feature-settings:"palt";line-break:strict;overflow-wrap:break-word}
+@media (min-width:960px){body{font-size:1.0625rem}}
+::selection{background:var(--yellow);color:var(--ink)}
+h1,h2,h3,h4{margin:0;line-height:1.4;font-weight:900;letter-spacing:.03em}
+.sh h2,.band .h,.closing h2,.turn p{text-wrap:balance}
+p{margin:0}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media (min-width:760px){.wrap{padding:0 32px}}
+.nw{white-space:nowrap}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.en{font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.ic{width:1.25em;height:1.25em;flex:none;stroke-width:2}
+:is(a,button,summary):focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.mk{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;text-align:center;min-height:56px;padding:10px 30px;border-radius:999px;border:0;background:var(--cta);color:#fff;font:inherit;font-weight:900;line-height:1.4;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--cta-d);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn .ic{transition:transform .2s ease}
+.btn:hover{background:#B13A0A}
+.btn:hover .ic{transform:translateX(3px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--cta-d)}
+.btn.lg{min-height:64px;padding:12px 40px;font-size:1.125rem}
+.btn.sm{min-height:44px;padding:6px 20px;font-size:.9375rem;box-shadow:0 4px 0 var(--cta-d);white-space:nowrap}
+.btn.line{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal);min-height:48px;padding:8px 22px;font-size:.9375rem}
+.btn.line:hover{background:var(--mint)}
+.btn.line:active{transform:none}
+.cta-note{display:flex;align-items:center;justify-content:center;gap:.4em;font-size:.875rem;font-weight:700;color:var(--teal-d);margin-bottom:10px}
+.cta-note::before,.cta-note::after{content:"";width:14px;height:2px;background:currentColor;transform:rotate(55deg)}
+.cta-note::after{transform:rotate(-55deg)}
+.link{display:inline-flex;align-items:center;gap:.35em;min-height:44px;font-weight:700;color:var(--teal);text-decoration:underline;text-decoration-color:rgba(11,110,102,.35)}
+.link:hover{text-decoration-color:currentColor}
+
+/* header */
+.top{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+@media (min-width:760px){.top{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.4) blur(8px)}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--header)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:900;text-decoration:none;white-space:nowrap}
+.brand .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff}
+.brand .logo .ic{width:20px;height:20px}
+.top-nav{display:none}
+@media (min-width:1000px){.top-nav{display:flex;gap:2px;margin-left:auto;margin-right:10px}.top-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:.9375rem;font-weight:700;text-decoration:none;color:var(--muted)}.top-nav a:hover{color:var(--teal)}}
+.top-actions{display:flex;align-items:center;gap:12px}
+.login{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
+.login:hover{color:var(--teal);text-decoration:underline}
+@media (max-width:420px){.brand .sub{display:none}.top .wrap{padding:0 14px}}
+@media (max-width:350px){.brand .logo{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,#D7EFEA 0,transparent 60%),linear-gradient(180deg,var(--mint2),#fff 70%);padding:36px 0 64px}
+.hero::before{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#FFE7A3 0,transparent 65%);opacity:.7;pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:28px;align-items:center}
+@media (min-width:980px){.hero{padding:64px 0 96px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px}}
+.pill{display:inline-flex;align-items:center;gap:.5em;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.875rem;font-weight:700;color:var(--teal-d);box-shadow:0 4px 14px -8px rgba(16,53,50,.3)}
+.pill .ic{color:var(--teal);width:1.1em;height:1.1em}
+.hero h1{margin-top:18px;font-size:clamp(2.125rem,6.4vw,3.125rem);line-height:1.3;letter-spacing:.02em}
+.hero h1 .accent{color:var(--teal)}
+.hero .lead{margin-top:18px;font-size:clamp(1rem,2vw,1.125rem);color:var(--muted)}
+.badges{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.badges li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:104px;padding:12px 8px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:.8125rem;font-weight:700;line-height:1.45}
+.badges .ic{width:26px;height:26px;color:var(--teal)}
+.badges b{display:block;white-space:nowrap;font-size:1rem;font-weight:900;color:var(--ink)}
+@media (min-width:980px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.badges li{flex-direction:row;justify-content:flex-start;text-align:left;min-height:76px;padding:12px 16px;gap:14px}.badges .ic{flex:none}}
+.hero-cta{margin-top:28px;display:grid;gap:10px;justify-items:start}
+.hero-cta .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.hero-cta .fine{font-size:.875rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.hero-cta .fine span{display:inline-flex;align-items:center;gap:.35em}
+.hero-cta .fine .ic{width:1em;height:1em;color:var(--teal)}
+@media (max-width:559px){.hero-cta{justify-items:stretch}.hero-cta .btn{width:100%}.hero-cta .row{justify-content:center}}
+
+/* hero visual：本物の画面を重ねる */
+.stage{position:relative;padding:8px 0 28px}
+.device{position:relative;margin:0;border-radius:16px;background:var(--teal-d);padding:10px 10px 12px;box-shadow:0 30px 60px -30px rgba(16,53,50,.55)}
+.device .bar{display:flex;gap:6px;padding:2px 4px 10px}
+.device .bar i{width:9px;height:9px;border-radius:50%;background:#2F5E59}
+.device video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0b2422}
+.device figcaption{color:#C9E8E2;font-size:.8125rem;line-height:1.6;padding:10px 4px 0}
+.free-flag{position:absolute;top:-12px;left:18px;z-index:2;display:inline-flex;align-items:center;gap:.4em;background:var(--yellow);color:var(--ink);font-weight:900;font-size:.875rem;padding:6px 14px;border-radius:999px;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+.free-flag .ic{width:1.05em;height:1.05em}
+.float{position:absolute;z-index:3;background:#fff;border-radius:14px;box-shadow:0 18px 36px -18px rgba(16,53,50,.5);border:1px solid var(--line)}
+.f-phone{display:none}
+.f-chip{display:none}
+@media (min-width:640px){
+  .stage{padding:8px 96px 76px 0}
+  .f-phone{display:block;right:0;bottom:8px;width:124px;padding:6px;border-radius:20px;background:var(--teal-d);border:0}
+  .f-phone img{border-radius:14px}
+  .f-chip{display:flex;align-items:center;gap:8px;left:-10px;bottom:0;padding:10px 14px;font-size:.8125rem;font-weight:700;line-height:1.4}
+  .f-chip .ic{color:var(--teal);width:22px;height:22px}
+  .f-chip .diff{font-family:"Outfit",sans-serif;font-weight:800;margin-left:4px}.diff .p{color:#15803D}.diff .m{color:#B91C1C}
+}
+@media (min-width:980px){.stage{padding:8px 120px 76px 0}.f-phone{width:130px}}
+
+/* entrance */
+@media (prefers-reduced-motion:no-preference){
+  .enter{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+  .enter.d1{animation-delay:.08s}.enter.d2{animation-delay:.16s}.enter.d3{animation-delay:.24s}.enter.d4{animation-delay:.32s}
+  .f-phone{animation:bob 6s ease-in-out 1s infinite}
+  .f-chip{animation:bob 7s ease-in-out 1.6s infinite}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .js .rv.in{opacity:1;transform:none}
+}
+
+/* section heads */
+.sec{padding:clamp(72px,10vw,112px) 0}
+.sec.mint{background:var(--mint2)}
+.sh{text-align:center;max-width:44em;margin:0 auto clamp(36px,5vw,56px)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-family:"Outfit","Zen Kaku Gothic New",sans-serif;font-weight:800;font-size:.875rem;letter-spacing:.08em;color:var(--teal)}
+.eyebrow::before,.eyebrow::after{content:"";width:18px;height:2px;background:currentColor;border-radius:2px}
+.sh h2{margin-top:10px;font-size:clamp(1.625rem,4.6vw,2.5rem)}
+.sh .sub{margin-top:16px;color:var(--muted)}
+
+/* worries */
+.worry-box{position:relative;max-width:900px;margin:0 auto;background:var(--teal-d);color:#fff;border-radius:24px;padding:32px 22px 40px;display:grid;gap:20px;align-items:center}
+@media (min-width:820px){.worry-box{grid-template-columns:1fr 240px;padding:44px 48px}}
+.worry-box h2{font-size:clamp(1.375rem,3.6vw,1.875rem)}
+.checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.6}
+.checks .ic{color:var(--yellow);margin-top:.15em}
+.worry-box .illo{aspect-ratio:1;object-fit:cover;width:100%;max-width:200px;margin:0 auto;border-radius:50%;background:#FFF7EA}
+.turn{display:grid;justify-items:center;gap:8px;margin:28px 0 36px;text-align:center}
+.turn .arrow{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--ink)}
+.turn-img{width:min(100%,600px);height:auto;margin-top:18px;border-radius:24px;box-shadow:0 24px 48px -28px rgba(16,53,50,.45)}
+.turn p{font-size:clamp(1.25rem,3.4vw,1.75rem);font-weight:900;line-height:1.5}
+.answers{display:grid;gap:16px}
+@media (min-width:760px){.answers{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+.ans{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.ans:hover{transform:translateY(-3px);box-shadow:0 24px 44px -22px rgba(16,53,50,.45)}
+.ans .q{font-size:.875rem;font-weight:700;color:var(--muted)}
+.ans h3{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:1.125rem}
+.ans h3 .ib{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--teal);flex:none}
+.ans p{margin-top:10px;color:var(--muted);font-size:.9375rem}
+.ans .link{font-size:.9375rem}
+
+/* points */
+.point{display:grid;gap:24px;align-items:center;margin-top:56px}
+.point:first-of-type{margin-top:0}
+@media (min-width:880px){.point{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}.point.rev .shot{order:2}}
+.shot{position:relative;margin:0}
+.shot img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+.shot .tag{position:absolute;left:14px;top:-14px;display:inline-flex;align-items:center;gap:.4em;padding:5px 12px;border-radius:999px;background:var(--teal);color:#fff;font-size:.8125rem;font-weight:700}
+.shot .tag .ic{width:1em;height:1em}
+.pnum{font-family:"Outfit",sans-serif;font-weight:800;font-size:3.25rem;line-height:1;color:var(--mint);-webkit-text-stroke:1.5px var(--teal)}
+.point h3{margin-top:8px;font-size:clamp(1.375rem,3vw,1.75rem)}
+.point p{margin-top:12px;color:var(--muted)}
+.trust{list-style:none;margin:56px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:900px}
+@media (min-width:760px){.trust{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trust li{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--mint);font-weight:700;font-size:.9375rem;line-height:1.5}
+.trust .ic{color:var(--teal);width:24px;height:24px}
+@media (max-width:479px){.trust li{flex-direction:column;justify-content:center;text-align:center;font-size:.875rem;gap:6px;padding:14px 10px}}
+.trust .ic{flex:none}
+
+/* numbers */
+.nums{background:var(--teal);color:#fff;padding:44px 0}
+.nums ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;text-align:center}
+@media (min-width:860px){.nums ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nums .v{font-family:"Outfit",sans-serif;font-weight:800;font-size:clamp(2.5rem,7vw,3.5rem);line-height:1.1}
+.nums .v small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:1rem;font-weight:900;margin-left:4px}
+.nums .l{font-size:.875rem;font-weight:700;color:#D4EFEA;margin-top:4px}
+
+/* make */
+.makes{display:grid;gap:24px}
+@media (min-width:880px){.makes{grid-template-columns:1.4fr 1fr}}
+.make{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.make .pic{background:linear-gradient(160deg,#E2F2EE,#FFF4E5);padding:22px 22px 0;display:flex;justify-content:center;align-items:flex-end;min-height:220px}
+.make .pic img{border-radius:12px 12px 0 0;box-shadow:0 -6px 30px -12px rgba(16,53,50,.35)}
+.make .pic .ph{width:min(220px,62%);border-radius:24px 24px 0 0;background:var(--teal-d);padding:8px 8px 0}
+.make .pic .ph img{border-radius:16px 16px 0 0;box-shadow:none}
+.make .body{padding:20px 22px 22px;border-top:1px solid var(--line)}
+.make .k{font-size:.8125rem;font-weight:700;color:var(--teal)}
+.make h3{font-size:1.25rem;margin-top:4px}
+.make p{margin-top:8px;color:var(--muted);font-size:.9375rem}
+.make .mnote{font-size:.8125rem;margin-top:6px}
+
+/* courses */
+.courses{display:grid;gap:24px}
+@media (min-width:900px){.courses{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.course{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.course .cover{margin:0;position:relative}
+.course .cover img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.course .no{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--teal-d);font-weight:900;font-size:.8125rem;padding:4px 12px;border-radius:999px;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+.cbody{padding:20px 22px 22px}
+.for{font-size:.875rem;font-weight:700;color:var(--teal)}
+.course h3{font-size:clamp(1.25rem,2.6vw,1.5rem);margin-top:4px}
+.cdesc{margin-top:10px;color:var(--muted);font-size:.9375rem}
+.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:.4em;padding:4px 12px;border-radius:999px;background:var(--mint);font-size:.8125rem;font-weight:700;line-height:1.6}
+.chips .ic{width:1.05em;height:1.05em;color:var(--teal)}
+.free{margin-top:16px;border-radius:14px;background:var(--cream);padding:14px 16px}
+.free h4{display:flex;align-items:center;gap:.45em;font-size:.9375rem;color:var(--cta-d)}
+.free h4 small{font-weight:700;color:var(--muted);font-size:.8125rem;margin-left:.3em}
+.free h4 .ic{width:1.1em;height:1.1em}
+.free ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.free li{display:flex;gap:10px;font-size:.9375rem;line-height:1.6}
+.lno{flex:none;min-width:3.4em;font-size:.875rem;font-weight:900;color:var(--cta-d);font-variant-numeric:tabular-nums}
+.cacts{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.all summary{display:inline-flex;align-items:center;gap:.4em;min-height:44px;cursor:pointer;list-style:none;font-size:.9375rem;font-weight:700;color:var(--teal);text-decoration:underline;text-decoration-color:rgba(11,110,102,.35);text-underline-offset:.25em}
+.all summary::-webkit-details-marker{display:none}
+.all summary .ic{width:1.1em;height:1.1em;transition:transform .2s ease}
+.all[open] summary .ic{transform:rotate(180deg)}
+.lessons{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lessons li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.55}
+.lessons li:first-child{border-top:0}
+.lessons li:nth-child(even){background:var(--mint2)}
+.lessons .t{overflow-wrap:anywhere}
+.ftag{font-size:.75rem;font-weight:900;line-height:1;padding:5px 9px;border-radius:999px;background:var(--cta);color:#fff;white-space:nowrap}
+
+/* CTA band */
+.band{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--teal-d),#0E4D48);color:#fff;border-radius:28px;padding:40px 22px;text-align:center;margin-top:56px}
+.band::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,210,74,.14);pointer-events:none}
+.band h2,.band .h{font-size:clamp(1.375rem,3.8vw,2rem);font-weight:900;line-height:1.45}
+.band p{color:#C9E8E2;margin-top:10px}
+.band .cta-note{color:var(--yellow);margin:20px 0 10px}
+.band .sub-link{margin-top:6px}
+.band .link{color:#fff}
+
+/* soon */
+.soon-grid{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media (min-width:600px){.soon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.soon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.soon{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px dashed #B7CBC6;border-radius:16px;padding:16px}
+.soon .si{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--teal);flex:none}
+.soon .stag{display:inline-block;font-size:.75rem;font-weight:700;line-height:1.5;color:var(--muted);background:#EEF2F1;border-radius:999px;padding:1px 10px}
+.soon h3{font-size:1rem;margin-top:4px}
+.soon p{font-size:.875rem;line-height:1.7;color:var(--muted);margin-top:2px}
+.note{margin-top:20px;text-align:center;font-size:.875rem;color:var(--muted)}
+
+/* community */
+.comm{display:grid;gap:28px;align-items:center}
+@media (min-width:900px){.comm{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}}
+.comm-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.comm-steps li{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px;box-shadow:var(--shadow)}
+.comm-steps .ci{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--teal);color:#fff;flex:none}
+.comm-steps h3{font-size:1.0625rem}
+.comm-steps p{margin-top:4px;color:var(--muted);font-size:.9375rem}
+.comm-side{display:grid;gap:20px}
+.comm-img{width:100%;height:auto;border-radius:24px;box-shadow:0 24px 48px -28px rgba(16,53,50,.45)}
+.comm-card{position:relative;overflow:hidden;background:var(--teal-d);color:#fff;border-radius:24px;padding:32px 24px}
+@media (min-width:760px){.comm-card{padding:40px 36px}}
+.comm-big{position:absolute;right:-18px;bottom:-24px;color:rgba(255,255,255,.08)}
+.comm-big .ic{width:180px;height:180px;stroke-width:1.5}
+.comm-lead{position:relative;font-size:clamp(1.25rem,3vw,1.5rem);font-weight:900;line-height:1.5}
+.comm-note{position:relative;margin-top:12px;font-size:.9375rem;color:#C9E8E2}
+.comm-card .link{color:#fff}
+.comm-cta{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+
+/* price */
+.plans{display:grid;gap:20px;max-width:900px;margin:0 auto}
+@media (min-width:760px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{position:relative;background:#fff;border:2px solid var(--line);border-radius:24px;padding:30px 24px 26px;text-align:center;box-shadow:var(--shadow)}
+.plan.best{border-color:var(--teal)}
+.plan .ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--yellow);color:var(--ink);font-weight:900;font-size:.875rem;padding:4px 16px;border-radius:999px}
+.plan .pn{font-weight:900;color:var(--teal)}
+.plan .amt{margin-top:6px;font-family:"Outfit",sans-serif;font-weight:800;font-size:clamp(2.5rem,8vw,3.25rem);line-height:1.15}
+.plan .amt small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.9375rem;font-weight:700;margin-left:4px}
+.plan .ps{font-size:.875rem;color:var(--muted);margin-top:4px}
+.plan .btn{width:100%;margin-top:20px}
+.common{max-width:900px;margin:28px auto 0;background:var(--mint2);border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+@media (min-width:760px){.common{padding:32px 36px}}
+.common h3{font-size:1.125rem;display:flex;align-items:center;gap:.5em}
+.common h3 .ic{color:var(--teal)}
+.gains{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+@media (min-width:760px){.gains{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+.gains li{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.gains .ic{color:#fff;background:var(--teal);border-radius:50%;padding:3px;width:22px;height:22px;margin-top:.1em}
+.terms{margin:24px 0 0;font-size:.9375rem}
+.terms div{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+@media (min-width:560px){.terms div{grid-template-columns:8em 1fr;gap:16px}}
+.terms dt{font-weight:700;color:var(--teal-d)}
+.terms dd{margin:0}
+.need{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.9375rem}
+.need .ic{color:var(--cta);margin-top:.2em}
+.need b{display:block}
+.pay{margin-top:16px;font-size:.8125rem;color:var(--muted);text-align:center;line-height:1.7}
+.pay a{display:inline-block;padding:12px 0}
+.flow{list-style:none;margin:48px auto 0;padding:0;max-width:1000px;display:grid;gap:14px;counter-reset:s}
+@media (min-width:860px){.flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.flow li{position:relative;counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 18px;text-align:center;box-shadow:var(--shadow);font-size:.9375rem;line-height:1.6}
+.flow li::before{content:"STEP " counter(s);display:block;font-family:"Outfit",sans-serif;font-weight:800;font-size:.8125rem;letter-spacing:.08em;color:var(--cta)}
+.flow .fi{display:grid;place-items:center;width:52px;height:52px;margin:8px auto 10px;border-radius:50%;background:var(--mint);color:var(--teal)}
+.flow .fi .ic{width:26px;height:26px}
+@media (max-width:859px){.flow li{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:left;padding:14px 16px}.flow li::before{grid-column:2}.flow .fi{grid-row:1/3;grid-column:1;margin:0}}
+@media (min-width:860px){.flow li:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:10px;height:10px;border-top:3px solid var(--teal);border-right:3px solid var(--teal);transform:translateY(-50%) rotate(45deg)}}
+.flow-h{text-align:center;margin-top:56px;font-size:1.25rem}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;transition:box-shadow .2s ease}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:14px 18px;min-height:60px;font-weight:700;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.qa{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;font-family:"Outfit",sans-serif;font-weight:800;font-size:.9375rem}
+.qa.q{background:var(--teal);color:#fff}
+.qa.a{background:var(--cream);color:var(--cta-d)}
+.faq summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s ease}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .ans-row{display:flex;gap:14px;padding:0 18px 18px}
+.faq .ans-row p{color:var(--muted)}
+
+/* closing */
+.closing{display:grid;gap:24px;align-items:center;text-align:center}
+@media (min-width:860px){.closing{grid-template-columns:260px 1fr;text-align:left}}
+.closing .illo{aspect-ratio:1;object-fit:cover;width:min(260px,70%);margin:0 auto;border-radius:50%;background:#FFF7EA}
+.closing h2{font-size:clamp(1.5rem,4.4vw,2.25rem)}
+.closing p{margin-top:10px;color:#C9E8E2}
+.closing .ctas{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+@media (max-width:859px){.closing .ctas{justify-content:center}}
+
+footer{background:var(--teal-d);color:#C9E8E2;padding:32px 0 120px;font-size:.8125rem}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:10px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+@media (min-width:760px){footer{padding-bottom:40px}}
+
+/* mobile bar */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(16,53,50,.5);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.buybar.show{transform:none}
+.buybar .p{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.25rem;line-height:1.2}
+.buybar .p small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.75rem;font-weight:700;margin-left:2px}
+.buybar .p span{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:.75rem;font-weight:500;color:var(--muted)}
+@media (min-width:760px){.buybar{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo"><svg class="ic ic-graduation-cap" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg></span><span>Nipporia<span class="sub"> AI Academy</span></span></a>
+    <nav class="top-nav" aria-label="ページ内の移動">
+      <a href="#sample">無料で見る</a>
+      <a href="#curriculum">講座の一覧</a>
+      <a href="#price">料金</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <div class="top-actions">
+      <a class="login" href="/login">ログイン</a>
+      <a class="btn sm" href="/register">登録する</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill enter"><svg class="ic ic-circle-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg>Claude Code の動画講座・メンバーシップ</p>
+      <h1 class="enter d1">Claude Code を、<wbr><span class="accent">安全に</span>使いこなす。</h1>
+      <p class="lead enter d2">頼み方、結果の確かめ方、権限とデータの守り方。Claude Code を効率よく、安全に使うための動画講座が、ひとつのメンバーシップで全部見られます。わからないところは、コミュニティで質問できます。</p>
+      <ul class="badges enter d3">
+        <li><svg class="ic ic-library" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg><span><b>4講座・全56回</b>合計 約1時間26分</span></li>
+        <li><svg class="ic ic-gift" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg><span><b>約3割は無料</b>登録なしで見られる</span></li>
+        <li><svg class="ic ic-captions" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2" ry="2" /><path d="M7 15h4M15 15h2M7 11h2M13 11h4" /></svg><span><b>全回字幕つき</b>1回1テーマ</span></li>
+        <li><svg class="ic ic-calendar-x" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m14 13-4 4" /><path d="m10 13 4 4" /></svg><span><b>いつでも解約</b>手数料はかかりません</span></li>
+      </ul>
+      <div class="hero-cta enter d4">
+        <div class="row">
+          <a class="btn lg" href="/register">アカウントを作る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+          <a class="link" href="#curriculum"><svg class="ic ic-list-video" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21 5H3" /><path d="M10 12H3" /><path d="M10 19H3" /><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" /></svg>無料で見られる回を探す</a>
+        </div>
+        <p class="fine"><span><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>月額 ¥4,980（税込）</span><span><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>プランは登録のあとで選べます</span></p>
+      </div>
+    </div>
+
+    <div class="stage enter d2" id="sample">
+      <figure class="device">
+        <span class="free-flag"><svg class="ic ic-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>登録なしで、そのまま見られます</span>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video id="lesson1" controls preload="metadata" playsinline poster="../../media/sample-c3-poster.jpg" width="1280" height="720" aria-label="「コードを書かずに、自分のサイトを作って公開する」第1回 これから作るもの（無料公開）">
+          <source src="../../media/sample-c3-lesson01.mp4" type="video/mp4">
+        </video>
+        <figcaption>講座「コードを書かずに、自分のサイトを作って公開する」の第1回です。登録しなくても、ここでそのまま見られます。</figcaption>
+      </figure>
+      <div class="float f-phone" aria-hidden="true"><img src="media/r2-app-phone.webp" width="540" height="750" alt=""></div>
+      <div class="float f-chip" aria-hidden="true"><svg class="ic ic-shield-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg><span>変更は、確かめてから<br>受け入れる <span class="diff"><span class="p">+12</span> <span class="m">−1</span></span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="worry-box rv">
+      <div>
+        <h2>こんなところで、<wbr>止まっていませんか？</h2>
+        <ul class="checks">
+          <li><svg class="ic ic-circle-alert" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>どう頼めば思いどおりに動くのか、わからない</li>
+          <li><svg class="ic ic-circle-alert" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>AI が勝手にファイルを書き換えそうで怖い</li>
+          <li><svg class="ic ic-circle-alert" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>できあがったものが正しいのか、自分では判断できない</li>
+          <li><svg class="ic ic-circle-alert" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>大事なファイルや設定には、触ってほしくない</li>
+        </ul>
+      </div>
+      <img class="illo" src="media/gen-worry.webp" width="600" height="600" alt="ノートパソコンの前で、首をかしげて考えこんでいる人のイラスト" loading="lazy">
+    </div>
+
+    <div class="turn rv">
+      <span class="arrow"><svg class="ic ic-arrow-down" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></span>
+      <p>頼み方と確かめ方がわかれば、<wbr><span class="mk">安心して任せられます。</span></p>
+      <img class="turn-img" src="media/gen-safe.webp" width="1200" height="800" alt="盾とチェックの印のそばで、パソコンの前でくつろいでいる人のイラスト" loading="lazy">
+    </div>
+
+    <div class="answers">
+      <article class="ans rv">
+        <p class="q">どう頼めばいいか、わからない</p>
+        <h3><span class="ib"><svg class="ic ic-message-square-text" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /><path d="M7 11h10" /><path d="M7 15h6" /><path d="M7 7h8" /></svg></span>頼み方のコツがわかる</h3>
+        <p>やってほしいことを具体的に書く。確かめ方も一緒に渡す。迷ったら、先に質問してもらう。頼み方のコツは「入門」の第15回にまとめました。この回は無料です。</p>
+        <a class="link" href="#course-nyumon">「Claude Code 入門」を見る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </article>
+      <article class="ans rv">
+        <p class="q">勝手に書き換えられそうで怖い</p>
+        <h3><span class="ib"><svg class="ic ic-shield-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></span>書き換える前に、確認してくれる</h3>
+        <p>Manual モードなら、ファイルを書き換える前に毎回確認してくれます。どこが変わるのかを見てから、承認するか拒否するかを決めればいいんです。</p>
+        <a class="link" href="#course-nyumon">「Claude Code 入門」を見る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </article>
+      <article class="ans rv">
+        <p class="q">正しいのか判断できない</p>
+        <h3><span class="ib"><svg class="ic ic-git-compare" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><path d="M11 18H8a2 2 0 0 1-2-2V9" /></svg></span>変わったところだけを見られる</h3>
+        <p>変わった行だけを並べた画面（差分ビュー）で、どこがどう変わったのかを見られます。気になる行には、そのままコメントで直しを頼めます。</p>
+        <a class="link" href="#course-nyumon">「Claude Code 入門」を見る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </article>
+      <article class="ans rv">
+        <p class="q">大事なものには触ってほしくない</p>
+        <h3><span class="ib"><svg class="ic ic-lock-keyhole" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></span>守らせるルールを書いておける</h3>
+        <p>「これは許可する」「これは毎回聞く」「これはさせない」。そんなルールを設定ファイルに書いておけます。CLAUDE.md に書くお願いとちがって、Claude Code が必ず守らせるルールです。</p>
+        <a class="link" href="#course-jibunshiyou">「Claude Code を自分仕様にする」を見る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mint">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">POINT</p>
+      <h2>頼む、確かめる、直してもらう。<wbr><span class="mk">ひとりでできるように</span>なります。</h2>
+    </div>
+
+    <div class="point rv">
+      <figure class="shot"><span class="tag"><svg class="ic ic-monitor-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg>「入門」第5回の画面</span><img src="../../media/l05-approve.jpg" width="1500" height="880" loading="lazy" alt="「入門」第5回の画面。Claude Code がファイルを編集する前に確認を求め、変わる部分を見て「拒否」か「承認」かを選ぶ様子"></figure>
+      <div>
+        <p class="pnum">01</p>
+        <h3>変更は、確かめてから受け入れる</h3>
+        <p>ファイルが書き換わる前に、何がどう変わるのかを見て、承認か拒否かを選べます。毎回聞いてもらうか、ある程度まかせるか。その切り替え（権限モード）も「入門」の第5回で見ていきます。</p>
+      </div>
+    </div>
+    <div class="point rev rv">
+      <figure class="shot"><span class="tag"><svg class="ic ic-monitor-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg>「入門」第10回の画面</span><img src="../../media/l10-comment.jpg" width="1620" height="780" loading="lazy" alt="「入門」第10回の画面。変わった行だけを並べた差分ビューで、ある行に「もっとやさしい言い方にして」とコメントを付けた様子"></figure>
+      <div>
+        <p class="pnum">02</p>
+        <h3>気になる行に、コメントで直してもらう</h3>
+        <p>変わった行だけを並べた画面（差分ビュー）で、直してほしい行にそのままコメントを書けます。あとは Claude Code が読んで、書き直してくれます。「入門」の第10回です（無料）。</p>
+      </div>
+    </div>
+    <div class="point rv">
+      <figure class="shot"><span class="tag"><svg class="ic ic-monitor-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg>「入門」第7回の画面</span><img src="../../media/l07-mention.jpg" width="1500" height="900" loading="lazy" alt="「入門」第7回の画面。入力欄から「@app.js を読んで、何をするプログラムか短く教えて」と頼んだ様子"></figure>
+      <div>
+        <p class="pnum">03</p>
+        <h3>@ でファイルを指定して、的確に頼む</h3>
+        <p>入力欄で @ を打つと、ファイルの一覧が出ます。どのファイルを見てほしいかを伝えるだけで、答えがぐっと的確になります。</p>
+      </div>
+    </div>
+
+    <ul class="trust">
+      <li class="rv"><svg class="ic ic-book-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="m9 9.5 2 2 4-4" /></svg>公式ドキュメントに沿った内容</li>
+      <li class="rv"><svg class="ic ic-monitor-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg>本物の操作画面</li>
+      <li class="rv"><svg class="ic ic-captions" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2" ry="2" /><path d="M7 15h4M15 15h2M7 11h2M13 11h4" /></svg>全回字幕つき</li>
+      <li class="rv"><svg class="ic ic-timer" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>1回1テーマ</li>
+    </ul>
+  </div>
+</section>
+
+<section class="nums" aria-label="講座の数字">
+  <div class="wrap">
+    <ul>
+      <li><p class="v"><span data-count="4">4</span><small>講座</small></p><p class="l">いま見られる講座</p></li>
+      <li><p class="v"><span data-count="56">56</span><small>回</small></p><p class="l">全部の回に字幕つき</p></li>
+      <li><p class="v"><small>約</small>3<small>割</small></p><p class="l">各講座の無料の回</p></li>
+      <li><p class="v"><span data-count="15">15</span><small>講座</small></p><p class="l">今後追加予定（追加料金なし）</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">MAKE</p>
+      <h2>コードを書かずに、<wbr>こんなものが作れます</h2>
+      <p class="sub">どちらも、講座の中で実際に作ったものの画面です。</p>
+    </div>
+    <div class="makes">
+      <article class="make rv">
+        <div class="pic"><img src="media/r2-site-after.webp" width="1200" height="750" loading="lazy" alt="講座の中で作った、架空の弁護士「森野はるか」さんの紹介ページの画面"></div>
+        <div class="body">
+          <p class="k">講座「コードを書かずに、自分のサイトを作って公開する」</p>
+          <h3>自分のサイトを作って、インターネットに公開する</h3>
+          <p>Claude Code に頼んで自分のサイトを作り、GitHub Pages でインターネットに公開するところまで進めます。</p>
+          <p class="mnote">例に出てくる弁護士は、架空の人物です。</p>
+        </div>
+      </article>
+      <article class="make rv">
+        <div class="pic"><span class="ph"><img src="media/r2-app-phone.webp" width="540" height="750" loading="lazy" alt="講座の中で作ったスマホアプリ「やることメモ」の画面。やることにチェックを付けると線が引かれる"></span></div>
+        <div class="body">
+          <p class="k">講座「Claude Code と作る、はじめてのスマホアプリ」</p>
+          <h3>スマホアプリ「やることメモ」を作る</h3>
+          <p>コードを書くのは Claude Code。あなたは、やりたいことを伝えて、変わったところを読んで、動かして確かめます。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mint" id="curriculum">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">CURRICULUM</p>
+      <h2>いま見られる<span class="mk">4つの講座</span></h2>
+      <p class="sub">全56回・合計 約1時間26分。どの講座も、約3割の回は登録しなくても無料で見られます。メンバーになると、すべての回が見られます。</p>
+    </div>
+
+    <div class="courses">
+      <article class="course rv" id="course-nyumon">
+        <figure class="cover"><img src="../../media/course-cover-nyumon.webp" width="1600" height="900" loading="lazy" alt="Claude Code 入門"><span class="no">講座 1</span></figure>
+        <div class="cbody">
+          <p class="for">はじめての人へ</p>
+          <h3>Claude Code 入門</h3>
+          <p class="cdesc">Claude Code をはじめて使う人のための講座です。デスクトップアプリの準備から、最初のお願い、変更の確かめ方、計画の立て方まで、順番に見ていきます。</p>
+          <ul class="chips"><li><svg class="ic ic-list-video" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21 5H3" /><path d="M10 12H3" /><path d="M10 19H3" /><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" /></svg>全20回</li><li><svg class="ic ic-timer" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>1本60〜90秒</li><li><svg class="ic ic-clock" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>合計 約24分</li></ul>
+          <div class="free">
+            <h4><svg class="ic ic-gift" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg>無料で見られる回<small>20回のうち6回</small></h4>
+            <ul>
+              <li><span class="lno">第1回</span><span>Claude Codeってなに？</span></li>
+              <li><span class="lno">第4回</span><span>はじめてのセッションを始めよう</span></li>
+              <li><span class="lno">第10回</span><span>差分ビューでコメントして直してもらう</span></li>
+              <li><span class="lno">第12回</span><span>CLAUDE.md でプロジェクトのルールを伝える</span></li>
+              <li><span class="lno">第15回</span><span>上手な頼み方</span></li>
+              <li><span class="lno">第18回</span><span>よくある作業を頼む</span></li>
+            </ul>
+          </div>
+          <div class="cacts">
+            <a class="btn line" href="/classroom/course/1795069779737-c66hwbqk"><svg class="ic ic-circle-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg><span class="vh">「Claude Code 入門」の</span>無料の回を見る</a>
+          </div>
+          <details class="all">
+            <summary>全20回の内容を見る<svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <ol class="lessons">
+              <li><span class="lno">第1回</span><span class="t">Claude Codeってなに？</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第2回</span><span class="t">Claude Codeはどこで使える？</span></li>
+              <li><span class="lno">第3回</span><span class="t">使い始めるための準備</span></li>
+              <li><span class="lno">第4回</span><span class="t">はじめてのセッションを始めよう</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第5回</span><span class="t">変更を確認して受け入れる</span></li>
+              <li><span class="lno">第6回</span><span class="t">作業の途中で指示を変える</span></li>
+              <li><span class="lno">第7回</span><span class="t">@でファイルを指定して頼む</span></li>
+              <li><span class="lno">第8回</span><span class="t">画像やファイルを添付して頼む</span></li>
+              <li><span class="lno">第9回</span><span class="t">/ でコマンドやスキルを呼び出す</span></li>
+              <li><span class="lno">第10回</span><span class="t">差分ビューでコメントして直してもらう</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第11回</span><span class="t">作業を止めずに、ちょっとした質問をする</span></li>
+              <li><span class="lno">第12回</span><span class="t">CLAUDE.md でプロジェクトのルールを伝える</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第13回</span><span class="t">いくつかの作業を同時に進める</span></li>
+              <li><span class="lno">第14回</span><span class="t">ふりかえりと次の一歩</span></li>
+              <li><span class="lno">第15回</span><span class="t">上手な頼み方</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第16回</span><span class="t">計画してから作ってもらう</span></li>
+              <li><span class="lno">第17回</span><span class="t">ファイルとターミナルをアプリの中で開く</span></li>
+              <li><span class="lno">第18回</span><span class="t">よくある作業を頼む</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第19回</span><span class="t">前のセッションを見つけて続ける</span></li>
+              <li><span class="lno">第20回</span><span class="t">会話が長くなったら</span></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="course rv" id="course-jibunshiyou">
+        <figure class="cover"><img src="../../media/course-cover-jibunshiyou.webp" width="1600" height="900" loading="lazy" alt="Claude Code を自分仕様にする"><span class="no">講座 2</span></figure>
+        <div class="cbody">
+          <p class="for">入門を見終えたら</p>
+          <h3>Claude Code を自分仕様にする</h3>
+          <p class="cdesc">スキル、コネクタ、プラグイン、権限のルール、サブエージェント、フック。道具を少しずつ足して、Claude Code を自分の仕事に合わせていきます。</p>
+          <ul class="chips"><li><svg class="ic ic-list-video" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21 5H3" /><path d="M10 12H3" /><path d="M10 19H3" /><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" /></svg>全8回</li><li><svg class="ic ic-timer" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>1本60〜90秒</li><li><svg class="ic ic-clock" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>合計 約11分</li></ul>
+          <div class="free">
+            <h4><svg class="ic ic-gift" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg>無料で見られる回<small>8回のうち3回</small></h4>
+            <ul>
+              <li><span class="lno">第1回</span><span>自分仕様にする道具の全体図</span></li>
+              <li><span class="lno">第2回</span><span>自分のスキルを作る</span></li>
+              <li><span class="lno">第7回</span><span>フックで自動化する</span></li>
+            </ul>
+          </div>
+          <div class="cacts">
+            <a class="btn line" href="/classroom/course/1795093146757-lmdql2pa"><svg class="ic ic-circle-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg><span class="vh">「Claude Code を自分仕様にする」の</span>無料の回を見る</a>
+          </div>
+          <details class="all">
+            <summary>全8回の内容を見る<svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <ol class="lessons">
+              <li><span class="lno">第1回</span><span class="t">自分仕様にする道具の全体図</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第2回</span><span class="t">自分のスキルを作る</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第3回</span><span class="t">コネクタでほかのツールとつなぐ</span></li>
+              <li><span class="lno">第4回</span><span class="t">プラグインを入れる</span></li>
+              <li><span class="lno">第5回</span><span class="t">権限のルールを決める</span></li>
+              <li><span class="lno">第6回</span><span class="t">サブエージェントに任せる</span></li>
+              <li><span class="lno">第7回</span><span class="t">フックで自動化する</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第8回</span><span class="t">最終回：ふりかえりと次の一歩</span></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="course rv" id="course-site">
+        <figure class="cover"><img src="../../media/course-cover-no-code-website.webp" width="1600" height="900" loading="lazy" alt="コードを書かずに、自分のサイトを作って公開する"><span class="no">講座 3</span></figure>
+        <div class="cbody">
+          <p class="for">プログラミングの経験がない人へ</p>
+          <h3>コードを書かずに、<wbr>自分のサイトを作って公開する</h3>
+          <p class="cdesc">Claude Code に頼んで自分のサイトを作り、GitHub Pages でインターネットに公開するところまで進めます。例に出てくる弁護士は、架空の人物です。</p>
+          <ul class="chips"><li><svg class="ic ic-list-video" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21 5H3" /><path d="M10 12H3" /><path d="M10 19H3" /><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" /></svg>全11回</li><li><svg class="ic ic-timer" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>1本1〜2分</li><li><svg class="ic ic-clock" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>合計 約17分</li></ul>
+          <div class="free">
+            <h4><svg class="ic ic-gift" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg>無料で見られる回<small>11回のうち4回</small></h4>
+            <ul>
+              <li><span class="lno">第1回</span><span>これから作るもの</span></li>
+              <li><span class="lno">第2回</span><span>ページを作ってもらう</span></li>
+              <li><span class="lno">第6回</span><span>HTML と CSS をのぞいてみる</span></li>
+              <li><span class="lno">第9回</span><span>スキルでデザインを良くしてもらう</span></li>
+            </ul>
+          </div>
+          <div class="cacts">
+            <a class="btn line" href="/classroom/course/1795437269884-kd277y5m"><svg class="ic ic-circle-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg><span class="vh">「コードを書かずに、自分のサイトを作って公開する」の</span>無料の回を見る</a>
+          </div>
+          <details class="all">
+            <summary>全11回の内容を見る<svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <ol class="lessons">
+              <li><span class="lno">第1回</span><span class="t">これから作るもの</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第2回</span><span class="t">ページを作ってもらう</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第3回</span><span class="t">確かめて、手直ししてもらう</span></li>
+              <li><span class="lno">第4回</span><span class="t">GitHub のアカウントを作る</span></li>
+              <li><span class="lno">第5回</span><span class="t">GitHub Pages で公開する</span></li>
+              <li><span class="lno">第6回</span><span class="t">HTML と CSS をのぞいてみる</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第7回</span><span class="t">GitHub とつないで、Claude に公開してもらう</span></li>
+              <li><span class="lno">第8回</span><span class="t">スキルを入れる</span></li>
+              <li><span class="lno">第9回</span><span class="t">スキルでデザインを良くしてもらう</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第10回</span><span class="t">無料の画像を使う</span></li>
+              <li><span class="lno">第11回</span><span class="t">最終回：ふりかえりと次の一歩</span></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="course rv" id="course-app">
+        <figure class="cover"><img src="../../media/course-cover-mobile-app.webp" width="1600" height="900" loading="lazy" alt="Claude Code と作る、はじめてのスマホアプリ"><span class="no">講座 4</span></figure>
+        <div class="cbody">
+          <p class="for">はじめてアプリを作る人へ</p>
+          <h3>Claude Code と作る、<wbr>はじめてのスマホアプリ</h3>
+          <p class="cdesc">Claude Code に頼みながら、Flutter でスマホアプリ「やることメモ」を作ります。コードを書くのは Claude Code。あなたは、やりたいことを伝えて、変わったところを読んで、動かして確かめます。使うのは Windows のパソコンと、Android のエミュレーター（パソコンの中で動く仮のスマホ）です。</p>
+          <ul class="chips"><li><svg class="ic ic-list-video" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M21 5H3" /><path d="M10 12H3" /><path d="M10 19H3" /><path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" /></svg>全17回</li><li><svg class="ic ic-timer" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>1本1分半〜2分半</li><li><svg class="ic ic-clock" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>合計 約34分</li></ul>
+          <div class="free">
+            <h4><svg class="ic ic-gift" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg>無料で見られる回<small>17回のうち5回</small></h4>
+            <ul>
+              <li><span class="lno">第1回</span><span>Flutter ってなに？これから作るもの</span></li>
+              <li><span class="lno">第4回</span><span>Claude Code にプロジェクトを作ってもらう</span></li>
+              <li><span class="lno">第9回</span><span>ウィジェットの基本</span></li>
+              <li><span class="lno">第13回</span><span>やることメモ② 入力して追加できるようにしてもらう</span></li>
+              <li><span class="lno">第16回</span><span>エラーが出たときは</span></li>
+            </ul>
+          </div>
+          <div class="cacts">
+            <a class="btn line" href="/classroom/course/1796005166937-z4oe23nt"><svg class="ic ic-circle-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg><span class="vh">「Claude Code と作る、はじめてのスマホアプリ」の</span>無料の回を見る</a>
+          </div>
+          <details class="all">
+            <summary>全17回の内容を見る<svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+            <ol class="lessons">
+              <li><span class="lno">第1回</span><span class="t">Flutter ってなに？これから作るもの</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第2回</span><span class="t">道具を入れる①：Git と VS Code</span></li>
+              <li><span class="lno">第3回</span><span class="t">道具を入れる②：VS Code から Flutter を入れる</span></li>
+              <li><span class="lno">第4回</span><span class="t">Claude Code にプロジェクトを作ってもらう</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第5回</span><span class="t">Claude Code にコードを説明してもらう</span></li>
+              <li><span class="lno">第6回</span><span class="t">小さな変更を頼んで、差分を読む</span></li>
+              <li><span class="lno">第7回</span><span class="t">Android のエミュレーターを用意する</span></li>
+              <li><span class="lno">第8回</span><span class="t">スマホの画面で動かす</span></li>
+              <li><span class="lno">第9回</span><span class="t">ウィジェットの基本</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第10回</span><span class="t">並べ方の基本</span></li>
+              <li><span class="lno">第11回</span><span class="t">動く画面を作ってもらう</span></li>
+              <li><span class="lno">第12回</span><span class="t">やることメモ① リストを表示してもらう</span></li>
+              <li><span class="lno">第13回</span><span class="t">やることメモ② 入力して追加できるようにしてもらう</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第14回</span><span class="t">やることメモ③ ごみ箱で消す、線を引く</span></li>
+              <li><span class="lno">第15回</span><span class="t">やることメモ④ 閉じても残るようにしてもらう</span></li>
+              <li><span class="lno">第16回</span><span class="t">エラーが出たときは</span><span class="ftag">無料</span></li>
+              <li><span class="lno">第17回</span><span class="t">最終回：ふりかえりと次の一歩</span></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <div class="band rv">
+      <p class="h">4つの講座を、全部見られます。</p>
+      <p>続けられそうなら、メンバーに。月額 ¥4,980（税込）、いつでも解約できます。</p>
+      <p class="cta-note">プランは登録のあとで選べます</p>
+      <a class="btn lg" href="/register">アカウントを作る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      <p class="sub-link"><a class="link" href="#faq">よくある質問を読む</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="soon">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">COMING SOON</p>
+      <h2>これから追加する予定の講座</h2>
+      <p class="sub">下の講座は、いま準備しているところです。まだ見られません。追加されたら、メンバーは追加の料金なしで見られます。</p>
+    </div>
+    <ul class="soon-grid">
+      <li class="soon rv"><span class="si"><svg class="ic ic-app-window" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M10 4v4" /><path d="M2 8h20" /><path d="M6 4v4" /></svg></span><div><span class="stag">今後追加予定</span><h3>Web アプリを作る</h3><p>入力したデータを保存できる、小さな Web アプリを作ります。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-gamepad-2" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg></span><div><span class="stag">今後追加予定</span><h3>ブラウザで遊べるゲームを作る</h3><p>かんたんなゲームを作って、遊びながら直していきます。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-clapperboard" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956" /><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m6.18 5.276 3.1 3.899" /></svg></span><div><span class="stag">今後追加予定</span><h3>アニメーション動画を作る</h3><p>動きのある動画を、コードで作ります。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-mouse-pointer-click" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M14 4.1 12 6" /><path d="m5.1 8-2.9-.8" /><path d="m6 12-1.9 2" /><path d="M7.2 2.2 8 5.1" /><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></svg></span><div><span class="stag">今後追加予定</span><h3>動きのある Web ページを作る</h3><p>クリックやスクロールに反応するページを作ります。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-calendar-clock" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M16 14v2.2l1.6 1" /><path d="M16 2v3" /><path d="M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338" /><path d="M3 9h5.859" /><path d="M8 2v3" /><circle cx="16" cy="16" r="6" /></svg></span><div><span class="stag">今後追加予定</span><h3>くり返しの作業を、決まった時間に任せる</h3><p>毎日や毎週の作業を、スケジュールで動かします。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-table" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 3v18" /><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M3 15h18" /></svg></span><div><span class="stag">今後追加予定</span><h3>表やデータを整理してもらう</h3><p>CSV や表の集計、並べ替えを頼みます。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-chart-column" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg></span><div><span class="stag">今後追加予定</span><h3>Python でデータを分析する</h3><p>データを読み込んで、グラフにするまで。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-file-text" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><div><span class="stag">今後追加予定</span><h3>資料や文書づくりを手伝ってもらう</h3><p>下書きや、決まった形の文書づくりを頼みます。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-git-branch" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15 6a9 9 0 0 0-9 9V3" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /></svg></span><div><span class="stag">今後追加予定</span><h3>Git と GitHub の基本</h3><p>変更の記録の残し方と、元への戻し方。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-git-pull-request" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><line x1="6" x2="6" y1="9" y2="21" /></svg></span><div><span class="stag">今後追加予定</span><h3>GitHub からレビューや修正を頼む</h3><p>GitHub の上から、Claude Code に作業を頼みます。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-globe" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><div><span class="stag">今後追加予定</span><h3>ブラウザの操作を任せる</h3><p>Chrome での確認や操作を、Claude Code に任せます。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-flask-conical" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg></span><div><span class="stag">今後追加予定</span><h3>テストを書いて、壊れていないか確かめる</h3><p>作ったものが動くかどうかを、テストで確かめます。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-shield" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg></span><div><span class="stag">今後追加予定</span><h3>安全に使うための設定</h3><p>権限やデータの扱いを、もう一歩くわしく。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-users" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><div><span class="stag">今後追加予定</span><h3>チームで Claude Code を使う</h3><p>設定やルールを、チームで共有する方法です。</p></div></li>
+      <li class="soon rv"><span class="si"><svg class="ic ic-terminal" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></svg></span><div><span class="stag">今後追加予定</span><h3>ターミナルで Claude Code を使う</h3><p>アプリのかわりに、ターミナルから使う方法です。</p></div></li>
+    </ul>
+    <p class="note">内容や順番は変わることがあります。公開の時期は、まだ決まっていません。</p>
+  </div>
+</section>
+
+<section class="sec mint" id="community">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">COMMUNITY</p>
+      <h2>止まったときは、<wbr><span class="mk">コミュニティで聞けます</span></h2>
+      <p class="sub">メンバーになると、講座のコミュニティに投稿できます。ひとりで調べても進めないとき、使ってみてください。</p>
+    </div>
+    <div class="comm">
+      <ol class="comm-steps">
+        <li class="rv"><span class="ci"><svg class="ic ic-message-circle-question" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg></span><div><h3>質問を投稿する</h3><p>どの講座の、どの回で止まったのか。何をしたら、どうなったのか。そのまま書いて投稿できます。</p></div></li>
+        <li class="rv"><span class="ci"><svg class="ic ic-image-plus" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg></span><div><h3>画像や動画をつける</h3><p>画面のスクリーンショットや、操作を録画した動画をつけられます（画像は10MB、動画は100MBまで）。言葉にしにくいところも伝わります。</p></div></li>
+        <li class="rv"><span class="ci"><svg class="ic ic-messages-square" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span><div><h3>答えが返ってくる</h3><p>ほかのメンバーや、講座をつくった私たちが答えます。ほかの人の質問と答えを読むだけでも、ヒントが見つかります。</p></div></li>
+      </ol>
+      <div class="comm-side">
+      <img class="comm-img rv" src="media/gen-community.webp" width="1200" height="800" alt="3人がそれぞれのパソコンの前で、吹き出しで質問と答えをやりとりしているイラスト" loading="lazy">
+      <div class="comm-card rv">
+        <span class="comm-big" aria-hidden="true"><svg class="ic ic-messages-square" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></span>
+        <p class="comm-lead">読むだけなら、登録しなくてもできます。</p>
+        <p class="comm-note">投稿やコメントはメンバーだけですが、読むだけなら登録なしでもできます。いまのせている投稿は、使い方がわかるように運営が作った見本（サンプル投稿）です。</p>
+        <div class="comm-cta">
+          <a class="btn" href="/register">アカウントを作る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+          <a class="link" href="https://academy.nipporia.com/community?tab=posts">投稿の見本を見る<svg class="ic ic-external-link" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg></a>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">PRICE</p>
+      <h2>ひとつのメンバーシップで、<wbr>全部の講座が見られます</h2>
+      <p class="sub">月額と年額があります。どちらにするかは、登録のあとで選べます。</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <p class="pn">月額</p>
+        <p class="amt">¥4,980<small>税込／月</small></p>
+        <p class="ps">いつでも解約できます</p>
+        <a class="btn" href="/register">アカウントを作る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+      <div class="plan best rv">
+        <span class="ribbon">2か月分お得です</span>
+        <p class="pn">年額</p>
+        <p class="amt">¥49,800<small>税込／年</small></p>
+        <p class="ps">いつでも解約できます</p>
+        <a class="btn" href="/register">アカウントを作る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+      </div>
+    </div>
+
+    <div class="common rv">
+      <h3><svg class="ic ic-sparkles" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg>できるようになること</h3>
+      <ul class="gains">
+        <li><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>具体的に頼んで、確かめ方も一緒に渡せる</li>
+        <li><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>変更を確かめてから、受け入れられる</li>
+        <li><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>権限のルールで、触ってほしくないものを守れる</li>
+        <li><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>CLAUDE.md やスキルで、毎回の説明を減らせる</li>
+        <li><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>自分のサイトを作って、インターネットに公開できる</li>
+        <li><svg class="ic ic-check" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>わからないところを、コミュニティで質問できる</li>
+      </ul>
+      <dl class="terms">
+        <div><dt>動画</dt><dd>4講座・全56回<span class="nw">（合計 約1時間26分）</span>・<span class="nw">全回字幕つき</span></dd></div>
+        <div><dt>見られる端末</dt><dd>パソコン、スマホ、タブレット</dd></div>
+        <div><dt>含まれるもの</dt><dd>いまある4つの講座の全レッスン。これから増える講座。コミュニティでの質問や投稿。</dd></div>
+        <div><dt>見られる期間</dt><dd>メンバーのあいだは、いつでも。解約しても、次の更新日までは見られます。</dd></div>
+        <div><dt>返金</dt><dd>デジタルコンテンツのため、お支払い後の返金はしていません。解約すれば、次の更新日からは請求されません。</dd></div>
+      </dl>
+      <p class="need"><svg class="ic ic-laptop" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /><path d="M20.054 15.987H3.946" /></svg><span><b>別に必要なもの</b>Windows か Mac のパソコンと、Claude の有料プランです。Claude の料金は講座代に入っていないので、最新の金額は Anthropic の公式サイトで確かめてください。</span></p>
+      <p class="pay">お支払い：クレジットカード<span class="nw">（Stripe の決済ページ）</span>・<a href="/tokushoho">特定商取引法に基づく表記</a></p>
+    </div>
+
+    <h3 class="flow-h rv">お申し込みの流れ</h3>
+    <ol class="flow">
+      <li class="rv"><span class="fi"><svg class="ic ic-circle-play" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg></span>無料の回を見て、続けられそうか確かめます</li>
+      <li class="rv"><span class="fi"><svg class="ic ic-user-plus" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></svg></span>「アカウントを作る」から、名前とメールアドレスを登録します</li>
+      <li class="rv"><span class="fi"><svg class="ic ic-credit-card" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></svg></span>登録のあと、月額か年額を選んでお支払いをします</li>
+      <li class="rv"><span class="fi"><svg class="ic ic-rocket" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>すぐに、すべての講座の全レッスンとコミュニティが使えます</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec mint" id="faq">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eyebrow">FAQ</p>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>プログラミングの経験がなくても大丈夫ですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>大丈夫です。どの講座も、やってほしいことをふだんの言葉で伝えるところから始めます。「コードを書かずに、自分のサイトを作って公開する」と「Claude Code と作る、はじめてのスマホアプリ」は、プログラミングの経験がない人に向けて作りました。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>どの講座から見ればいいですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>Claude Code を使うのがはじめてなら、「Claude Code 入門」からどうぞ。自分のサイトを作りたい人は、「コードを書かずに、自分のサイトを作って公開する」から、スマホアプリを作りたい人は「Claude Code と作る、はじめてのスマホアプリ」から始めてもかまいません。アプリの準備がまだなら、入門の第3回と第4回もあわせて見てください。「Claude Code を自分仕様にする」は、入門を見終えてからがおすすめです。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>無料で見られるのは、どの回ですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>どの講座も、約3割の回が無料です。「入門」は第1・4・10・12・15・18回、「自分仕様にする」は第1・2・7回、「自分のサイトを作って公開する」は第1・2・6・9回、「はじめてのスマホアプリ」は第1・4・9・13・16回。登録しなくても見られます。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>これから追加される講座も見られますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>はい。メンバーなら、追加の料金なしで見られます。「今後追加予定」の講座はいま準備しているところで、公開の時期はまだ決まっていません。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>コミュニティでは、何ができますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>質問を投稿したり、ほかのメンバーの投稿にコメントしたりできます。画像や動画もつけられます。投稿やコメントはメンバーだけ、読むのは登録なしでもできます。いまある投稿は、運営が作った見本です。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>この講座は Anthropic の公式講座ですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>いいえ。Nipporia（ニッポリア）が制作した講座です。内容は Claude Code の公式ドキュメント（日本語版）に沿っています。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>AI にパソコンのファイルを触らせるのが不安です。</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>権限モードを「Manual」にしておけば、ファイルを書き換える前に毎回確認してくれます。どこがどう変わるのかを見てから、承認するか拒否するかを選べます。「入門」の第5回で、実際の画面を見ながら説明しています。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>パソコンは必要ですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>動画は、スマホやタブレットでも見られます。ただ、Claude Code を実際に使って練習するには、Windows か Mac のパソコンが必要です。「自分のサイトを作って公開する」では、GitHub のアカウント（無料で作れます）も使います。「はじめてのスマホアプリ」は Windows のパソコンで進めます。アプリはパソコンの中の仮のスマホ（Android のエミュレーター）で動かすので、手元にスマホがなくても大丈夫です。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>アプリの画面が英語でも大丈夫ですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>ボタンなど、画面の一部は英語で表示されます。動画では、どこを見て、どこを押すのかに印を付けて説明します。Claude Code へのお願いは、日本語で書けます。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>Claude の料金は講座の価格に入っていますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>入っていません。Claude Code を使うには、Claude の有料プランが別に必要です。金額は変わることがあるので、Anthropic の公式サイトで確かめてください。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>支払い方法は何がありますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>クレジットカードで払えます。お支払いは Stripe の決済ページで行います。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>申し込んだあと、どうやって見ますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>お支払いが終わると、そのまま視聴サイトで、すべての講座の全レッスンが見られます。同じメールアドレスでログインすれば、スマホやタブレットからも見られます。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>動画はいつまで見られますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>メンバーでいるあいだは、いつでも見られます。解約しても、次の更新日までは見られます。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>解約はどうすればいいですか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>視聴サイトの「サブスクリプション管理」から、いつでも解約できます。解約の手数料はかかりません。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>返金はできますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>デジタルコンテンツのため、お支払い後の返金はしていません。そのかわり、どの講座も約3割の回は登録なしで見られます。続けられそうか確かめてから申し込んでください。こちらの不具合で見られないときは、info@nipporia.com までご連絡ください。</p></div>
+      </details>
+      <details class="rv">
+        <summary><span class="qa q" aria-hidden="true">Q</span><span>領収書は出ますか？</span><svg class="ic ic-chevron-down chev" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ans-row"><span class="qa a" aria-hidden="true">A</span><p>お支払いのたびに、Stripe から領収書がメールで届きます。宛名など、ほかに必要なことがあれば info@nipporia.com までご相談ください。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="band closing rv">
+      <img class="illo" src="media/gen-relief.webp" width="600" height="600" alt="ノートパソコンの前で、ほっとした顔で笑っている人のイラスト" loading="lazy">
+      <div>
+        <h2>まずは無料の回から、<wbr>見てみてください。</h2>
+        <p>続けられそうなら、メンバーに。月額 ¥4,980（税込）、いつでも解約できます。</p>
+        <div class="ctas">
+          <a class="btn lg" href="/register">アカウントを作る<svg class="ic ic-arrow-right" aria-hidden="true" focusable="false"xmlns="http://www.w3.org/2000/svg"width="24"height="24"viewBox="0 0 24 24"fill="none"stroke="currentColor"stroke-width="2"stroke-linecap="round"stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+          <a class="link" href="#curriculum">無料で見られる回を探す</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="運営の情報">
+      <a href="/tokushoho">特定商取引法に基づく表記</a>
+      <a href="/terms">利用規約</a>
+      <a href="/privacy-policy">プライバシーポリシー</a>
+      <a href="mailto:info@nipporia.com">お問い合わせ</a>
+    </nav>
+    <p>運営：Nipporia（ニッポリア）</p>
+    <p>Claude および Claude Code は Anthropic の商標です。本講座は Anthropic が提供・承認するものではありません。</p>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar" aria-hidden="true">
+  <div class="p">¥4,980<small>税込／月</small><span>いつでも解約できます</span></div>
+  <a class="btn sm" href="/register" tabindex="-1">登録する</a>
+</div>
+
+<script>
+(function(){
+  /* スマホ下部の申し込みバー：ヒーローを過ぎてから、料金の場所に来るまで表示 */
+  var bar=document.getElementById('buybar'),hero=document.getElementById('top'),price=document.getElementById('price');
+  if(!('IntersectionObserver' in window)||!bar)return;
+  var heroOut=false,priceIn=false;
+  function update(){var on=heroOut&&!priceIn;bar.classList.toggle('show',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelector('a').tabIndex=on?0:-1;}
+  new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;update();}).observe(hero);
+  new IntersectionObserver(function(e){priceIn=e[0].isIntersecting;update();}).observe(price);
+})();
+(function(){
+  /* スクロールで表示・数字のカウントアップ（動きを減らす設定のときは何もしない） */
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.getAttribute('data-count'),t0=null;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    el.textContent='0';requestAnimationFrame(step);});},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
+})();
+</script>
+<script type="module">
+/* 日本語の改行：BudouX で文節の切れ目を入れる（見出しと短い文だけ） */
+import('../../js/budoux/ja.js').then(function(m){
+  document.querySelectorAll('h1,h2,h3,h4,summary,figcaption,.lead,p.sub,.trust li,.nums .l,.turn p,.band .h,.checks li,.flow li,.gains li,.free li>span:last-child,.lessons .t,.soon p,.ans .q,.plan .ps,.make .k').forEach(function(el){
+    if(el.querySelector('p,li,h2,h3,ul,ol,dl,video'))return;
+    try{m.parser.applyToElement(el);}catch(e){}
+  });
+}).catch(function(){});
+</script>
+</body>
+</html>

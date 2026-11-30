@@ -81,7 +81,7 @@ The 「みんなの投稿」 tab has 10 labeled example threads (questions about
 
 ## Production (Cloud Run)
 
-One Cloud Run service, `nipporia-academy` in `asia-northeast1`, project `nipporia-lp-493210`, mapped to **academy.nipporia.com**. The root `Dockerfile` builds the React app and the API into one image; Express serves the site, the API under `/api`, and the course landing page under `/claude-code/` (from `landing/`). The bare domain redirects to `/claude-code/`.
+One Cloud Run service, `nipporia-academy` in `asia-northeast1`, project `nipporia-lp-493210`, mapped to **academy.nipporia.com**. The root `Dockerfile` builds the React app and the API into one image; Express serves the site, the API under `/api`, and the course landing page under `/claude-code/` (from `landing/`). The bare domain redirects to `/claude-code/`. Saved LP designs live under `landing/claude-code/samples/<name>/` and are served at `/claude-code/samples/`. They carry `noindex` and no tracking, and they reuse the live page's `media/` and `js/` through `../../` paths. To try one live, copy its `index.html` up to `landing/claude-code/`, switch the `../../` paths back, and paste the tracking block from the current page.
 
 - Deploy: automatic on every push or merged PR to `main` (`.github/workflows/deploy.yml`, visible in the Actions tab). GitHub signs in to Google Cloud without keys (Workload Identity Federation, provider `github/nipporia-academy`, trusted only for this repo's `main`) as `academy-deployer`; images are built by `academy-builder`. By hand: `bash deploy/deploy.sh` (build + deploy) or `bash deploy/deploy.sh <tag>` (redeploy an existing image).
 - Secrets are in Secret Manager (`academy-*`), read by the service account `nipporia-academy-run`. Nothing secret is in the repo.
