@@ -386,6 +386,15 @@ section{padding:72px 0;position:relative}
 .price .until{margin-top:10px;font-weight:700}
 .price .until em{font-style:normal;display:inline-block;margin-left:4px;padding:2px 12px;border-radius:999px;background:var(--yellow);color:var(--navy)}
 .price .after{font-size:14px;color:var(--muted);margin-top:6px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+@media (max-width:520px){.plans{grid-template-columns:1fr;gap:18px}}
+.plan{position:relative;border:2px solid var(--line);border-radius:14px;background:#fff;padding:22px 14px 18px;text-align:center}
+.plan.best{border-color:var(--navy);box-shadow:0 14px 30px -24px rgba(26,38,89,.6)}
+.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 12px;border-radius:999px;background:var(--yellow);color:var(--navy);font-size:13px;font-weight:900}
+.plan .n{font-size:15px;font-weight:900;color:var(--ink)}
+.plan .a{font-family:var(--en);font-size:clamp(34px,8vw,44px);font-weight:800;color:var(--navy);line-height:1.15;margin-top:4px}
+.plan .a small{font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:700;color:var(--ink);margin-left:4px}
+.plan .s{font-size:13px;color:var(--muted);margin-top:4px}
 .price h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;margin:28px 0 6px;text-align:left}
 .price h3 .i{width:20px;height:20px;color:var(--navy)}
 .gains{list-style:none;padding:0;margin:0;text-align:left}
@@ -937,9 +946,11 @@ footer p{text-wrap:pretty}
     <div class="price" data-r>
       <p class="ph"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>メンバーシップ</p>
       <div class="pb">
-        <p class="amount num">¥4,980<small>税込／月</small></p>
-        <p class="until num"><span class="nw">年額なら ¥49,800（税込）。</span><em class="nw">2か月分お得です。</em></p>
-        <p class="after">いつでも解約できます</p>
+        <div class="plans">
+          <div class="plan"><p class="n">月額プラン</p><p class="a num">¥4,980<small>税込／月</small></p><p class="s">毎月のお支払い</p></div>
+          <div class="plan best"><span class="tag">2か月分お得</span><p class="n">年額プラン</p><p class="a num">¥49,800<small>税込／年</small></p><p class="s num">月あたり ¥4,150</p></div>
+        </div>
+        <p class="after"><span class="nw">中身はどちらも同じです。</span><span class="nw">いつでも解約できます</span></p>
 
         <h3><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>できるようになること</h3>
         <ul class="gains">
