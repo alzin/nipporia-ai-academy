@@ -453,12 +453,10 @@ footer p{text-wrap:pretty}
 @media (min-width:768px){footer{padding-bottom:40px}}
 
 /* ---------- SP bar ---------- */
-.buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -12px rgba(26,38,89,.35);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -12px rgba(26,38,89,.35);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .buybar.show{transform:none}
-.buybar .p{font-family:var(--en);font-weight:800;font-size:20px;line-height:1.2;color:var(--navy)}
-.buybar .p small{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:700;margin-left:2px;color:var(--ink)}
-.buybar .p span{display:block;font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:500;color:var(--muted)}
-.buybar .btn.sm{min-height:48px;padding:0 22px;font-size:15px}
+.buybar .btn.sm{flex:1 1 0;min-width:0;min-height:48px;padding:0 10px;font-size:15px;white-space:nowrap}
+@media (max-width:359px){.buybar{gap:8px;padding-left:10px;padding-right:10px}.buybar .btn.sm{padding:0 6px;font-size:14px}}
 @media (min-width:768px){.buybar{display:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -1086,18 +1084,20 @@ footer p{text-wrap:pretty}
 </footer>
 
 <div class="buybar" id="buybar" aria-hidden="true">
-  <div class="p num">¥4,980<small>税込／月</small><span>いつでも解約できます</span></div>
-  <a class="btn sm" href="/register" tabindex="-1">登録する</a>
+  <a class="btn line sm" href="/classroom/course/1795069779737-c66hwbqk" tabindex="-1" data-cta="sticky_free_lessons">無料の動画を見る</a>
+  <a class="btn sm" href="/register" tabindex="-1" data-cta="sticky_register">無料で登録</a>
 </div>
 
 <script>
 (function(){
   var d=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* スマホ下部のバーのボタンが押されたら GA4 に記録（計測がないページでは何もしない） */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a&&typeof window.gtag==='function')window.gtag('event','cta_click',{cta_id:a.getAttribute('data-cta')});});
   /* スマホ下部の申し込みバー：ヒーローを過ぎてから、料金の場所に来るまで表示 */
   var bar=document.getElementById('buybar'),hero=document.getElementById('top'),price=document.getElementById('price');
   if('IntersectionObserver' in window&&bar){
     var heroOut=false,priceIn=false;
-    var update=function(){var on=heroOut&&!priceIn;bar.classList.toggle('show',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelector('a').tabIndex=on?0:-1;};
+    var update=function(){var on=heroOut&&!priceIn;bar.classList.toggle('show',on);bar.setAttribute('aria-hidden',on?'false':'true');bar.querySelectorAll('a').forEach(function(a){a.tabIndex=on?0:-1;});};
     new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting;update();}).observe(hero);
     new IntersectionObserver(function(e){priceIn=e[0].isIntersecting;update();}).observe(price);
   }
