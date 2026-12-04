@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "../store/store";
 import {
@@ -64,12 +64,9 @@ export const useCommunityData = (): UseCommunityDataReturn => {
     error: feedbackError,
   } = useSelector((state: RootState) => state.feedback);
 
-  // Fetch initial data when component mounts
-  useEffect(() => {
-    dispatch(fetchAnnouncements({ page: 1, limit: 20 }));
-    dispatch(fetchPosts({ page: 1, limit: 20 }));
-    dispatch(fetchFeedback({ page: 1, limit: 20 }));
-  }, [dispatch]);
+  // No fetch on mount here: CommunityPage calls resetData(tab) for the tab on screen, which
+  // loads it once. Fetching every tab here as well loaded posts twice, and the second response
+  // swapped every image's signed URL, so the images reloaded and the cards jumped.
 
   const loadMore = useCallback(
     (tabValue: TabValue) => {

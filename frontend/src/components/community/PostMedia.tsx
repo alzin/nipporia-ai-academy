@@ -1,5 +1,5 @@
 // frontend/src/components/community/PostMedia.tsx
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   Box,
   CardMedia,
@@ -43,12 +43,33 @@ const formatFileName = (url: string): string => {
   }
 };
 
+/** The file path of a media URL without its query (S3 signatures change on every fetch). */
+const mediaPath = (url: string) => url.split("?")[0];
+
+/**
+ * Keeps the URL the browser already loaded when only the signature changes, so a refetch
+ * doesn't make every image download again (and the card collapse while it does).
+ */
+const useStableUrls = (urls: string[] = []): string[] => {
+  const known = useRef(new Map<string, string>());
+  return urls.map((url) => {
+    const path = mediaPath(url);
+    const kept = known.current.get(path);
+    if (kept) return kept;
+    known.current.set(path, url);
+    return url;
+  });
+};
+
 // --- Main Component ---
 
 export const PostMedia: React.FC<PostMediaProps> = ({
-  mediaUrls,
+  mediaUrls: incomingUrls,
   maxDisplay = 4,
 }) => {
+  const mediaUrls = useStableUrls(incomingUrls);
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
+  const markLoaded = (url: string) => setLoaded((prev) => (prev[mediaPath(url)] ? prev : { ...prev, [mediaPath(url)]: true }));
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -165,14 +186,14 @@ export const PostMedia: React.FC<PostMediaProps> = ({
 
           return (
             <motion.div
-              key={`${url}-${index}`}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
+              key={`${mediaPath(url)}-${index}`}
               style={{
                 position: "relative",
                 width: "100%",
                 ...gridStyle,
+                // A single image gets a fixed 16:10 frame (the picture is fitted inside), so the
+                // card is the same height before and after the image loads
+                ...(displayCount === 1 && mediaType === "image" && { aspectRatio: "16 / 10", height: "auto" }),
               }}
             >
               <Box
@@ -216,7 +237,11 @@ export const PostMedia: React.FC<PostMediaProps> = ({
                     component="img"
                     image={url}
                     alt="投稿の画像"
+                    onLoad={() => markLoaded(url)}
+                    onError={() => markLoaded(url)}
                     sx={{
+                      opacity: loaded[mediaPath(url)] ? 1 : 0,
+                      transition: "opacity .25s ease",
                       width: "100%",
                       height: "100%",
                       // For single images, use contain to show full image, otherwise cover to fill grid

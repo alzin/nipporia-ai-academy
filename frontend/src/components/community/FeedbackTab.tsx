@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, CircularProgress, Typography, Stack, Fade } from "@mui/material";
 import { AnimatePresence } from "framer-motion";
+import { PostSkeletons } from "./PostSkeletons";
 import { PostCard } from "./PostCard";
 import useInfiniteScroll from "../../hooks/useInfiniteScroll";
 import { SnackbarSeverity } from "../../hooks/useSnackbar";
@@ -60,9 +61,7 @@ export const FeedbackTab: React.FC<FeedbackTabProps> = ({
   // Show loading only on initial load
   if (loading && feedback.length === 0) {
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
-        <CircularProgress />
-      </Box>
+      <PostSkeletons />
     );
   }
 
