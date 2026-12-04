@@ -148,7 +148,11 @@ export const CommunityPage: React.FC = () => {
       maxWidth="md"
       sx={{ py: { xs: 2, sm: 3, md: 4 }, px: { xs: 2, sm: 3 } }}
     >
-      <Typography variant="h4" component="h1" gutterBottom>
+      {/* The navbar already says コミュニティ, so the title is for screen readers and search only. */}
+      <Typography
+        component="h1"
+        sx={{ position: "absolute", width: "1px", height: "1px", p: 0, m: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 }}
+      >
         コミュニティ
       </Typography>
 

@@ -21,6 +21,9 @@ export const CommunityTabs: React.FC<CommunityTabsProps> = ({
   showFeedback = true,
   showAnnouncements = false,
 }) => {
+  // A single tab (visitors only see みんなの投稿) adds nothing, so there's no bar.
+  if (!showFeedback && !showAnnouncements) return null;
+
   return (
     <Tabs
       value={value}
