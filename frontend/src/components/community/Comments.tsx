@@ -9,7 +9,6 @@ import {
   TextField,
   Tooltip,
   Button,
-  Avatar,
   Stack,
   IconButton,
   Menu,
@@ -67,6 +66,7 @@ import {
   startDeleteFeedbackComment,
 } from "../../store/slices/feedbackSlice";
 import { linkifyText } from "../../utils/linkify";
+import { MemberAvatar } from "../common/MemberAvatar";
 import { formatDistanceToNow } from "date-fns";
 import { ja } from "date-fns/locale";
 import { formatJaDate } from "../../utils/formatDateAndTime";
@@ -271,9 +271,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
           }}
         >
           <Stack direction="row" spacing={2} alignItems="flex-start">
-            <Avatar sx={{ width: 32, height: 32, flexShrink: 0, fontSize: "0.875rem" }}>
-              {comment.author?.name?.[0] || "?"}
-            </Avatar>
+            <MemberAvatar name={comment.author?.name} src={comment.author?.avatar} size={32} sx={{ fontSize: "0.875rem" }} />
 
             <Box sx={{ flexGrow: 1, minWidth: 0 }}>
               <Stack
@@ -778,11 +776,12 @@ export const Comments: React.FC<CommentsProps> = ({
             </Stack>
           ) : (
           <Stack direction="row" spacing={2} alignItems="flex-start">
-            <Avatar
-              sx={{ width: 40, height: 40, mt: 0.5, display: { xs: "none", sm: "flex" } }}
-            >
-              {userProfile?.name?.[0] || "?"}
-            </Avatar>
+            <MemberAvatar
+              name={userProfile?.name}
+              src={user?.avatarUrl}
+              size={40}
+              sx={{ mt: 0.5, display: { xs: "none", sm: "flex" } }}
+            />
             <Box sx={{ flexGrow: 1 }}>
               <TextField
                 id="comment-input"

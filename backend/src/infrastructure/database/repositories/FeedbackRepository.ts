@@ -151,7 +151,7 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
         userId,
         name: profile?.name || 'メンバー',
         email: '',
-        avatar: '',
+        avatar: profile?.avatarUrl || '',
       };
     } catch (error) {
       console.error('Error fetching author info:', error);

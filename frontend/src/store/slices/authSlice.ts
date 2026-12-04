@@ -9,6 +9,7 @@ export interface User {
   email: string;
   role: string;
   name?: string;
+  avatarUrl?: string | null;
 }
 
 interface AuthState {
@@ -104,6 +105,12 @@ const authSlice = createSlice({
     },
     setCSRFToken: (state, action) => {
       state.csrfToken = action.payload;
+    },
+    // After the member changes their profile photo or name on the profile page.
+    setUserProfile: (state, action: { payload: { name?: string; avatarUrl?: string | null } }) => {
+      if (!state.user) return;
+      if (action.payload.name !== undefined) state.user.name = action.payload.name;
+      if (action.payload.avatarUrl !== undefined) state.user.avatarUrl = action.payload.avatarUrl;
     },
     // Clears auth state locally (no API call). Used when the session can't be refreshed.
     clearAuth: (state) => {
@@ -237,7 +244,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearError, setCSRFToken, setAuthChecking, updateSubscriptionStatus, clearAuth } = authSlice.actions;
+export const { clearError, setCSRFToken, setAuthChecking, updateSubscriptionStatus, clearAuth, setUserProfile } = authSlice.actions;
 
 type AuthLike = Pick<AuthState, 'isAuthenticated' | 'user' | 'status' | 'hasAccessToCourses' | 'isInFreeTrial' | 'freeTrialExpired'>;
 

@@ -22,6 +22,10 @@ export class ProfileEntity {
   @Column({ nullable: true })
   bio!: string;
 
+  // Profile photo (S3 URL under community/<userId>/). null = show the initial instead.
+  @Column({ type: "varchar", nullable: true })
+  avatarUrl!: string | null;
+
   @CreateDateColumn()
   createdAt!: Date;
 

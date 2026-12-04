@@ -58,7 +58,7 @@ export class CreatePostUseCase {
       userId: dto.userId,
       name: profile?.name || 'メンバー',
       email: '',
-      avatar: '',
+      avatar: profile?.avatarUrl || '',
     };
 
     const post = new Post(

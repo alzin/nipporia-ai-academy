@@ -3,6 +3,7 @@ export interface IProfile {
   userId: string;
   name: string;
   bio?: string;
+  avatarUrl?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -14,6 +15,7 @@ export class Profile implements IProfile {
     public name: string,
     public bio: string | undefined,
     public createdAt: Date,
-    public updatedAt: Date
+    public updatedAt: Date,
+    public avatarUrl: string | null = null
   ) {}
 }

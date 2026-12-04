@@ -35,7 +35,8 @@ export class CheckAuthUseCase {
                 id: payload.userId,
                 email: payload.email,
                 role: payload.role,
-                name: profile?.name ?? null
+                name: profile?.name ?? null,
+                avatarUrl: profile?.avatarUrl ?? null
             },
             status: 200
         };

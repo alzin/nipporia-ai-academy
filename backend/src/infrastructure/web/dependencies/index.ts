@@ -160,6 +160,8 @@ import { HandleWebhookUseCase } from "../../../application/use-cases/payment/Han
 // Profile Use Cases
 import { GetMyProfileUseCase } from "../../../application/use-cases/profile/GetMyProfileUseCase";
 import { UpdateProfileUseCase } from "../../../application/use-cases/profile/UpdateProfileUseCase";
+import { UpdateAvatarUseCase } from "../../../application/use-cases/profile/UpdateAvatarUseCase";
+import { RemoveAvatarUseCase } from "../../../application/use-cases/profile/RemoveAvatarUseCase";
 
 // Subscription Use Cases
 import { CheckUserSubscriptionUseCase } from "../../../application/use-cases/subscription/CheckUserSubscriptionUseCase";
@@ -348,6 +350,8 @@ export interface DependencyContainer {
         // Profile
         getMyProfile: GetMyProfileUseCase;
         updateProfile: UpdateProfileUseCase;
+        updateAvatar: UpdateAvatarUseCase;
+        removeAvatar: RemoveAvatarUseCase;
 
         // Subscription
         checkUserSubscription: CheckUserSubscriptionUseCase;
@@ -851,6 +855,14 @@ export const setupDependencies = (): DependencyContainer => {
         updateProfile: new UpdateProfileUseCase(
             repositories.profile
         ),
+        updateAvatar: new UpdateAvatarUseCase(
+            repositories.profile,
+            services.s3Storage
+        ),
+        removeAvatar: new RemoveAvatarUseCase(
+            repositories.profile,
+            services.s3Storage
+        ),
 
         // Subscription Use Cases
         checkUserSubscription,
@@ -1008,7 +1020,9 @@ export const setupDependencies = (): DependencyContainer => {
         ),
         profile: new ProfileController(
             useCases.getMyProfile,
-            useCases.updateProfile
+            useCases.updateProfile,
+            useCases.updateAvatar,
+            useCases.removeAvatar
         ),
 
         subscription: new SubscriptionController(

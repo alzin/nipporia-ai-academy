@@ -55,7 +55,7 @@ export class CreateCommentForAllUseCase {
       userId: dto.userId,
       name: profile?.name || 'メンバー',
       email: '',
-      avatar: '',
+      avatar: profile?.avatarUrl || '',
     };
 
     // 5. Generate optimized comment ID

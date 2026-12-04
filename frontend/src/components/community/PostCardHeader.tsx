@@ -3,16 +3,16 @@ import {
   Stack,
   Typography,
   IconButton,
-  Avatar,
 } from "@mui/material";
+import { MemberAvatar } from "../common/MemberAvatar";
 import { MoreVert } from "@mui/icons-material";
 import { Campaign, Feedback as FeedbackIcon } from "@mui/icons-material";
 import { formatJaDateTime } from "../../utils/formatDateAndTime";
-import { SampleBadge } from "./SampleBadge";
 
 interface PostCardHeaderProps {
   userId?: string;
   name?: string;
+  avatar?: string | null;
   createdAt: string;
   isAnnouncement: boolean;
   isFeedback?: boolean;
@@ -25,6 +25,7 @@ interface PostCardHeaderProps {
 export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
   userId,
   name,
+  avatar,
   createdAt,
   isAnnouncement,
   isFeedback,
@@ -35,9 +36,7 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
 }) => {
   return (
     <Stack direction="row" spacing={2} alignItems="flex-start" mb={2}>
-      <Avatar sx={{ width: { xs: 40, sm: 44 }, height: { xs: 40, sm: 44 } }}>
-        {name?.[0]}
-      </Avatar>
+      <MemberAvatar name={name} src={avatar} size={{ xs: 40, sm: 44 }} />
 
       <Stack direction="column" flexGrow={1} spacing={0.5}>
         <Stack
@@ -50,7 +49,6 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
           <Typography variant="subtitle1" component="p" fontWeight={700} color="text.primary">
             {name || "名前のないユーザー"}
           </Typography>
-          {isSample && <SampleBadge />}
           {isAnnouncement && (
             <Stack direction="row" alignItems="center" spacing={0.5} sx={{ color: "primary.dark" }}>
               <Campaign sx={{ fontSize: 18 }} aria-hidden />

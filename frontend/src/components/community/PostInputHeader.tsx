@@ -1,18 +1,23 @@
 import React from "react";
 import {
+  AccountCircleOutlined,
   AttachFile,
   ExpandLess,
   ExpandMore,
 } from "@mui/icons-material";
 import {
-  Avatar,
   Box,
   Button,
   Collapse,
+  Link,
   Stack,
   TextField,
 } from "@mui/material";
 import { SelectedMedia, MediaUpload } from "./MediaUpload";
+import { useSelector } from "react-redux";
+import { Link as RouterLink } from "react-router-dom";
+import { RootState } from "../../store/store";
+import { MemberAvatar } from "../common/MemberAvatar";
 
 interface PostInputHeaderProps {
   name?: string | null;
@@ -42,13 +47,12 @@ export const PostInputHeader = ({
   handleClearPost,
 }: PostInputHeaderProps) => {
   const hasContent = newPost.trim().length > 0 || selectedMedia.length > 0;
+  const avatarUrl = useSelector((state: RootState) => state.auth.user?.avatarUrl);
 
   return (
     <>
-      <Stack direction="row" spacing={2} mb={2}>
-        <Avatar sx={{ width: 44, height: 44, display: { xs: "none", sm: "flex" } }}>
-          {name?.[0] || "?"}
-        </Avatar>
+      <Stack direction="row" spacing={2} mb={2} useFlexGap>
+        <MemberAvatar name={name} src={avatarUrl} size={44} sx={{ display: { xs: "none", sm: "flex" } }} />
         <Box sx={{ flexGrow: 1 }}>
           <TextField
             fullWidth
@@ -74,6 +78,20 @@ export const PostInputHeader = ({
               },
             }}
           />
+
+          {/* Until the member has a photo: where to set one. */}
+          {!avatarUrl && !hasContent && (
+            <Link
+              component={RouterLink}
+              to="/profile"
+              variant="body2"
+              underline="hover"
+              sx={{ mt: 1, display: "inline-flex", alignItems: "center", gap: 0.5, fontWeight: 600 }}
+            >
+              <AccountCircleOutlined sx={{ fontSize: 18 }} aria-hidden />
+              プロフィール写真を設定する
+            </Link>
+          )}
 
           {selectedMedia.length > 0 && !mediaExpanded && (
             <Box sx={{ mt: 1 }}>

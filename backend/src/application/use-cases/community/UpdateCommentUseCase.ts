@@ -47,7 +47,7 @@ export class UpdateCommentUseCase {
             userId: updatedComment.userId,
             name: profile?.name || 'メンバー',
             email: '',
-            avatar: '',
+            avatar: profile?.avatarUrl || '',
         };
 
         // Include replies for parent comments
@@ -63,7 +63,7 @@ export class UpdateCommentUseCase {
                         userId: reply.userId,
                         name: replyProfile?.name || 'メンバー',
                         email: '',
-                        avatar: '',
+                        avatar: replyProfile?.avatarUrl || '',
                     };
 
                     return reply;

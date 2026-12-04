@@ -28,7 +28,7 @@ export class GetCommentWithRepliesUseCase {
             userId: comment.userId,
             name: profile?.name || 'メンバー',
             email: '',
-            avatar: '',
+            avatar: profile?.avatarUrl || '',
         };
 
         // Always fetch replies for parent comments
@@ -44,7 +44,7 @@ export class GetCommentWithRepliesUseCase {
                         userId: reply.userId,
                         name: replyProfile?.name || 'メンバー',
                         email: '',
-                        avatar: '',
+                        avatar: replyProfile?.avatarUrl || '',
                     };
 
                     return reply;

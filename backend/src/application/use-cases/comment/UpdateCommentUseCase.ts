@@ -45,7 +45,7 @@ export class UpdateCommentUseCase {
             userId: updatedComment.userId,
             name: profile?.name || 'メンバー',
             email: '',
-            avatar: '',
+            avatar: profile?.avatarUrl || '',
         };
 
         return updatedComment;

@@ -1,4 +1,4 @@
-// Content of the labeled example threads in the community (「サンプル投稿」).
+// Content of the example threads in the community.
 // Every author is a made-up sample account. No real learners,
 // no real names, no results or testimonials. Facts were checked against
 // https://code.claude.com/docs/ja/ (and docs.github.com/ja for GitHub Pages).
@@ -7,6 +7,8 @@
 export interface SampleAuthor {
   key: string;
   name: string;
+  /** Profile photo in src/scripts/sample-media/ (AI-made faces of people who do not exist, or drawings). None: the first letter is shown. */
+  avatar?: string;
 }
 
 export interface SampleComment {
@@ -29,13 +31,13 @@ export interface SampleThread {
 }
 
 export const SAMPLE_AUTHORS: SampleAuthor[] = [
-  { key: 'a', name: '佐藤 美咲' },
-  { key: 'b', name: '田中 健太' },
-  { key: 'c', name: '鈴木 翔太' },
-  { key: 'd', name: '高橋 由美' },
-  { key: 'e', name: '伊藤 遥' },
+  { key: 'a', name: '佐藤 美咲', avatar: 'avatar-a.webp' },
+  { key: 'b', name: '田中 健太', avatar: 'avatar-b.webp' },
+  { key: 'c', name: '鈴木 翔太', avatar: 'avatar-c.webp' },
+  { key: 'd', name: '高橋 由美', avatar: 'avatar-d.webp' },
+  { key: 'e', name: '伊藤 遥', avatar: 'avatar-e.webp' },
   { key: 'f', name: '渡辺 直樹' },
-  { key: 'teacher', name: '中村 誠（講師）' },
+  { key: 'teacher', name: '中村 誠（講師）', avatar: 'avatar-teacher.webp' },
 ];
 
 export const SAMPLE_THREADS: SampleThread[] = [

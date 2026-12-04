@@ -35,7 +35,7 @@ export class CreateFeedbackUseCase {
       userId: dto.userId,
       name: profile?.name || 'メンバー',
       email: '',
-      avatar: '',
+      avatar: profile?.avatarUrl || '',
     };
 
     const feedback = new Feedback(

@@ -28,7 +28,7 @@ export class GetCommentByIdUseCase {
             userId: comment.userId,
             name: profile?.name || 'メンバー',
             email: '',
-            avatar: '',
+            avatar: profile?.avatarUrl || '',
         };
 
         return comment;

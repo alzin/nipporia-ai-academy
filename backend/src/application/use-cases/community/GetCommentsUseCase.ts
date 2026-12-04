@@ -73,7 +73,7 @@ export class GetCommentsUseCase {
       userId,
       name: profile?.name || 'メンバー',
       email: '',
-      avatar: '',
+      avatar: profile?.avatarUrl || '',
     };
   }
 }

@@ -27,6 +27,7 @@ import {
   School,
   Groups,
   Logout,
+  AccountCircleOutlined,
   AdminPanelSettings,
   CreditCard,
   KeyboardArrowDown,
@@ -41,6 +42,7 @@ import {
 } from '../../store/slices/videoSlice';
 import { TourVideoModal } from '../welcome-video/TourVideoModal';
 import { BrandLogo, LANDING_PATH } from '../common/BrandLogo';
+import { MemberAvatar } from '../common/MemberAvatar';
 
 export const BRAND_NAME = 'Nipporia AI Academy';
 
@@ -240,8 +242,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 aria-label={displayName ? `${displayName}さんのメニュー` : 'アカウントのメニュー'}
                 aria-haspopup="menu"
                 aria-expanded={Boolean(menuAnchor)}
-                sx={{ fontWeight: 500, maxWidth: { xs: 150, sm: 220 }, px: 1.5 }}
+                sx={{ fontWeight: 500, maxWidth: { xs: 170, sm: 250 }, px: 1, gap: 1 }}
               >
+                <MemberAvatar name={displayName} src={user?.avatarUrl} size={30} sx={{ fontSize: '0.85rem' }} />
                 <Box
                   component="span"
                   sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
@@ -256,6 +259,17 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
                 transformOrigin={{ vertical: 'top', horizontal: 'right' }}
               >
+                <MenuItem
+                  onClick={() => {
+                    navigate('/profile');
+                    closeMenu();
+                  }}
+                >
+                  <ListItemIcon>
+                    <AccountCircleOutlined sx={{ fontSize: 20 }} />
+                  </ListItemIcon>
+                  プロフィール
+                </MenuItem>
                 <MenuItem
                   onClick={() => {
                     navigate('/manage-subscription');

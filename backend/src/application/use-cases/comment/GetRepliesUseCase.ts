@@ -26,7 +26,7 @@ export class GetRepliesUseCase {
                     userId: reply.userId,
                     name: profile?.name || 'メンバー',
                     email: '',
-                    avatar: '',
+                    avatar: profile?.avatarUrl || '',
                 };
 
                 return reply;

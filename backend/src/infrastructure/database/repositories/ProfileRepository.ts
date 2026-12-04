@@ -51,7 +51,8 @@ export class ProfileRepository implements IProfileRepository {
       entity.name,
       entity.bio,
       entity.createdAt,
-      entity.updatedAt
+      entity.updatedAt,
+      entity.avatarUrl ?? null
     );
   }
 
@@ -61,6 +62,7 @@ export class ProfileRepository implements IProfileRepository {
     entity.userId = domain.userId;
     entity.name = domain.name;
     entity.bio = domain.bio || '';
+    entity.avatarUrl = domain.avatarUrl ?? null;
     entity.createdAt = domain.createdAt;
     entity.updatedAt = domain.updatedAt;
     return entity;

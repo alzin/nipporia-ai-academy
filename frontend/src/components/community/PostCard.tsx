@@ -31,7 +31,6 @@ import PostCardDialogs from "./PostCardDialogs";
 import { linkifyText } from "../../utils/linkify";
 
 // Under the header of a sample thread, so nobody reads it as a real learner's post.
-const SAMPLE_POST_NOTE = "運営が作った見本の投稿です。実際の受講者の投稿ではありません。";
 
 interface ComponentItem {
   id: string;
@@ -355,6 +354,7 @@ export const PostCard: React.FC<PostCardProps> = ({
           <PostCardHeader
             userId={post.author?.userId}
             name={post.author?.name}
+            avatar={post.author?.avatar}
             createdAt={post.createdAt}
             isAnnouncement={post.isAnnouncement}
             isFeedback={post.isFeedback}
@@ -363,7 +363,6 @@ export const PostCard: React.FC<PostCardProps> = ({
             isOwnItem={isOwnItem}
             isDeleting={post.isDeleting || false}
           />
-
 
           {/* Content - Editable or Display */}
           {isEditing ? (

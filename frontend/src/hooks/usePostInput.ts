@@ -19,8 +19,9 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
   const dispatch = useDispatch<AppDispatch>();
   const location = useLocation();
 
+  // The dashboard data is not loaded when the community page is opened directly.
   const name = useSelector(
-    (state: RootState) => state.dashboard.data?.user.name
+    (state: RootState) => state.dashboard.data?.user.name || state.auth.user?.name
   );
 
   // Local UI state

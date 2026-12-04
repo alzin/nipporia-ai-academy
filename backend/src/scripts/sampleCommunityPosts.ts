@@ -7,7 +7,7 @@
 //   npm run sample-posts -- remove   delete only the sample rows and their images
 //
 // The database is DATABASE_URL (backend/.env points at the Neon dev branch; set it in
-// the environment to target production). Run the AddSampleFlags migration first.
+// the environment to target production). Run the AddSampleFlags and AddProfileAvatar migrations first.
 //
 // Sample accounts can't be used: inactive, not verified, a password field that is not a
 // bcrypt hash (so no password matches), and @example.com addresses (reserved, no mail).
@@ -57,7 +57,7 @@ async function uploadMedia(files: string[]): Promise<void> {
       Bucket: bucket,
       Key: `${MEDIA_KEY_PREFIX}${file}`,
       Body: body,
-      ContentType: file.endsWith('.png') ? 'image/png' : file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream',
+      ContentType: file.endsWith('.png') ? 'image/png' : file.endsWith('.webp') ? 'image/webp' : file.endsWith('.mp4') ? 'video/mp4' : 'application/octet-stream',
       ContentDisposition: `inline; filename="${file}"`,
       CacheControl: 'public, max-age=31536000',
     }).promise();
@@ -68,6 +68,7 @@ async function uploadMedia(files: string[]): Promise<void> {
 function checkData(): void {
   const authorKeys = new Set(SAMPLE_AUTHORS.map((a) => a.key));
   for (const a of SAMPLE_AUTHORS) {
+    if (a.avatar && !fs.existsSync(path.join(MEDIA_DIR, a.avatar))) throw new Error(`Missing avatar file ${a.avatar}`);
   }
   for (const t of SAMPLE_THREADS) {
     if (!authorKeys.has(t.author)) throw new Error(`Unknown author ${t.author} in ${t.key}`);
@@ -100,10 +101,16 @@ async function refuseCollisions(): Promise<void> {
   if (realPosts.length || realComments.length) throw new Error('Refusing: a non-sample row uses a sample id');
 }
 
+/** Post images and profile photos, all under community/sample-posts/. */
+const allMedia = () => Array.from(new Set([
+  ...SAMPLE_THREADS.flatMap((t) => t.media || []),
+  ...SAMPLE_AUTHORS.flatMap((a) => (a.avatar ? [a.avatar] : [])),
+]));
+
 async function seed(): Promise<void> {
   checkData();
   await refuseCollisions();
-  const media = Array.from(new Set(SAMPLE_THREADS.flatMap((t) => t.media || [])));
+  const media = allMedia();
   if (media.length) await uploadMedia(media);
 
   await AppDataSource.transaction(async (m) => {
@@ -117,9 +124,9 @@ async function seed(): Promise<void> {
         [userId(a.key), emailOf(a.key), DISABLED_PASSWORD, accountsAt],
       );
       await m.query(
-        `INSERT INTO profiles (id, "userId", name, "createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $4)
-         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name`,
-        [`sample-profile-${a.key}`, userId(a.key), a.name, accountsAt],
+        `INSERT INTO profiles (id, "userId", name, "avatarUrl", "createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, $5)
+         ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, "avatarUrl" = EXCLUDED."avatarUrl"`,
+        [`sample-profile-${a.key}`, userId(a.key), a.name, a.avatar ? mediaUrl(a.avatar) : null, accountsAt],
       );
     }
 
@@ -191,8 +198,7 @@ async function remove(): Promise<void> {
     const u = await m.query(`DELETE FROM users WHERE id = ANY($1) AND email LIKE '%@example.com'`, [ids]);
     console.log(`Removed posts ${p[1]}, comments ${c[1]}, likes ${l[1]}, sample accounts ${u[1]}.`);
   });
-  const media = Array.from(new Set(SAMPLE_THREADS.flatMap((t) => t.media || [])));
-  for (const file of media) {
+  for (const file of allMedia()) {
     await s3.deleteObject({ Bucket: bucket, Key: `${MEDIA_KEY_PREFIX}${file}` }).promise();
     console.log(`  deleted ${MEDIA_KEY_PREFIX}${file}`);
   }
@@ -205,6 +211,7 @@ async function status(): Promise<void> {
        (SELECT COUNT(*) FROM comment WHERE "isSample") AS sample_comments,
        (SELECT COUNT(*) FROM post_likes l JOIN posts p ON p.id = l."postId" WHERE p."isSample") AS likes_on_samples,
        (SELECT COUNT(*) FROM users WHERE id LIKE $1) AS sample_accounts,
+       (SELECT COUNT(*) FROM profiles WHERE "userId" LIKE $1 AND "avatarUrl" IS NOT NULL) AS sample_avatars,
        (SELECT COUNT(*) FROM users WHERE id LIKE $1 AND ("isActive" OR isverify)) AS usable_sample_accounts,
        (SELECT COUNT(*) FROM posts WHERE NOT "isSample") AS real_posts`,
     [`${USER_PREFIX}%`],

@@ -83,7 +83,7 @@ export class UpdateAnnouncementCommentUseCase {
                 userId: user.id,
                 name: profile?.name || 'メンバー',
                 email: '',
-                avatar: '',
+                avatar: profile?.avatarUrl || '',
             }
         };
     }

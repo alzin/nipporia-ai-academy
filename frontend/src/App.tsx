@@ -44,6 +44,7 @@ import { AdminCourseDetailPage } from './pages/admin/AdminCourseDetailPage';
 import { AdminVideoPage } from './pages/admin/AdminVideoPage';
 import { SubscriptionSuccessPage } from './pages/SubscriptionSuccessPage';
 import { ManageSubscriptionPage } from './pages/ManageSubscriptionPage';
+import { ProfilePage } from './pages/ProfilePage';
 
 
 function AppContent() {
@@ -158,6 +159,17 @@ function AppContent() {
                 <CommunityPage />
               </Layout>
             </GuestAllowedRoute>
+          }
+        />
+
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <ProfilePage />
+              </Layout>
+            </ProtectedRoute>
           }
         />
 

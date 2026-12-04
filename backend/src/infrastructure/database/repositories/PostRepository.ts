@@ -203,7 +203,7 @@ export class PostRepository implements IPostRepository {
         userId,
         name: profile?.name || 'メンバー',
         email: '',
-        avatar: '',
+        avatar: profile?.avatarUrl || '',
       };
     } catch (error) {
       console.error('Error fetching author info:', error);
