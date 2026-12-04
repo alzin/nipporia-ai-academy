@@ -157,7 +157,7 @@ export const CommunityPage: React.FC = () => {
 
       {/* Create Post Card (shows for posts and feedback tabs) */}
       {(tabValue === 1 || tabValue === 2) &&
-        (canWrite ? <PostInput onShowSnackbar={showSnackbar} /> : <JoinPrompt />)}
+        (canWrite ? <PostInput onShowSnackbar={showSnackbar} /> : !isGuest && <JoinPrompt />)}
 
       {/* Tabs */}
       <CommunityTabs

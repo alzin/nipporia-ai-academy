@@ -1,12 +1,13 @@
 import React from "react";
 import { Paper, Typography, Button, Stack } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useCommunityAccess } from "../../hooks/useCommunityAccess";
 
-/** Replaces the post input for guests and non-members. */
+/**
+ * Replaces the post input for signed-in members without a plan.
+ * Visitors who are not signed in see nothing here: the header already has ログイン and 無料で登録.
+ */
 export const JoinPrompt: React.FC = () => {
   const navigate = useNavigate();
-  const { isGuest } = useCommunityAccess();
 
   return (
     <Paper
@@ -19,29 +20,14 @@ export const JoinPrompt: React.FC = () => {
         alignItems={{ xs: "flex-start", sm: "center" }}
         justifyContent="space-between"
       >
-        <Typography color="text.secondary">
-          {isGuest
-            ? "投稿やコメントは、メンバーになると使えます。登録は無料で、どの講座も約3割の回は無料で見られます。"
-            : "投稿やコメントは、メンバーになると使えます。"}
-        </Typography>
-        {isGuest ? (
-          <Stack direction="row" spacing={1} flexShrink={0} flexWrap="wrap" useFlexGap>
-            <Button variant="contained" onClick={() => navigate("/register")}>
-              無料で登録
-            </Button>
-            <Button variant="outlined" onClick={() => navigate("/login")}>
-              ログイン
-            </Button>
-          </Stack>
-        ) : (
-          <Button
-            variant="contained"
-            sx={{ flexShrink: 0 }}
-            onClick={() => navigate("/subscription")}
-          >
-            メンバーになる
-          </Button>
-        )}
+        <Typography color="text.secondary">投稿やコメントは、メンバーになると使えます。</Typography>
+        <Button
+          variant="contained"
+          sx={{ flexShrink: 0 }}
+          onClick={() => navigate("/subscription")}
+        >
+          メンバーになる
+        </Button>
       </Stack>
     </Paper>
   );
