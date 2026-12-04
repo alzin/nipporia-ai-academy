@@ -362,14 +362,8 @@ export const PostCard: React.FC<PostCardProps> = ({
             onMenuClick={handleMenuClick}
             isOwnItem={isOwnItem}
             isDeleting={post.isDeleting || false}
-            isSample={post.isSample}
           />
 
-          {post.isSample && (
-            <Typography variant="body2" color="text.secondary" component="p" sx={{ mt: -1, mb: 2 }}>
-              {SAMPLE_POST_NOTE}
-            </Typography>
-          )}
 
           {/* Content - Editable or Display */}
           {isEditing ? (

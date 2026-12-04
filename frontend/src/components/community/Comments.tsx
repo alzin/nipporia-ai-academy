@@ -67,7 +67,6 @@ import {
   startDeleteFeedbackComment,
 } from "../../store/slices/feedbackSlice";
 import { linkifyText } from "../../utils/linkify";
-import { SampleBadge } from "./SampleBadge";
 import { formatDistanceToNow } from "date-fns";
 import { ja } from "date-fns/locale";
 import { formatJaDate } from "../../utils/formatDateAndTime";
@@ -292,7 +291,6 @@ const CommentItem: React.FC<CommentItemProps> = ({
                     >
                       {comment.author?.name || "名前のないユーザー"}
                     </Typography>
-                    {comment.isSample && <SampleBadge />}
                   </Stack>
                   <Typography
                     variant="caption"

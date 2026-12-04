@@ -20,7 +20,6 @@ interface PostCardHeaderProps {
   onMenuClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
   isDeleting: boolean;
   isOwnItem?: boolean;
-  isSample?: boolean;
 }
 
 export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
@@ -33,7 +32,6 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
   onMenuClick,
   isDeleting,
   isOwnItem,
-  isSample,
 }) => {
   return (
     <Stack direction="row" spacing={2} alignItems="flex-start" mb={2}>

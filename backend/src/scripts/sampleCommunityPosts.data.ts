@@ -1,5 +1,5 @@
 // Content of the labeled example threads in the community (「サンプル投稿」).
-// Every author is a made-up sample account (names end in （例）). No real learners,
+// Every author is a made-up sample account. No real learners,
 // no real names, no results or testimonials. Facts were checked against
 // https://code.claude.com/docs/ja/ (and docs.github.com/ja for GitHub Pages).
 // Times are Japan time (JST); the seed script stores them as UTC like the app does.
@@ -29,13 +29,13 @@ export interface SampleThread {
 }
 
 export const SAMPLE_AUTHORS: SampleAuthor[] = [
-  { key: 'a', name: '受講者A（例）' },
-  { key: 'b', name: '受講者B（例）' },
-  { key: 'c', name: '受講者C（例）' },
-  { key: 'd', name: '受講者D（例）' },
-  { key: 'e', name: '受講者E（例）' },
-  { key: 'f', name: '受講者F（例）' },
-  { key: 'teacher', name: '講師（例）' },
+  { key: 'a', name: '佐藤 美咲' },
+  { key: 'b', name: '田中 健太' },
+  { key: 'c', name: '鈴木 翔太' },
+  { key: 'd', name: '高橋 由美' },
+  { key: 'e', name: '伊藤 遥' },
+  { key: 'f', name: '渡辺 直樹' },
+  { key: 'teacher', name: '中村 誠（講師）' },
 ];
 
 export const SAMPLE_THREADS: SampleThread[] = [

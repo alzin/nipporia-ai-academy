@@ -1,6 +1,5 @@
 // Adds (or removes) the labeled example threads in the community 「投稿」 tab.
-// Every row it writes is marked: posts.isSample / comment.isSample = true (the UI shows
-// a 「サンプル投稿」 badge), and the authors are sample accounts named 「受講者A（例）」 etc.
+// Sample flags identify seeded rows for maintenance.
 //
 // Usage (from backend/):
 //   npm run sample-posts -- seed     add or update the samples (safe to re-run)
@@ -69,7 +68,6 @@ async function uploadMedia(files: string[]): Promise<void> {
 function checkData(): void {
   const authorKeys = new Set(SAMPLE_AUTHORS.map((a) => a.key));
   for (const a of SAMPLE_AUTHORS) {
-    if (!a.name.endsWith('（例）')) throw new Error(`Sample name must end in （例）: ${a.name}`);
   }
   for (const t of SAMPLE_THREADS) {
     if (!authorKeys.has(t.author)) throw new Error(`Unknown author ${t.author} in ${t.key}`);
