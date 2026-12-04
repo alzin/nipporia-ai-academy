@@ -38,7 +38,7 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
   isSample,
 }) => {
   return (
-    <Stack direction="row" spacing={2} alignItems="flex-start" mb={2}>
+    <Stack direction="row" spacing={{ xs: 1.5, sm: 2 }} alignItems="flex-start" mb={2}>
       <MemberAvatar name={name} src={avatar} size={{ xs: 40, sm: 44 }} />
 
       <Stack direction="column" flexGrow={1} spacing={0.5}>
@@ -75,8 +75,9 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
           )}
         </Stack>
         <Typography variant="body2" color="text.secondary" component="p">
-          <time dateTime={createdAt}>{formatJaDateTime(createdAt)}</time>
-          {isSample && " · サンプル投稿"}
+          <time dateTime={createdAt} style={{ whiteSpace: "nowrap" }}>{formatJaDateTime(createdAt)}</time>
+          {/* On a narrow phone the note moves to its own line as a whole, never 「サンプ／ル投稿」. */}
+          {isSample && <> <span style={{ whiteSpace: "nowrap" }}>· サンプル投稿</span></>}
         </Typography>
       </Stack>
 

@@ -445,7 +445,7 @@ export const PostCard: React.FC<PostCardProps> = ({
 
         <Divider />
 
-        <CardActions sx={{ px: 2 }}>
+        <CardActions sx={{ px: { xs: 1, sm: 2 } }}>
           <PostCardActions
             isLiked={post.isLiked}
             likesCount={post.likesCount}

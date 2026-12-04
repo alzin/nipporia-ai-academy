@@ -1,5 +1,6 @@
 import React from "react";
 import { Stack, Button, Tooltip } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import { useCommunityAccess } from "../../hooks/useCommunityAccess";
 import { ThumbUp, Comment, Share } from "@mui/icons-material";
 
@@ -14,6 +15,14 @@ interface PostCardActionsProps {
   onShare: () => void;
 }
 
+// Tighter on phones so all three fit on one line (down to a 320px screen).
+const buttonSx = {
+  px: { xs: 1, sm: 1.5 },
+  fontSize: { xs: "0.875rem", sm: undefined },
+  whiteSpace: "nowrap",
+  "& .MuiButton-startIcon": { mr: { xs: 0.5, sm: 1 } },
+} as const;
+
 export const PostCardActions: React.FC<PostCardActionsProps> = ({
   isLiked,
   likesCount,
@@ -24,28 +33,30 @@ export const PostCardActions: React.FC<PostCardActionsProps> = ({
   onToggleComments,
   onShare,
 }) => {
-  // Guests and non-members can read but not like
-  const { canWrite, disabledReason } = useCommunityAccess();
+  const navigate = useNavigate();
+  // Guests and non-members can read but not like. A greyed-out button explains nothing on a
+  // phone (no hover for the tooltip), so a tap takes them to log in or to the plans instead.
+  const { canWrite, isGuest, disabledReason } = useCommunityAccess();
+  const handleLike = canWrite ? onToggleLike : () => navigate(isGuest ? "/login" : "/subscription");
 
   return (
     <Stack direction="row" spacing={{ xs: 0.5, sm: 1.5 }} flexGrow={1} flexWrap="wrap" useFlexGap>
       <Tooltip title={disabledReason}>
-        <span>
-          <Button
-            startIcon={<ThumbUp />}
-            color={isLiked ? "primary" : "inherit"}
-            sx={{ px: 1.5 }}
-            onClick={onToggleLike}
-            disabled={isDeleting || !canWrite}
-            aria-pressed={isLiked}
-          >
-            いいね {likesCount}
-          </Button>
-        </span>
+        <Button
+          startIcon={<ThumbUp />}
+          color={isLiked ? "primary" : "inherit"}
+          sx={buttonSx}
+          onClick={handleLike}
+          disabled={isDeleting}
+          aria-pressed={canWrite ? isLiked : undefined}
+          aria-label={canWrite ? undefined : `いいね ${likesCount}（${disabledReason}）`}
+        >
+          いいね {likesCount}
+        </Button>
       </Tooltip>
       <Button
         startIcon={<Comment />}
-        sx={{ px: 1.5 }}
+        sx={buttonSx}
         onClick={onToggleComments}
         disabled={isDeleting}
         color={commentsOpen ? "primary" : "inherit"}
@@ -56,7 +67,7 @@ export const PostCardActions: React.FC<PostCardActionsProps> = ({
       <Button
         startIcon={<Share />}
         color="inherit"
-        sx={{ px: 1.5 }}
+        sx={buttonSx}
         onClick={onShare}
         disabled={isDeleting}
       >

@@ -146,7 +146,7 @@ export const CommunityPage: React.FC = () => {
   return (
     <Container
       maxWidth="md"
-      sx={{ py: { xs: 2, sm: 3, md: 4 }, px: { xs: 2, sm: 3 } }}
+      sx={{ py: { xs: 2, sm: 3, md: 4 }, px: { xs: 1.5, sm: 3 } }}
     >
       {/* The navbar already says コミュニティ, so the title is for screen readers and search only. */}
       <Typography

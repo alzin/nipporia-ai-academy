@@ -152,7 +152,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const { canWrite, disabledReason } = useCommunityAccess();
+  const { canWrite, disabledReason, isGuest } = useCommunityAccess();
   const menuOpen = Boolean(anchorEl);
 
   const canEdit = comment.canEdit ?? currentUserId === comment.userId;
@@ -270,7 +270,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
             position: "relative",
           }}
         >
-          <Stack direction="row" spacing={2} alignItems="flex-start">
+          <Stack direction="row" spacing={{ xs: 1.5, sm: 2 }} alignItems="flex-start">
             <MemberAvatar name={comment.author?.name} src={comment.author?.avatar} size={32} sx={{ fontSize: "0.875rem" }} />
 
             <Box sx={{ flexGrow: 1, minWidth: 0 }}>
@@ -302,17 +302,22 @@ const CommentItem: React.FC<CommentItemProps> = ({
                   </Typography>
                 </Box>
 
-                <IconButton
-                  onClick={handleMenuClick}
-                  disabled={comment.isDeleting}
-                  aria-label="コメントのメニューを開く"
-                  aria-haspopup="menu"
-                  sx={{ width: 44, height: 44, mt: -1, mr: -1, color: "text.secondary" }}
-                >
-                  <MoreVert fontSize="small" />
-                </IconButton>
+                {/* Visitors can't edit or report (reporting needs an account), so no menu. */}
+                {!isGuest && (
+                  <IconButton
+                    onClick={handleMenuClick}
+                    disabled={comment.isDeleting}
+                    aria-label="コメントのメニューを開く"
+                    aria-haspopup="menu"
+                    sx={{ width: 44, height: 44, mt: -1, mr: -1, color: "text.secondary" }}
+                  >
+                    <MoreVert fontSize="small" />
+                  </IconButton>
+                )}
               </Stack>
 
+              {/* On phones the text runs under the avatar too (32px avatar + 12px gap = 5.5). */}
+              <Box sx={{ ml: { xs: -5.5, sm: 0 } }}>
               {isEditing ? (
                 <Box sx={{ mb: 2 }}>
                   <TextField
@@ -389,6 +394,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
                   )}
                 </Stack>
               )}
+              </Box>
             </Box>
           </Stack>
 
