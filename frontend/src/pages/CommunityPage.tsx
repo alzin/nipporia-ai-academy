@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Container, Typography } from "@mui/material";
 import { useSelector } from "react-redux";
 import { RootState } from "../store/store";
@@ -59,40 +59,52 @@ export const CommunityPage: React.FC = () => {
     resetData(tabValue);
   }, [tabValue, resetData]);
 
-  // Handle URL highlight parameter for shared items
+  // Shared link (?highlight=<id>): go to the item as soon as its card is on the page.
+  // (This used to wait a fixed 1 s after every list change and then scroll smoothly, so a
+  // shared link took 1–2 s longer than the load itself, and an older post was never found.)
+  const pendingHighlight = useRef(
+    new URLSearchParams(window.location.search).get("highlight")
+  );
+  const extraPagesLoaded = useRef(0);
+  const clearHighlightTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
   useEffect(() => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const highlightParam = urlParams.get("highlight");
+    const id = pendingHighlight.current;
+    if (!id || loading) return;
 
-    if (highlightParam) {
-      setHighlightedItemId(highlightParam);
+    const itemElement =
+      document.getElementById(`post-${id}`) ||
+      document.getElementById(`announcement-${id}`) ||
+      document.getElementById(`feedback-${id}`);
 
-      const timer = setTimeout(() => {
-        const itemElement =
-          document.getElementById(`post-${highlightParam}`) ||
-          document.getElementById(`announcement-${highlightParam}`) ||
-          document.getElementById(`feedback-${highlightParam}`);
-        if (itemElement) {
-          itemElement.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-          });
+    if (itemElement) {
+      pendingHighlight.current = null;
+      setHighlightedItemId(id);
+      // Jump straight there, like an anchor link; the highlighted border shows where it is.
+      itemElement.scrollIntoView({ behavior: "auto", block: "center" });
 
-          setTimeout(() => {
-            setHighlightedItemId(null);
-            const newParams = new URLSearchParams(window.location.search);
-            newParams.delete("highlight");
-            const newUrl = newParams.toString()
-              ? `${window.location.pathname}?${newParams.toString()}`
-              : window.location.pathname;
-            window.history.replaceState({}, "", newUrl);
-          }, 3000);
-        }
-      }, 1000);
-
-      return () => clearTimeout(timer);
+      clearHighlightTimer.current = setTimeout(() => {
+        setHighlightedItemId(null);
+        const newParams = new URLSearchParams(window.location.search);
+        newParams.delete("highlight");
+        const newUrl = newParams.toString()
+          ? `${window.location.pathname}?${newParams.toString()}`
+          : window.location.pathname;
+        window.history.replaceState({}, "", newUrl);
+      }, 3000);
+      return;
     }
-  }, [items]);
+
+    // Not on the pages loaded so far: load a few more, then give up quietly.
+    if (items.length > 0 && hasMore && !loadingMore && extraPagesLoaded.current < 5) {
+      extraPagesLoaded.current += 1;
+      loadMore(tabValue);
+    } else if (items.length > 0 && !hasMore && !loadingMore) {
+      pendingHighlight.current = null;
+    }
+  }, [items, loading, loadingMore, hasMore, loadMore, tabValue]);
+
+  useEffect(() => () => clearTimeout(clearHighlightTimer.current), []);
 
   // Handle errors with snackbar
   useEffect(() => {
