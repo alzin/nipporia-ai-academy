@@ -1,5 +1,5 @@
 // src/pages/CourseDetailPage.tsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Box,
   Container,
@@ -19,6 +19,7 @@ import { useCourseDetails } from "../hooks/useCourseDetails";
 import { LessonSidebar } from "../components/course-details";
 import { MobileTopBar } from "../components/course-details/MobileTopBar";
 import { LessonView } from "../components/course-details/LessonView";
+import { LessonPrevNext } from "../components/course-details/LessonPrevNext";
 
 export const CourseDetailPage: React.FC = () => {
   const theme = useTheme();
@@ -48,6 +49,17 @@ export const CourseDetailPage: React.FC = () => {
     lessonsContainerRef,
   } = useCourseDetails();
 
+  // Lesson position, for the phone lesson-list button and 前の回 / 次の回
+  const currentIndex = selectedLesson ? lessons.findIndex((l) => l.id === selectedLesson.id) : -1;
+  const prevLesson = currentIndex > 0 ? lessons[currentIndex - 1] : undefined;
+  const nextLesson = currentIndex >= 0 ? lessons[currentIndex + 1] : undefined;
+
+  // A new lesson starts at the top (the main area scrolls, not the window)
+  const mainRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [selectedLesson?.id]);
+
   // Persist sidebar state
   useEffect(() => {
     localStorage.setItem("sidebarCollapsed", String(sidebarCollapsed));
@@ -71,8 +83,6 @@ export const CourseDetailPage: React.FC = () => {
   // Complete the current lesson (logged-in users only) and move to the next one
   const onCompleteInstant = (score?: number) => {
     if (!selectedLesson) return;
-    const currentIndex = lessons.findIndex((l) => l.id === selectedLesson.id);
-    const nextLesson = currentIndex >= 0 ? lessons[currentIndex + 1] : undefined;
 
     if (isAuthenticated && !selectedLesson.isLocked) {
       setSelectedLesson({ ...selectedLesson, isCompleted: true });
@@ -169,12 +179,14 @@ export const CourseDetailPage: React.FC = () => {
       </Drawer>
 
       {/* Main Content */}
-      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, overflowY: "auto" }}>
+      <Box component="main" ref={mainRef} sx={{ flexGrow: 1, minWidth: 0, overflowY: "auto" }}>
         <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
           {isMobile && (
             <MobileTopBar
               title={selectedCourse?.title}
               coverImageUrl={selectedCourse?.coverImageUrl}
+              currentOrder={selectedLesson?.order}
+              totalLessons={lessons.length}
               onOpenDrawer={() => setDrawerOpen(true)}
             />
           )}
@@ -186,6 +198,10 @@ export const CourseDetailPage: React.FC = () => {
             canComplete={isAuthenticated}
             isLoadingNextLesson={completingLesson}
           />
+
+          {selectedLesson && !completingLesson && (
+            <LessonPrevNext prev={prevLesson} next={nextLesson} onSelect={setSelectedLesson} />
+          )}
         </Container>
       </Box>
 
