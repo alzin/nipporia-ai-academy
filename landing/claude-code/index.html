@@ -156,8 +156,11 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .win .bar{display:flex;gap:6px;align-items:center;height:28px;padding:0 12px;background:#E9EDF6}
 .win .bar i{width:9px;height:9px;border-radius:50%;background:#C3CADB}
 .win img{width:100%}
-.hero-vis .main{transform:rotate(-1.2deg)}
-.hero-vis .second{display:none}
+.hero-vis{margin-bottom:40px}
+.hero-vis .photo{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 30px 60px -28px rgba(26,38,89,.55),0 0 0 1px rgba(26,38,89,.08)}
+.hero-vis .photo img{width:100%;height:100%;object-fit:cover}
+.hero-vis .lesson{position:absolute;width:60%;left:-6px;bottom:-34px;transform:rotate(-1.5deg)}
+.win .bar span{margin-left:6px;font-size:10px;font-weight:700;color:#5B6588;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(26,38,89,.5),0 0 0 1px rgba(26,38,89,.06)}
 .chip .ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yellow-soft);color:var(--navy)}
 .chip .ic .i{width:16px;height:16px}
@@ -169,9 +172,10 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
   .hero{padding:56px 0 96px}
   .hero-grid{grid-template-columns:1.02fr 1fr;align-items:center;gap:40px}
   .hero-vis{margin:0;padding:30px 10px 40px 0}
-  .hero-vis .second{display:block;position:absolute;width:58%;right:-18px;bottom:-14px;transform:rotate(2deg)}
+  .hero-vis .lesson{width:58%;left:-36px;bottom:-4px}
+  .win .bar span{font-size:11px}
   .chip.c1{left:-26px;top:6px}
-  .chip.c2{right:auto;left:-10px;bottom:30px}
+  .chip.c2{left:auto;right:-14px;bottom:-14px}
   .chip.c3{display:inline-flex;right:0;top:-8px;animation:bob 5s 2.2s ease-in-out infinite}
 }
 
@@ -486,7 +490,7 @@ footer p{text-wrap:pretty}
     </nav>
     <div class="top-actions">
       <a class="login" href="/login">ログイン</a>
-      <a class="btn sm" href="/register">登録する</a>
+      <a class="btn sm" href="/register">無料で登録</a>
     </div>
   </div>
 </header>
@@ -506,16 +510,16 @@ footer p{text-wrap:pretty}
       </ul>
       <div class="cta-row" data-h="5">
         <div class="cta-box">
-          <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>プランは登録のあとで選べます</span>
-          <a class="btn" href="/register">アカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
-          <span class="under">月額 <b class="num">¥4,980</b>（税込）・いつでも解約できます</span>
+          <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
+          <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
+          <span class="under">すべての回を見るなら月額 <b class="num">¥4,980</b>（税込）・いつでも解約できます</span>
         </div>
         <a class="link" href="#sample"><svg class="i" aria-hidden="true"><use href="#i-circle-play"/></svg>まず無料の動画を見る</a>
       </div>
     </div>
     <div class="hero-vis" data-h="3" aria-hidden="true">
-      <div class="win main"><div class="bar"><i></i><i></i><i></i></div><img src="media/l05-approve.jpg" width="1500" height="880" alt=""></div>
-      <div class="win second"><div class="bar"><i></i><i></i><i></i></div><img src="media/l10-comment.jpg" width="1620" height="780" alt=""></div>
+      <figure class="photo"><img src="media/hero-learner.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
+      <div class="win lesson"><div class="bar"><i></i><i></i><i></i><span>講座の画面（入門・第5回）</span></div><img src="media/hero-lesson.webp" width="1140" height="720" alt=""></div>
       <span class="chip c1"><span class="ic"><svg class="i"><use href="#i-shield-check"/></svg></span>変更は、確かめてから</span>
       <span class="chip c2"><span class="ic"><svg class="i"><use href="#i-captions"/></svg></span>全回字幕つき</span>
       <span class="chip c3"><span class="ic"><svg class="i"><use href="#i-circle-play"/></svg></span>約3割は登録なしで見られる</span>
@@ -864,8 +868,8 @@ footer p{text-wrap:pretty}
     <p class="s" data-r>どの講座も、約3割の回は登録しなくても無料です。続けられそうなら、メンバーに。</p>
     <div class="row" data-r>
       <div class="cta-box">
-        <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>プランは登録のあとで選べます</span>
-        <a class="btn" href="/register">アカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
+        <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
+        <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
       </div>
       <a class="link" href="#faq">よくある質問を読む<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
@@ -915,7 +919,7 @@ footer p{text-wrap:pretty}
     </div>
     <p class="comm-note">投稿やコメントはメンバーだけですが、読むだけなら登録なしでもできます。いま<span class="nb">のせている</span>投稿は、使い方がわかるように運営が作った見本（サンプル投稿）です。</p>
     <div class="comm-cta">
-      <a class="btn" href="/register">アカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
+      <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
       <a class="link" href="https://academy.nipporia.com/community?tab=posts">投稿の見本を見る<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
@@ -930,7 +934,7 @@ footer p{text-wrap:pretty}
     <figure class="art-wide" data-r><img src="media/gen-devices.webp" width="1536" height="1024" loading="lazy" alt="机の上のノートパソコン、タブレット、スマホに、同じ動画の再生画面が映っているイラスト"></figure>
     <ul class="safe">
       <li data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><div><b>登録しなくても見られる回があります</b><p>どの講座も、約3割の回は無料です。続けられそうか、先に確かめてから申し込めます。</p></div></li>
-      <li data-r="2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user-plus"/></svg></span><div><b>プランは、登録のあとで選べます</b><p>アカウントを作ってから、月額か年額を選んでお支払いをします。</p></div></li>
+      <li data-r="2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-user-plus"/></svg></span><div><b>登録は無料。プランはそのあとで選べます</b><p>アカウントは無料で作れます。そのあと、月額か年額を選んでお支払いをします。</p></div></li>
       <li data-r><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-door-open"/></svg></span><div><b>いつでも解約できます</b><p>視聴サイトの「サブスクリプション管理」から。解約の手数料はかかりません。解約しても、次の更新日までは見られます。</p></div></li>
       <li data-r="2"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg></span><div><b>パソコン、スマホ、タブレットで見られます</b><p>同じメールアドレスでログインすれば、どの端末からでも続きを見られます。</p></div></li>
     </ul>
@@ -973,8 +977,8 @@ footer p{text-wrap:pretty}
         <p class="need"><svg class="i" aria-hidden="true"><use href="#i-monitor-smartphone"/></svg><span><b>別に必要なもの</b>Windows か Mac のパソコンと、Claude の有料プランです。Claude の料金は講座代に入っていないので、最新の金額は Anthropic の公式サイトで確かめてください。</span></p>
 
         <div class="cta-box">
-          <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>プランは登録のあとで選べます</span>
-          <a class="btn" href="/register">アカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
+          <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
+          <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
         </div>
         <p class="pay">お支払い：クレジットカード（Stripe の決済ページ）・<a href="/tokushoho">特定商取引法に基づく表記</a></p>
       </div>
@@ -983,7 +987,7 @@ footer p{text-wrap:pretty}
     <h3 class="flow-t" data-r>お申し込みの流れ</h3>
     <ol class="flow" data-r>
       <li>無料の回を見て、続けられそうか確かめます</li>
-      <li>「アカウントを作る」から、名前とメールアドレスを登録します</li>
+      <li>「無料でアカウントを作る」から、名前とメールアドレスを登録します</li>
       <li>登録のあと、月額か年額を選んでお支払いをします</li>
       <li>すぐに、すべての講座の全レッスンとコミュニティが使えます</li>
     </ol>
@@ -1072,8 +1076,8 @@ footer p{text-wrap:pretty}
     <p class="s num" data-r>続けられそうなら、メンバーに。月額 ¥4,980（税込）、いつでも解約できます。</p>
     <div class="row" data-r>
       <div class="cta-box">
-        <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>プランは登録のあとで選べます</span>
-        <a class="btn" href="/register">アカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
+        <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
+        <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
       </div>
       <a class="link" href="#curriculum">無料で見られる回を探す<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>

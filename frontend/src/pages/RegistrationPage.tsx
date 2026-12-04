@@ -30,7 +30,12 @@ const PLAN_LABELS: Record<string, string> = {
 const toggleSx = { width: 44, height: 44 };
 
 // Short reassurances under the form, in the landing page's wording.
-const REASSURANCES = ["登録は無料です", "プランは登録のあとで選べます", "いつでも解約できます"];
+const REASSURANCES = [
+  "登録は無料です",
+  "どの講座も約3割の回は無料です",
+  "プランは登録のあとで選べます",
+  "いつでも解約できます",
+];
 
 export const RegistrationPage: React.FC = () => {
   const {
@@ -229,12 +234,19 @@ export const RegistrationPage: React.FC = () => {
         </CardContent>
       </Card>
       {!planLabel && (
-        <Stack
+        <Box
           component="ul"
-          direction={{ xs: "column", sm: "row" }}
-          spacing={{ xs: 1, sm: 3 }}
-          justifyContent="center"
-          sx={{ listStyle: "none", p: 0, m: 0, mt: 3 }}
+          sx={{
+            listStyle: "none",
+            p: 0,
+            m: 0,
+            mt: 3,
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, max-content)" },
+            justifyContent: "center",
+            columnGap: 4,
+            rowGap: 1,
+          }}
         >
           {REASSURANCES.map((text) => (
             <Stack component="li" key={text} direction="row" spacing={0.75} alignItems="center">
@@ -244,7 +256,7 @@ export const RegistrationPage: React.FC = () => {
               </Typography>
             </Stack>
           ))}
-        </Stack>
+        </Box>
       )}
     </AuthLayout>
   );

@@ -21,7 +21,7 @@ export const JoinPrompt: React.FC = () => {
       >
         <Typography color="text.secondary">
           {isGuest
-            ? "投稿やコメントは、メンバーになると使えます。まずは無料で登録してみてください。"
+            ? "投稿やコメントは、メンバーになると使えます。登録は無料で、どの講座も約3割の回は無料で見られます。"
             : "投稿やコメントは、メンバーになると使えます。"}
         </Typography>
         {isGuest ? (

@@ -147,6 +147,9 @@ export const LoginPage: React.FC = () => {
             <Typography variant="body2" color="text.secondary" gutterBottom>
               アカウントをまだお持ちでない方
             </Typography>
+            <Typography variant="body2" color="text.secondary">
+              登録は無料です。どの講座も約3割の回は、無料で見られます。
+            </Typography>
             <Button
               component={RouterLink}
               to="/register"

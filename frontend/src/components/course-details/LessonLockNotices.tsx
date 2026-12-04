@@ -41,7 +41,7 @@ export const LessonLockNotices: React.FC = () => {
       ) : (
         <>
           <Typography color="text.secondary" sx={{ mb: 3 }}>
-            メンバーになると、すべてのレッスンを見られます。まずは無料で登録するか、ログインしてください。
+            メンバーになると、すべてのレッスンを見られます。登録は無料で、どの講座も約3割の回は無料で見られます。
           </Typography>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} justifyContent="center">
             <Button variant="contained" size="large" onClick={() => navigate("/register")}>
