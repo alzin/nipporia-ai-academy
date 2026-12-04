@@ -38,6 +38,7 @@ import {
 } from "../utils/plans";
 import { trackBeginCheckout } from "../utils/analytics";
 import { CAMPAIGN, campaignPrice, isCampaignActive } from "../utils/campaign";
+import { CampaignBanner } from "../components/common/CampaignBanner";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY!);
 
@@ -299,29 +300,7 @@ export const SubscriptionPage: React.FC = () => {
           </Alert>
         )}
 
-        {showCampaign && (
-          <Box
-            component="aside"
-            aria-label={CAMPAIGN.name}
-            sx={{
-              mb: 3,
-              px: { xs: 2, md: 3 },
-              py: { xs: 1.5, md: 2 },
-              borderRadius: 2,
-              bgcolor: colors.navy,
-              color: "#fff",
-              textAlign: "center",
-            }}
-          >
-            <Typography component="p" sx={{ fontWeight: 900, color: colors.yellow }}>
-              {CAMPAIGN.name}
-            </Typography>
-            <Typography component="p" variant="body2" sx={{ color: "#fff", mt: 0.25 }}>
-              <span style={{ whiteSpace: "nowrap" }}>{CAMPAIGN.endLabel}までに申し込むと、</span>
-              <span style={{ whiteSpace: "nowrap" }}>最初のお支払いが半額になります。</span>
-            </Typography>
-          </Box>
-        )}
+        {showCampaign && <CampaignBanner variant="card" />}
 
         <Box
           sx={{
@@ -401,7 +380,7 @@ export const SubscriptionPage: React.FC = () => {
                           mb: 0.5,
                           px: 1,
                           borderRadius: 1,
-                          bgcolor: colors.navy,
+                          bgcolor: colors.cta,
                           color: colors.yellow,
                           fontWeight: 900,
                         }}

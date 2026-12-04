@@ -43,6 +43,8 @@ import {
 import { TourVideoModal } from '../welcome-video/TourVideoModal';
 import { BrandLogo, LANDING_PATH } from '../common/BrandLogo';
 import { MemberAvatar } from '../common/MemberAvatar';
+import { CampaignBanner } from '../common/CampaignBanner';
+import { isCampaignActive } from '../../utils/campaign';
 
 export const BRAND_NAME = 'Nipporia AI Academy';
 
@@ -124,6 +126,23 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   const navItems = getNavItems(isAuthenticated);
   const homePath = navItems[0].path;
+
+  // Christmas campaign strip for people who are not members yet. Not on the lesson page
+  // (its height is fixed to the window) nor on the plan page (it has its own, larger box).
+  // Members are skipped once their subscription has been checked, so it never flashes for them.
+  const authChecking = useSelector((state: RootState) => state.auth.authChecking);
+  const paymentChecking = useSelector((state: RootState) => state.auth.paymentChecking);
+  const hasAccessToCourses = useSelector((state: RootState) => state.auth.hasAccessToCourses);
+  const hasSubscription = useSelector((state: RootState) => state.auth.hasSubscription);
+  const showCampaignStrip =
+    isCampaignActive() &&
+    !authChecking &&
+    !paymentChecking &&
+    !hasSubscription &&
+    !hasAccessToCourses &&
+    user?.role !== 'ADMIN' &&
+    !location.pathname.startsWith('/classroom/course/') &&
+    !location.pathname.startsWith('/subscription');
 
   const goFromDrawer = (path: string) => {
     setMobileOpen(false);
@@ -348,6 +367,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           mt: '64px',
         }}
       >
+        {showCampaignStrip && (
+          <CampaignBanner variant="strip" to={isAuthenticated ? '/subscription' : '/register'} />
+        )}
         {children}
       </Box>
 

@@ -390,10 +390,41 @@ section{padding:72px 0;position:relative}
 .price .until{margin-top:10px;font-weight:700}
 .price .until em{font-style:normal;display:inline-block;margin-left:4px;padding:2px 12px;border-radius:999px;background:var(--yellow);color:var(--navy)}
 .price .after{font-size:14px;color:var(--muted);margin-top:6px}
-.price .campaign{margin:0 0 22px;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;text-align:center;font-size:14px;line-height:1.7}
+.price .campaign{margin:0 0 22px;padding:14px 14px;border-radius:12px;background:linear-gradient(120deg,#A8250B,var(--cta) 45%,#D9480F);box-shadow:0 14px 28px -16px rgba(169,50,10,.7);color:#fff;text-align:center;font-size:14px;line-height:1.7}
 .price .campaign b{display:block;color:var(--yellow);font-size:16px;font-weight:900}
-.plan .cp{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--navy);color:var(--yellow);font-size:13px;font-weight:900}
-.cta-box .under.xmas{color:var(--navy);font-weight:700}
+.plan .cp{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--cta);color:var(--yellow);font-size:13px;font-weight:900}
+.cta-box .under.xmas{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 12px 4px 8px;border-radius:999px;background:#FFF0EA;box-shadow:inset 0 0 0 1.5px var(--cta);color:var(--cta);font-weight:900}
+.cta-box .under.xmas .gift{width:18px;height:18px;flex:none;transform-origin:50% 85%;animation:wiggle 2.6s 1.3s ease-in-out infinite}
+/* ---------- クリスマスキャンペーン（data-campaign。2026-12-25 23:59 JST を過ぎると消える） ---------- */
+html:has(.xbar){scroll-padding-top:calc(var(--header) + 56px)}
+.xbar{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 14px;min-height:42px;padding:6px 14px;background:linear-gradient(90deg,#A8250B,var(--cta) 30%,#D9480F 50%,var(--cta) 70%,#A8250B);color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1.45;text-align:center}
+.xbar::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
+.xbar:hover .go{color:var(--yellow)}
+.xbar .xt{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px}
+.xbar .gift{width:20px;height:20px;flex:none;color:var(--yellow);transform-origin:50% 85%;animation:wiggle 2.6s ease-in-out infinite}
+.xbar b{color:var(--yellow);font-weight:900}
+.xbar .cd{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.xbar .go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:2px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.xbar .go .i{width:16px;height:16px}
+.cd .t{font-family:var(--en);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;padding:1px 8px;border-radius:6px;background:rgba(0,0,0,.24)}
+@media (max-width:560px){.xbar{font-size:13px;padding:6px 10px}.xbar .go{display:none}}
+.flake{position:absolute;top:-10px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.75;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,0)}to{transform:translate(14px,var(--fall,70px))}}
+@keyframes wiggle{0%,58%,100%{transform:rotate(0)}64%{transform:rotate(-16deg)}70%{transform:rotate(13deg)}76%{transform:rotate(-8deg)}82%{transform:rotate(4deg)}}
+.xseal{position:absolute;z-index:3;right:-6px;top:-22px;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--cta);color:#fff;text-align:center;line-height:1.1;box-shadow:0 14px 28px -12px rgba(169,50,10,.75);animation:sealin .7s .9s cubic-bezier(.3,1.6,.5,1) both,swing 4s 1.8s ease-in-out infinite}
+.xseal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(255,212,59,.9)}
+.xseal span{display:block;font-size:11px;font-weight:900;letter-spacing:.04em}
+.xseal b{display:block;font-family:var(--en);font-size:26px;font-weight:900;color:var(--yellow);letter-spacing:-.01em}
+.xseal b small{font-size:14px}
+@keyframes sealin{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(4deg) scale(1.04)}}
+@media (min-width:900px){.xseal{width:124px;height:124px;right:-10px;top:72px}.xseal b{font-size:30px}.xseal span{font-size:12px}}
+.price .campaign{position:relative;overflow:hidden}
+.price .campaign .cd{display:flex;justify-content:center;margin-top:8px;font-weight:700}
+.price .campaign .cd .t{background:rgba(0,0,0,.24);color:var(--yellow)}
+.buybar .bb-x{display:none}
+@media (max-width:899px){.buybar{flex-wrap:wrap;row-gap:8px}.buybar .bb-x{display:block;flex:1 0 100%;margin:-2px 0 0;text-align:center;font-size:13px;font-weight:700;color:var(--cta)}.buybar .bb-x b{font-weight:900}}
+@media (prefers-reduced-motion:reduce){.xbar::after,.flake{display:none}.xbar .gift,.xseal,.under.xmas .gift{animation:none}.xseal{transform:rotate(-8deg)}}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 @media (max-width:520px){.plans{grid-template-columns:1fr;gap:18px}}
 .plan{position:relative;border:2px solid var(--line);border-radius:14px;background:#fff;padding:22px 14px 18px;text-align:center}
@@ -494,6 +525,7 @@ footer p{text-wrap:pretty}
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><!-- Lucide icons v1.48.0, ISC licence, https://lucide.dev --><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-captions" viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="5" rx="2" ry="2" /><path d="M7 15h4M15 15h2M7 11h2M13 11h4" /></symbol><symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" /><path d="M10 19v-3.96 3.15" /><path d="M7 19h5" /><rect width="6" height="10" x="16" y="12" rx="2" /></symbol><symbol id="i-message-circle-question-mark" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol><symbol id="i-at-sign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></symbol><symbol id="i-git-compare" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M13 6h3a2 2 0 0 1 2 2v7" /><path d="M11 18H8a2 2 0 0 1-2-2V9" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" x2="19" y1="8" y2="14" /><line x1="22" x2="16" y1="11" y2="11" /></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /><path d="m4 17 6-6-6-6" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /><path d="M7 11h10" /><path d="M7 15h6" /><path d="M7 7h8" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol><symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M13 21h8" /><path d="m15 5 4 4" /><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect width="8" height="8" x="13" y="13" rx="2" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-file-search" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" /></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M10 21H2" /><path d="M10 3H7a2 2 0 00-2 2v16" /><path d="M14 12h.01" /><path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /><path d="M22 21h-3" /></symbol></svg>
 <header class="top">
+  <a class="xbar" href="#price" data-campaign data-snow="14" data-cta="xmas_bar"><span class="xt"><svg class="i gift" aria-hidden="true"><use href="#i-gift"/></svg><span>クリスマスキャンペーン　最初のお支払いが<b>半額</b></span></span><span class="cd">終了まで あと <span class="t" data-countdown>12月25日まで</span></span><span class="go">料金を見る<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark"><svg class="i" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span>Nipporia<span class="sub"> AI Academy</span></span></a>
     <nav class="gnav" aria-label="ページ内">
@@ -524,12 +556,13 @@ footer p{text-wrap:pretty}
           <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
           <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
           <span class="under">すべての回を見るなら月額 <b class="num">¥3,220</b>（税込）・いつでも解約できます</span>
-          <span class="under xmas" data-campaign>12月25日までは、最初のお支払いが半額です</span>
+          <span class="under xmas" data-campaign><svg class="i gift" aria-hidden="true"><use href="#i-gift"/></svg>12月25日までは、最初のお支払いが半額です</span>
         </div>
         <a class="link" href="#sample"><svg class="i" aria-hidden="true"><use href="#i-circle-play"/></svg>まず無料の動画を見る</a>
       </div>
     </div>
     <div class="hero-vis" data-h="3" aria-hidden="true">
+      <div class="xseal" data-campaign><div><span>クリスマス限定</span><span>初回</span><b>50<small>%OFF</small></b></div></div>
       <figure class="photo"><img src="media/hero-learner.webp" width="1200" height="800" alt="" fetchpriority="high"></figure>
       <div class="win lesson"><div class="bar"><i></i><i></i><i></i><span>講座の画面（入門・第5回）</span></div><img src="media/hero-lesson.webp" width="1140" height="720" alt=""></div>
       <span class="chip c1"><span class="ic"><svg class="i"><use href="#i-shield-check"/></svg></span>変更は、確かめてから</span>
@@ -962,7 +995,7 @@ footer p{text-wrap:pretty}
     <div class="price" data-r>
       <p class="ph"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>メンバーシップ</p>
       <div class="pb">
-        <p class="campaign" data-campaign><b>クリスマスキャンペーン</b><span class="nw">12月25日（金）までに申し込むと、</span><span class="nw">最初のお支払いが半額になります。</span></p>
+        <div class="campaign" data-campaign data-snow="10"><b>クリスマスキャンペーン</b><span class="nw">12月25日（金）までに申し込むと、</span><span class="nw">最初のお支払いが半額になります。</span><span class="cd">終了まで あと <span class="t" data-countdown>12月25日まで</span></span></div>
         <div class="plans">
           <div class="plan"><p class="n">月額プラン</p><p class="a num">¥3,220<small>税込／月</small></p><p class="s">毎月のお支払い</p><p class="cp num" data-campaign>初月は ¥1,610</p></div>
           <div class="plan best"><span class="tag">2か月分お得</span><p class="n">年額プラン</p><p class="a num">¥32,200<small>税込／年</small></p><p class="s num">月あたり 約¥2,683</p><p class="cp num" data-campaign>初年度は ¥16,100</p></div>
@@ -1112,6 +1145,7 @@ footer p{text-wrap:pretty}
 </footer>
 
 <div class="buybar" id="buybar" aria-hidden="true">
+  <p class="bb-x" data-campaign>クリスマス限定　最初のお支払いが<b>半額</b>（<span data-countdown-days>12月25日まで</span>）</p>
   <span class="bb-note"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
   <a class="btn line sm" href="/classroom/course/1795069779737-c66hwbqk" tabindex="-1" data-cta="sticky_free_lessons">無料の動画を見る</a>
   <a class="btn sm" href="/register" tabindex="-1" data-cta="sticky_register">無料で登録</a>
@@ -1119,7 +1153,25 @@ footer p{text-wrap:pretty}
 
 <script>
 /* クリスマスキャンペーンの表示は、2026-12-25 23:59 JST を過ぎたら消す */
-if(Date.now()>Date.parse("2026-12-25T23:59:59+09:00")){document.querySelectorAll("[data-campaign]").forEach(function(e){e.remove();});}
+(function(){
+  var end=Date.parse("2026-12-25T23:59:59+09:00");
+  if(Date.now()>end){document.querySelectorAll("[data-campaign]").forEach(function(e){e.remove();});return;}
+  /* 残り時間（例：21日 05:12:33。最後の1日は「本日まで 05:12:33」） */
+  var cds=document.querySelectorAll("[data-countdown]"),days=document.querySelectorAll("[data-countdown-days]");
+  function two(n){return(n<10?"0":"")+n;}
+  function tick(){var ms=end-Date.now();if(ms<=0){document.querySelectorAll("[data-campaign]").forEach(function(e){e.remove();});return;}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+    var t=(d>0?d+"日 ":"本日まで ")+two(h)+":"+two(m)+":"+two(x);
+    cds.forEach(function(e){e.textContent=t;});days.forEach(function(e){e.textContent=d>0?"あと"+d+"日":"本日まで";});
+    setTimeout(tick,1000-Date.now()%1000);}
+  tick();
+  /* 雪（動きを減らす設定のときは出さない） */
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  document.querySelectorAll("[data-snow]").forEach(function(box){var n=+box.getAttribute("data-snow"),h=box.offsetHeight+20;
+    for(var i=0;i<n;i++){var f=document.createElement("i");f.className="flake";f.setAttribute("aria-hidden","true");var sz=2+Math.random()*4;
+      f.style.cssText="left:"+(Math.random()*100)+"%;width:"+sz+"px;height:"+sz+"px;opacity:"+(.35+Math.random()*.5)+";--fall:"+h+"px;animation-duration:"+(3+Math.random()*4)+"s;animation-delay:-"+(Math.random()*6)+"s";
+      box.appendChild(f);}});
+})();
 (function(){
   var d=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* 下部のバーのボタンが押されたら GA4 に記録（計測がないページでは何もしない） */
