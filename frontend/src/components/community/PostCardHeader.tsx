@@ -20,6 +20,8 @@ interface PostCardHeaderProps {
   onMenuClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
   isDeleting: boolean;
   isOwnItem?: boolean;
+  /** Seeded example thread: one quiet note after the date, the same size as the date. */
+  isSample?: boolean;
 }
 
 export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
@@ -33,6 +35,7 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
   onMenuClick,
   isDeleting,
   isOwnItem,
+  isSample,
 }) => {
   return (
     <Stack direction="row" spacing={2} alignItems="flex-start" mb={2}>
@@ -73,6 +76,7 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
         </Stack>
         <Typography variant="body2" color="text.secondary" component="p">
           <time dateTime={createdAt}>{formatJaDateTime(createdAt)}</time>
+          {isSample && " · サンプル投稿"}
         </Typography>
       </Stack>
 

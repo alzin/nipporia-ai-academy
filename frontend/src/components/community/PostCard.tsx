@@ -30,7 +30,6 @@ import PostCardActions from "./PostCardActions";
 import PostCardDialogs from "./PostCardDialogs";
 import { linkifyText } from "../../utils/linkify";
 
-// Under the header of a sample thread, so nobody reads it as a real learner's post.
 
 interface ComponentItem {
   id: string;
@@ -362,6 +361,7 @@ export const PostCard: React.FC<PostCardProps> = ({
             onMenuClick={handleMenuClick}
             isOwnItem={isOwnItem}
             isDeleting={post.isDeleting || false}
+            isSample={post.isSample}
           />
 
           {/* Content - Editable or Display */}
