@@ -316,7 +316,8 @@ export const PostCard: React.FC<PostCardProps> = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
-      layout
+      // No `layout` here: it animated every size change with a scale transform, so on
+      // page load each card stretched to ~3x its height while its images came in.
     >
       <Card
         id={`${itemType}-${post.id}`}
