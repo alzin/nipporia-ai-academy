@@ -36,7 +36,7 @@ export const SAMPLE_AUTHORS: SampleAuthor[] = [
   { key: 'c', name: '鈴木 翔太', avatar: 'avatar-c.webp' },
   { key: 'd', name: '高橋 由美', avatar: 'avatar-d.webp' },
   { key: 'e', name: '伊藤 遥', avatar: 'avatar-e.webp' },
-  { key: 'f', name: '渡辺 直樹' },
+  { key: 'f', name: '渡辺 直樹', avatar: 'avatar-f.webp' },
   { key: 'teacher', name: '中村 誠（講師）', avatar: 'avatar-teacher.webp' },
 ];
 
