@@ -122,17 +122,25 @@ export class PaymentService implements IPaymentService {
         },
       },
       mode: params.mode,
-      // Always charge the JPY price (¥4,980 / ¥49,800) shown on the site and in 特商法,
+      // Always charge the JPY price (¥3,220 / ¥32,200) shown on the site and in 特商法,
       // instead of Stripe converting it to the visitor's local currency.
       adaptive_pricing: { enabled: false },
       locale: 'ja',
       success_url: params.successUrl,
       cancel_url: params.cancelUrl,
       automatic_tax: { enabled: ENV_CONFIG.STRIPE_AUTOMATIC_TAX },
-      // Shows a promotion code field. Used for the owner's ¥50 purchase test (single-use code).
-      allow_promotion_codes: true,
       metadata: params.metadata,
     };
+
+    // During a campaign the discount is applied for the customer (no code to type). Otherwise
+    // the promotion code field is shown (used for the owner's purchase test). Stripe allows only
+    // one of the two on a session.
+    const campaignCoupon = params.mode === 'subscription' ? await this.activeCampaignCoupon() : null;
+    if (campaignCoupon) {
+      sessionConfig.discounts = [{ coupon: campaignCoupon }];
+    } else {
+      sessionConfig.allow_promotion_codes = true;
+    }
 
     if (params.customerId) {
       sessionConfig.customer = params.customerId;
@@ -144,6 +152,26 @@ export class PaymentService implements IPaymentService {
 
     const session = await this.stripe.checkout.sessions.create(sessionConfig);
     return session;
+  }
+
+  private campaignCache: { couponId: string | null; checkedAt: number } | null = null;
+
+  /** The campaign coupon id while Stripe still accepts it (checked at most once a minute). */
+  private async activeCampaignCoupon(): Promise<string | null> {
+    const id = ENV_CONFIG.STRIPE_CAMPAIGN_COUPON_ID;
+    if (!id) return null;
+    if (this.campaignCache && Date.now() - this.campaignCache.checkedAt < 60_000) {
+      return this.campaignCache.couponId;
+    }
+    let couponId: string | null = null;
+    try {
+      const coupon = await this.stripe.coupons.retrieve(id);
+      couponId = coupon.valid ? coupon.id : null;
+    } catch (error) {
+      console.warn(`Campaign coupon ${id} could not be read; checkout continues without it.`);
+    }
+    this.campaignCache = { couponId, checkedAt: Date.now() };
+    return couponId;
   }
 
   async retrieveCheckoutSession(sessionId: string): Promise<Stripe.Checkout.Session | null> {

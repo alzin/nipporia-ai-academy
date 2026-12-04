@@ -23,11 +23,14 @@ export const ENV_CONFIG = {
     // Stripe Configuration
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
-    // Two plans only: 月額プラン ¥4,980 and 年額プラン ¥49,800 (tax included)
+    // Two plans only: 月額プラン ¥3,220 and 年額プラン ¥32,200 (tax included)
     STRIPE_MONTHLY_PRICE_ID: process.env.STRIPE_MONTHLY_PRICE_ID,
     STRIPE_YEARLY_PRICE_ID: process.env.STRIPE_YEARLY_PRICE_ID,
     // Customer portal configuration (bpc_...). Empty = the account's default portal settings.
     STRIPE_PORTAL_CONFIGURATION_ID: process.env.STRIPE_PORTAL_CONFIGURATION_ID,
+    // Campaign coupon applied automatically at checkout while Stripe still says it is valid
+    // (e.g. xmas2026_50off: 50% off the first payment, redeem_by 2026-12-25 23:59 JST). Empty = none.
+    STRIPE_CAMPAIGN_COUPON_ID: process.env.STRIPE_CAMPAIGN_COUPON_ID,
     // Stripe Tax. Prices are tax-inclusive, so this stays off unless Stripe Tax is set up.
     STRIPE_AUTOMATIC_TAX: process.env.STRIPE_AUTOMATIC_TAX === 'true',
 

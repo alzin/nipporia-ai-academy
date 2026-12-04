@@ -2,7 +2,7 @@
 // what already exists (prices by lookup key, webhook by URL, portal by metadata).
 //
 // Creates, in the account of STRIPE_SECRET_KEY:
-//   - product 「Nipporia AI Academy メンバーシップ」 with 月額 ¥4,980 and 年額 ¥49,800 (tax included)
+//   - product 「Nipporia AI Academy メンバーシップ」 with 月額 ¥3,220 and 年額 ¥32,200 (tax included)
 //   - a customer portal configuration (cancel at period end, switch plan, update card, invoices)
 //   - a webhook endpoint for <SITE_URL>/api/payment/webhook
 //
@@ -52,13 +52,13 @@ async function main() {
   }
   if (!monthly) {
     monthly = await stripe.prices.create({
-      product: productId, currency: 'jpy', unit_amount: 4980, tax_behavior: 'inclusive',
+      product: productId, currency: 'jpy', unit_amount: 3220, tax_behavior: 'inclusive',
       recurring: { interval: 'month' }, nickname: '月額', lookup_key: lookup.monthly, metadata: { app: APP },
     });
   }
   if (!yearly) {
     yearly = await stripe.prices.create({
-      product: productId, currency: 'jpy', unit_amount: 49800, tax_behavior: 'inclusive',
+      product: productId, currency: 'jpy', unit_amount: 32200, tax_behavior: 'inclusive',
       recurring: { interval: 'year' }, nickname: '年額', lookup_key: lookup.yearly, metadata: { app: APP },
     });
   }

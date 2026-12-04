@@ -25,13 +25,13 @@ export const PLANS: MembershipPlan[] = [
   {
     id: "monthly",
     name: "月額プラン",
-    price: 4980,
+    price: 3220,
     periodLabel: "/ 月",
   },
   {
     id: "yearly",
     name: "年額プラン",
-    price: 49800,
+    price: 32200,
     periodLabel: "/ 年",
     badge: "2か月分お得",
   },

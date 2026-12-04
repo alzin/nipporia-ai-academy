@@ -37,6 +37,7 @@ import {
   formatYen,
 } from "../utils/plans";
 import { trackBeginCheckout } from "../utils/analytics";
+import { CAMPAIGN, campaignPrice, isCampaignActive } from "../utils/campaign";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY!);
 
@@ -243,6 +244,9 @@ export const SubscriptionPage: React.FC = () => {
     return "利用中";
   };
 
+  // The campaign discount applies to new memberships only (Stripe applies it at checkout).
+  const showCampaign = !hasSubscription && isCampaignActive();
+
   return (
     <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
       <Box
@@ -293,6 +297,30 @@ export const SubscriptionPage: React.FC = () => {
           <Alert severity="error" sx={{ mb: 3 }} onClose={() => setError("")}>
             {error}
           </Alert>
+        )}
+
+        {showCampaign && (
+          <Box
+            component="aside"
+            aria-label={CAMPAIGN.name}
+            sx={{
+              mb: 3,
+              px: { xs: 2, md: 3 },
+              py: { xs: 1.5, md: 2 },
+              borderRadius: 2,
+              bgcolor: colors.navy,
+              color: "#fff",
+              textAlign: "center",
+            }}
+          >
+            <Typography component="p" sx={{ fontWeight: 900, color: colors.yellow }}>
+              {CAMPAIGN.name}
+            </Typography>
+            <Typography component="p" variant="body2" sx={{ color: "#fff", mt: 0.25 }}>
+              <span style={{ whiteSpace: "nowrap" }}>{CAMPAIGN.endLabel}までに申し込むと、</span>
+              <span style={{ whiteSpace: "nowrap" }}>最初のお支払いが半額になります。</span>
+            </Typography>
+          </Box>
         )}
 
         <Box
@@ -364,7 +392,29 @@ export const SubscriptionPage: React.FC = () => {
                   </Stack>
 
                   <Box sx={{ mb: 3 }}>
+                    {showCampaign && (
+                      <Typography
+                        component="p"
+                        variant="body2"
+                        sx={{
+                          display: "inline-block",
+                          mb: 0.5,
+                          px: 1,
+                          borderRadius: 1,
+                          bgcolor: colors.navy,
+                          color: colors.yellow,
+                          fontWeight: 900,
+                        }}
+                      >
+                        初回{CAMPAIGN.percentOff}%OFF
+                      </Typography>
+                    )}
                     <Stack direction="row" alignItems="baseline" spacing={1}>
+                      {showCampaign && (
+                        <Typography component="span" sx={{ fontWeight: 700, color: colors.navy }}>
+                          {plan.id === "yearly" ? "初年度" : "初月"}
+                        </Typography>
+                      )}
                       <Typography
                         component="p"
                         sx={{
@@ -376,12 +426,19 @@ export const SubscriptionPage: React.FC = () => {
                           fontVariantNumeric: "tabular-nums",
                         }}
                       >
-                        {formatYen(plan.price)}
+                        {formatYen(showCampaign ? campaignPrice(plan.price) : plan.price)}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        {plan.periodLabel}（税込）
+                        {showCampaign ? "（税込）" : `${plan.periodLabel}（税込）`}
                       </Typography>
                     </Stack>
+                    {showCampaign && (
+                      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                        {plan.id === "yearly"
+                          ? `2年目からは年 ${formatYen(plan.price)}（税込）`
+                          : `2か月目からは月 ${formatYen(plan.price)}（税込）`}
+                      </Typography>
+                    )}
                   </Box>
 
                   <Divider sx={{ mb: 2.5 }} />

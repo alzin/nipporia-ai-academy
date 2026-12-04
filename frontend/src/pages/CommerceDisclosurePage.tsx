@@ -7,7 +7,7 @@ import { Box, Button, Container, Link, Typography } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import { colors } from '../theme/theme';
 
-const LAST_UPDATED = '2026年11月20日';
+const LAST_UPDATED = '2026年12月4日';
 
 const rows: Array<[string, React.ReactNode]> = [
   ['販売事業者名', 'Nipporia（ニッポリア）'],
@@ -16,7 +16,10 @@ const rows: Array<[string, React.ReactNode]> = [
   ['電話番号', '070-8905-8857（お問い合わせは、なるべくメールでお願いします）'],
   ['メールアドレス', <Link href="mailto:info@nipporia.com">info@nipporia.com</Link>],
   ['サービス名', 'Nipporia AI Academy（オンライン動画講座とコミュニティ）'],
-  ['販売価格', '月額プラン ¥4,980（税込）／年額プラン ¥49,800（税込）'],
+  [
+    '販売価格',
+    '月額プラン ¥3,220（税込）／年額プラン ¥32,200（税込）。2026年12月25日までに申し込んだ場合、最初のお支払いだけ半額になります（月額プランは初月 ¥1,610、年額プランは初年度 ¥16,100）。',
+  ],
   [
     '商品代金以外に必要な費用',
     'インターネットの接続料金・通信料金はお客様のご負担です。Claude Code を使うには、Anthropic の Claude の有料プランが別に必要です（講座の価格には含まれません）。',

@@ -39,7 +39,7 @@ Email: with `EMAIL_HOST` set, mail goes out over SMTP (production: info@nipporia
 
 ## Payments (Stripe)
 
-Two plans: 月額プラン ¥4,980 and 年額プラン ¥49,800, tax included, no free trial, cancel at period end through the Stripe customer portal. Set `STRIPE_MONTHLY_PRICE_ID`, `STRIPE_YEARLY_PRICE_ID` and optionally `STRIPE_PORTAL_CONFIGURATION_ID` in `backend/.env`.
+Two plans: 月額プラン ¥3,220 and 年額プラン ¥32,200, tax included, no free trial, cancel at period end through the Stripe customer portal. Set `STRIPE_MONTHLY_PRICE_ID`, `STRIPE_YEARLY_PRICE_ID` and optionally `STRIPE_PORTAL_CONFIGURATION_ID` and `STRIPE_CAMPAIGN_COUPON_ID` (a coupon applied automatically at checkout while it is valid) in `backend/.env`.
 
 Subscriptions are saved only from webhooks (`/api/payment/webhook`). Locally, either run `stripe listen --forward-to localhost:5000/api/payment/webhook` and put its `whsec_...` in `STRIPE_WEBHOOK_SECRET`, or, where the Stripe CLI can't run, set any random `STRIPE_WEBHOOK_SECRET` and run `npm run dev:stripe-listen` next to the backend. It polls test-mode events for this app's prices, signs them with that secret and posts them to the local webhook. It refuses live keys. Test card: `4242 4242 4242 4242`, any future date, any CVC.
 

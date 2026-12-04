@@ -8,7 +8,7 @@ import { Box, Button, Container, Link, Stack, Typography } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import { colors } from '../theme/theme';
 
-const LAST_UPDATED = '2026年11月20日';
+const LAST_UPDATED = '2026年12月4日';
 
 type Article = { title: string; body: React.ReactNode[] };
 
@@ -39,11 +39,12 @@ const articles: Article[] = [
     title: '料金と支払い',
     body: [
       <>
-        メンバーシップの料金は、月額 ¥4,980（税込）または年額 ¥49,800（税込）です。支払方法や時期は
+        メンバーシップの料金は、月額 ¥3,220（税込）または年額 ¥32,200（税込）です。支払方法や時期は
         <Link component={RouterLink} to="/tokushoho">特定商取引法に基づく表記</Link>
         のとおりです。
       </>,
       'お支払いは Stripe の決済ページで、クレジットカードで行います。月額プランは毎月、年額プランは毎年、同じ日に自動で更新され、請求されます。',
+      'キャンペーンで割引をするときは、条件をこのサイトに載せます。',
       '料金を変更するときは、変更の前に、サイトまたはメールでお知らせします。変更後の料金は、お知らせした日以降の更新から適用します。',
     ],
   },

@@ -39,7 +39,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <!--
   公開先：https://academy.nipporia.com/claude-code/（視聴サイトと同じサーバー）。
-  価格：メンバーシップ（月額 ¥4,980 / 年額 ¥49,800、税込）。視聴サイトの Stripe の価格と同じにしておくこと。
+  価格：メンバーシップ（月額 ¥3,220 / 年額 ¥32,200、税込）。クリスマスキャンペーン（2026-12-25 23:59 JST まで、初回のお支払いが半額）は data-campaign の部分で、期限を過ぎるとスクリプトが消す。視聴サイトの Stripe の価格と同じにしておくこと。
   講座の回数・無料の回・タイトルは、/api/courses と /api/courses/:id/lessons の内容と合わせておくこと（2026-11-30 に確認）。
   「今後追加予定」の講座は準備中。公開の時期は書かない。
   アイコン：Lucide（ISC ライセンス）をページ内の SVG スプライトとして埋め込み。
@@ -390,6 +390,10 @@ section{padding:72px 0;position:relative}
 .price .until{margin-top:10px;font-weight:700}
 .price .until em{font-style:normal;display:inline-block;margin-left:4px;padding:2px 12px;border-radius:999px;background:var(--yellow);color:var(--navy)}
 .price .after{font-size:14px;color:var(--muted);margin-top:6px}
+.price .campaign{margin:0 0 22px;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;text-align:center;font-size:14px;line-height:1.7}
+.price .campaign b{display:block;color:var(--yellow);font-size:16px;font-weight:900}
+.plan .cp{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--navy);color:var(--yellow);font-size:13px;font-weight:900}
+.cta-box .under.xmas{color:var(--navy);font-weight:700}
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 @media (max-width:520px){.plans{grid-template-columns:1fr;gap:18px}}
 .plan{position:relative;border:2px solid var(--line);border-radius:14px;background:#fff;padding:22px 14px 18px;text-align:center}
@@ -519,7 +523,8 @@ footer p{text-wrap:pretty}
         <div class="cta-box">
           <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
           <a class="btn" href="/register">無料でアカウントを作る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a>
-          <span class="under">すべての回を見るなら月額 <b class="num">¥4,980</b>（税込）・いつでも解約できます</span>
+          <span class="under">すべての回を見るなら月額 <b class="num">¥3,220</b>（税込）・いつでも解約できます</span>
+          <span class="under xmas" data-campaign>12月25日までは、最初のお支払いが半額です</span>
         </div>
         <a class="link" href="#sample"><svg class="i" aria-hidden="true"><use href="#i-circle-play"/></svg>まず無料の動画を見る</a>
       </div>
@@ -957,9 +962,10 @@ footer p{text-wrap:pretty}
     <div class="price" data-r>
       <p class="ph"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>メンバーシップ</p>
       <div class="pb">
+        <p class="campaign" data-campaign><b>クリスマスキャンペーン</b><span class="nw">12月25日（金）までに申し込むと、</span><span class="nw">最初のお支払いが半額になります。</span></p>
         <div class="plans">
-          <div class="plan"><p class="n">月額プラン</p><p class="a num">¥4,980<small>税込／月</small></p><p class="s">毎月のお支払い</p></div>
-          <div class="plan best"><span class="tag">2か月分お得</span><p class="n">年額プラン</p><p class="a num">¥49,800<small>税込／年</small></p><p class="s num">月あたり ¥4,150</p></div>
+          <div class="plan"><p class="n">月額プラン</p><p class="a num">¥3,220<small>税込／月</small></p><p class="s">毎月のお支払い</p><p class="cp num" data-campaign>初月は ¥1,610</p></div>
+          <div class="plan best"><span class="tag">2か月分お得</span><p class="n">年額プラン</p><p class="a num">¥32,200<small>税込／年</small></p><p class="s num">月あたり 約¥2,683</p><p class="cp num" data-campaign>初年度は ¥16,100</p></div>
         </div>
         <p class="after"><span class="nw">中身はどちらも同じです。</span><span class="nw">いつでも解約できます</span></p>
 
@@ -1080,7 +1086,7 @@ footer p{text-wrap:pretty}
   <div class="wrap">
     <img class="art-sq" src="media/gen-relief.webp" width="1254" height="1254" alt="" loading="lazy">
     <h2 data-r>まずは無料の回から、<br><span class="y">見てみてください。</span></h2>
-    <p class="s num" data-r>続けられそうなら、メンバーに。月額 ¥4,980（税込）、いつでも解約できます。</p>
+    <p class="s num" data-r>続けられそうなら、メンバーに。月額 ¥3,220（税込）、いつでも解約できます。</p>
     <div class="row" data-r>
       <div class="cta-box">
         <span class="over"><svg class="i" aria-hidden="true"><use href="#i-badge-check"/></svg>登録は無料。どの講座も約3割の回は無料で見られます</span>
@@ -1112,6 +1118,8 @@ footer p{text-wrap:pretty}
 </div>
 
 <script>
+/* クリスマスキャンペーンの表示は、2026-12-25 23:59 JST を過ぎたら消す */
+if(Date.now()>Date.parse("2026-12-25T23:59:59+09:00")){document.querySelectorAll("[data-campaign]").forEach(function(e){e.remove();});}
 (function(){
   var d=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* 下部のバーのボタンが押されたら GA4 に記録（計測がないページでは何もしない） */
