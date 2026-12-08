@@ -46,12 +46,34 @@ function keyFromPath(encodedKey: string): string {
   }
 }
 
+// A new signature on every response meant a new URL every time, so the browser could never
+// reuse a cover image, avatar or post photo it had already downloaded. Reuse a link for an
+// hour (it stays valid for at least 5 more hours) and let the browser keep the file that long.
+const REUSE_SIGNED_URL_MS = 60 * 60 * 1000;
+const BROWSER_CACHE_SECONDS = 60 * 60;
+const MAX_CACHED_URLS = 5000;
+const signedUrlCache = new Map<string, { url: string; signedAt: number }>();
+
 function presign(encodedKey: string): string {
-  return s3.getSignedUrl('getObject', {
+  const now = Date.now();
+  const cached = signedUrlCache.get(encodedKey);
+  if (cached && now - cached.signedAt < REUSE_SIGNED_URL_MS) return cached.url;
+
+  const url = s3.getSignedUrl('getObject', {
     Bucket: bucket,
     Key: keyFromPath(encodedKey),
     Expires: SIGNED_URL_TTL_SECONDS,
+    ResponseCacheControl: `private, max-age=${BROWSER_CACHE_SECONDS}`,
   });
+
+  signedUrlCache.delete(encodedKey);
+  signedUrlCache.set(encodedKey, { url, signedAt: now });
+  if (signedUrlCache.size > MAX_CACHED_URLS) {
+    // Oldest first: Map keeps insertion order.
+    const oldest = signedUrlCache.keys().next().value;
+    if (oldest !== undefined) signedUrlCache.delete(oldest);
+  }
+  return url;
 }
 
 function mapStrings(value: any, fn: (s: string) => string, seen = new WeakSet<object>()): any {

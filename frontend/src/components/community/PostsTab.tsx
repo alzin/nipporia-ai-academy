@@ -69,7 +69,8 @@ export const PostsTab: React.FC<PostsTabProps> = ({
   return (
     <>
       {/* Items */}
-      <AnimatePresence>
+      {/* initial={false}: the first page appears in place of the skeletons without sliding in. */}
+      <AnimatePresence initial={false}>
         {posts.map((post) => (
           <PostCard
             key={post.id}

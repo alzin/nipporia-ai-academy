@@ -3,7 +3,7 @@ import React from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
-import { Box, CircularProgress } from "@mui/material";
+import { StartupShell } from "./StartupShell";
 
 interface ProtectedRouteProps {
   children: React.ReactElement;
@@ -24,18 +24,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   );
 
   if (authChecking) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
-      >
-        <CircularProgress />
-      </Box>
-    );
+    return <StartupShell />;
   }
 
   if (!isAuthenticated) {
@@ -56,18 +45,7 @@ export const GuestAllowedRoute: React.FC<{ children: React.ReactElement }> = ({
   const authChecking = useSelector((state: RootState) => state.auth.authChecking);
 
   if (authChecking) {
-    return (
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
-      >
-        <CircularProgress />
-      </Box>
-    );
+    return <StartupShell />;
   }
 
   return <>{children}</>;

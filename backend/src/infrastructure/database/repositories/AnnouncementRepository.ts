@@ -1,4 +1,5 @@
 import { Repository } from 'typeorm';
+import { loadAuthor, loadAuthors } from './authorInfo';
 import { AppDataSource } from '../config/database.config';
 import { AnnouncementEntity } from '../entities/Announcement.entity';
 import { UserEntity } from '../entities/User.entity';
@@ -49,24 +50,21 @@ export class AnnouncementRepository implements IAnnouncementRepository {
       skip: offset,
     });
     
-    // Get liked announcements for current user
     const announcementIds = entities.map(e => e.id);
-    const likedAnnouncementIds = currentUserId ? 
-      await this.announcementLikeRepository.findLikedAnnouncementsByUser(currentUserId, announcementIds) : [];
-    
-    // Get comments count for all announcements at once
-    const commentsCountMap = await this.getCommentsCountForAnnouncements(announcementIds);
-    
-    // Get author info for all announcements
-    const announcements = await Promise.all(
-      entities.map(async (entity) => {
-        const author = await this.getAuthorInfo(entity.userId);
-        const isLiked = likedAnnouncementIds.includes(entity.id);
-        const commentsCount = commentsCountMap.get(entity.id) || 0;
-        return this.toDomain(entity, author, isLiked, commentsCount);
-      })
-    );
-    
+    // Likes, comment counts and authors don't depend on each other: one round trip, not three.
+    const [likedAnnouncementIds, commentsCountMap, authors] = await Promise.all([
+      currentUserId ? this.announcementLikeRepository.findLikedAnnouncementsByUser(currentUserId, announcementIds) : Promise.resolve([] as string[]),
+      this.getCommentsCountForAnnouncements(announcementIds),
+      loadAuthors(this.profileRepository, entities.map(e => e.userId)),
+    ]);
+
+    const announcements = entities.map((entity) => this.toDomain(
+      entity,
+      authors.get(entity.userId)!,
+      likedAnnouncementIds.includes(entity.id),
+      commentsCountMap.get(entity.id) || 0
+    ));
+
     return { announcements, total };
   }
 
@@ -160,25 +158,7 @@ export class AnnouncementRepository implements IAnnouncementRepository {
   }
 
   private async getAuthorInfo(userId: string): Promise<IAuthor> {
-    try {
-      const user = await this.userRepository.findOne({ where: { id: userId } });
-      const profile = await this.profileRepository.findOne({ where: { userId } });
-      
-      return {
-        userId,
-        name: profile?.name || 'メンバー',
-        email: '',
-        avatar: profile?.avatarUrl || '',
-      };
-    } catch (error) {
-      console.error('Error fetching author info:', error);
-      return {
-        userId,
-        name: 'メンバー',
-        email: '',
-        avatar: '',
-      };
-    }
+    return loadAuthor(this.profileRepository, userId);
   }
 
   private toDomain(entity: AnnouncementEntity, author: IAuthor, isLiked: boolean, commentsCount: number): Announcement {

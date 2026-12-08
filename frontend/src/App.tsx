@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
-import { CircularProgress, Box } from '@mui/material';
+import { StartupShell } from './components/common/StartupShell';
 
 import { theme } from './theme/theme';
 
@@ -68,18 +68,7 @@ function AppContent() {
   }, [dispatch]);
 
   if (initializing || authChecking) {
-    return (
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          height: '100vh',
-        }}
-      >
-        <CircularProgress />
-      </Box>
-    );
+    return <StartupShell />;
   }
 
   return (

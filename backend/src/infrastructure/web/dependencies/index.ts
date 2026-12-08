@@ -124,6 +124,7 @@ import { GetAllCoursesUseCase } from "../../../application/use-cases/course/GetA
 import { GetCourseByIdUseCase } from "../../../application/use-cases/course/GetCourseByIdUseCase";
 import { GetCourseLessonsUseCase } from "../../../application/use-cases/course/GetCourseLessonsUseCase";
 import { GetMyEnrollmentsUseCase } from "../../../application/use-cases/course/GetMyEnrollmentsUseCase";
+import { GetMyCourseProgressUseCase } from "../../../application/use-cases/course/GetMyCourseProgressUseCase";
 import { CheckEnrollmentUseCase } from "../../../application/use-cases/course/CheckEnrollmentUseCase";
 import { GetLessonByIdUseCase } from "../../../application/use-cases/course/GetLessonByIdUseCase";
 import { CompleteLessonUseCase } from "../../../application/use-cases/course/CompleteLessonUseCase";
@@ -317,6 +318,7 @@ export interface DependencyContainer {
         getCourseById: GetCourseByIdUseCase;
         getCourseLessons: GetCourseLessonsUseCase;
         getMyEnrollments: GetMyEnrollmentsUseCase;
+        getMyCourseProgress: GetMyCourseProgressUseCase;
         checkEnrollment: CheckEnrollmentUseCase;
         getLessonById: GetLessonByIdUseCase;
 
@@ -741,6 +743,9 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.enrollment,
             repositories.course
         ),
+        getMyCourseProgress: new GetMyCourseProgressUseCase(
+            repositories.course
+        ),
         checkEnrollment: new CheckEnrollmentUseCase(
             repositories.enrollment
         ),
@@ -990,7 +995,8 @@ export const setupDependencies = (): DependencyContainer => {
             useCases.enrollInCourse,
             useCases.getMyEnrollments,
             useCases.checkEnrollment,
-            useCases.getLessonById
+            useCases.getLessonById,
+            useCases.getMyCourseProgress
         ),
 
         dashboard: new DashboardController(
@@ -1067,4 +1073,4 @@ export const getDependencies = (): DependencyContainer => {
 export const getRepositories = () => getDependencies().repositories;
 export const getServices = () => getDependencies().services;
 export const getUseCases = () => getDependencies().useCases;
-export const getControllers = () => getDependencies().controllers;
+export const getControllers = () => getDependencies().controllers;

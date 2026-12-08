@@ -1,5 +1,6 @@
 // backend/src/infrastructure/database/repositories/PostRepository.ts (Updated)
 import { Repository } from 'typeorm';
+import { loadAuthor, loadAuthors } from './authorInfo';
 import { AppDataSource } from '../config/database.config';
 import { PostEntity } from '../entities/Post.entity';
 import { UserEntity } from '../entities/User.entity';
@@ -69,23 +70,20 @@ export class PostRepository implements IPostRepository {
       skip: offset,
     });
 
-    // Get liked posts for current user
     const postIds = entities.map(e => e.id);
-    const likedPostIds = currentUserId ?
-      await this.postLikeRepository.findLikedPostsByUser(currentUserId, postIds) : [];
+    // Likes, comment counts and authors don't depend on each other: one round trip, not three.
+    const [likedPostIds, commentsCountMap, authors] = await Promise.all([
+      currentUserId ? this.postLikeRepository.findLikedPostsByUser(currentUserId, postIds) : Promise.resolve([] as string[]),
+      this.getCommentsCountForPosts(postIds),
+      loadAuthors(this.profileRepository, entities.map(e => e.userId)),
+    ]);
 
-    // Get comments count for all posts at once
-    const commentsCountMap = await this.getCommentsCountForPosts(postIds);
-
-    // Get author info for all posts
-    const posts = await Promise.all(
-      entities.map(async (entity) => {
-        const author = await this.getAuthorInfo(entity.userId);
-        const isLiked = likedPostIds.includes(entity.id);
-        const commentsCount = commentsCountMap.get(entity.id) || 0;
-        return this.toDomain(entity, author, isLiked, commentsCount);
-      })
-    );
+    const posts = entities.map((entity) => this.toDomain(
+      entity,
+      authors.get(entity.userId)!,
+      likedPostIds.includes(entity.id),
+      commentsCountMap.get(entity.id) || 0
+    ));
 
     return { posts, total };
   }
@@ -195,25 +193,7 @@ export class PostRepository implements IPostRepository {
   }
 
   private async getAuthorInfo(userId: string): Promise<IAuthor> {
-    try {
-      const user = await this.userRepository.findOne({ where: { id: userId } });
-      const profile = await this.profileRepository.findOne({ where: { userId } });
-
-      return {
-        userId,
-        name: profile?.name || 'メンバー',
-        email: '',
-        avatar: profile?.avatarUrl || '',
-      };
-    } catch (error) {
-      console.error('Error fetching author info:', error);
-      return {
-        userId,
-        name: 'メンバー',
-        email: '',
-        avatar: '',
-      };
-    }
+    return loadAuthor(this.profileRepository, userId);
   }
 
   // FIXED: Parameter order and ensure commentsCount is a number

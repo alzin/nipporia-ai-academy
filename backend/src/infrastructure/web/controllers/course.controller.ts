@@ -10,6 +10,7 @@ import { EnrollInCourseUseCase } from '../../../application/use-cases/course/Enr
 import { GetMyEnrollmentsUseCase } from '../../../application/use-cases/course/GetMyEnrollmentsUseCase';
 import { CheckEnrollmentUseCase } from '../../../application/use-cases/course/CheckEnrollmentUseCase';
 import { GetLessonByIdUseCase } from '../../../application/use-cases/course/GetLessonByIdUseCase';
+import { GetMyCourseProgressUseCase } from '../../../application/use-cases/course/GetMyCourseProgressUseCase';
 
 export class CourseController {
   constructor(
@@ -20,7 +21,8 @@ export class CourseController {
     private enrollInCourseUseCase: EnrollInCourseUseCase,
     private getMyEnrollmentsUseCase: GetMyEnrollmentsUseCase,
     private checkEnrollmentUseCase: CheckEnrollmentUseCase,
-    private getLessonByIdUseCase: GetLessonByIdUseCase
+    private getLessonByIdUseCase: GetLessonByIdUseCase,
+    private getMyCourseProgressUseCase: GetMyCourseProgressUseCase
   ) { }
 
   async getAllCourses(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
@@ -145,6 +147,15 @@ export class CourseController {
     }
   }
 
+  async getMyCourseProgress(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const progress = await this.getMyCourseProgressUseCase.execute({ userId: req.user!.userId });
+      res.json(progress);
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async checkEnrollment(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { courseId } = req.params;
@@ -179,4 +190,4 @@ export class CourseController {
       next(error);
     }
   }
-}
+}
