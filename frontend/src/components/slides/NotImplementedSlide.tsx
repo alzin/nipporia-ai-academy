@@ -32,7 +32,6 @@ export const NotImplementedSlide: React.FC<NotImplementedSlideProps> = ({
         borderColor: 'divider'
       }}>
         <Stack spacing={3} alignItems="center">
-          {/* Icon */}
           <Construction 
             sx={{ 
               fontSize: 72, 
@@ -41,12 +40,10 @@ export const NotImplementedSlide: React.FC<NotImplementedSlideProps> = ({
             }} 
           />
 
-          {/* Title */}
           <Typography variant="h4" gutterBottom sx={{ color: 'text.primary', fontWeight: 600 }}>
             {title || `アクティビティ: ${interactiveType}`}
           </Typography>
 
-          {/* Instruction */}
           <Typography 
             variant="body1" 
             color="text.secondary" 
@@ -59,7 +56,6 @@ export const NotImplementedSlide: React.FC<NotImplementedSlideProps> = ({
             {instruction || 'アクティビティに取り組んでください。'}
           </Typography>
 
-          {/* Not Implemented Alert */}
           <Alert 
             severity="info" 
             icon={<Info />}

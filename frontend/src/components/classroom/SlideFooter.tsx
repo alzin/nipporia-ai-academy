@@ -29,7 +29,6 @@ interface SlideFooterProps {
   onSlideClick: (index: number) => void;
   canNavigateToNext?: boolean;
   slides?: any[];
-  // NEW: Props for auto-progression feedback
   validationResults?: Record<string, any>;
   showFeedback?: Record<string, boolean>;
 }
@@ -55,12 +54,10 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
 
   const footerRef = useRef<HTMLDivElement>(null);
 
-  // NEW: Enhanced state management for processing and transitions
   const [showAutoProgression, setShowAutoProgression] = useState(false);
   const [isProcessingValidation, setIsProcessingValidation] = useState(false);
   const [processingSlideIndex, setProcessingSlideIndex] = useState<number | null>(null);
 
-  // Check if a slide at given index is accessible
   const isSlideAccessible = (index: number) => {
     if (index < currentSlide) return true;
     if (index === currentSlide) return true;
@@ -74,7 +71,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
     return true;
   };
 
-  // Helper to check if slide is ONLY quiz type (not other interactive types)
   const isQuizSlide = (slide: any) => {
     return slide?.content?.type === 'quiz';
   };
@@ -82,7 +78,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
   const currentSlideIsQuiz = slides[currentSlide] && isQuizSlide(slides[currentSlide]);
   const isQuizIncomplete = currentSlideIsQuiz && !slideProgress.has(currentSlide);
 
-  // Helper function to get slide ID consistently
   const getSlideId = (slide: any) => {
     if (!slide) return '';
     if (slide.content?.type === 'quiz') {
@@ -94,10 +89,8 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
     return slide.id || '';
   };
 
-  // NEW: Enhanced validation monitoring with persistent processing state
   useEffect(() => {
     if (!currentSlideIsQuiz) {
-      // Reset processing state when not on a quiz slide
       if (processingSlideIndex !== currentSlide) {
         setIsProcessingValidation(false);
         setShowAutoProgression(false);
@@ -116,32 +109,27 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
       setShowAutoProgression(true);
       setProcessingSlideIndex(currentSlide);
 
-      // Auto-advance after showing success feedback
       const advanceTimer = setTimeout(() => {
-        onNext(); // This will trigger slide transition
-        // Don't reset processing state here - let slide change handle it
+        onNext();
       }, 2500);
 
       return () => {
         clearTimeout(advanceTimer);
       };
     } else if (validation?.type === 'error' && isShowingFeedback) {
-      // Reset processing state on error
       setIsProcessingValidation(false);
       setShowAutoProgression(false);
       setProcessingSlideIndex(null);
     }
   }, [validationResults, showFeedback, currentSlide, currentSlideIsQuiz, isLastSlide, slides, onNext, processingSlideIndex]);
 
-  // NEW: Handle slide change completion - reset processing state after transition
   useEffect(() => {
     if (processingSlideIndex !== null && processingSlideIndex !== currentSlide) {
-      // Slide has changed, reset processing state after a brief delay to ensure smooth transition
       const resetTimer = setTimeout(() => {
         setIsProcessingValidation(false);
         setShowAutoProgression(false);
         setProcessingSlideIndex(null);
-      }, 300); // Brief delay to complete any transitions
+      }, 300);
 
       return () => {
         clearTimeout(resetTimer);
@@ -149,16 +137,14 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
     }
   }, [currentSlide, processingSlideIndex]);
 
-  // Determine if next button should be disabled
   const shouldDisableNext = () => {
     if (currentSlide >= totalSlides - 1) return true;
     if (!canNavigateToNext) return true;
     if (isQuizIncomplete) return true;
-    if (isProcessingValidation) return true; // Keep disabled during processing
+    if (isProcessingValidation) return true;
     return false;
   };
 
-  // Keyboard navigation
   const handleKeyDown = useCallback((event: KeyboardEvent) => {
     const activeElement = document.activeElement;
     const isInputFocused = activeElement && (
@@ -347,7 +333,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
     );
   };
 
-  // Get next button text and icon based on state
   const getNextButtonConfig = () => {
     if (isProcessingValidation) {
       return {
@@ -378,7 +363,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
 
   const nextButtonConfig = getNextButtonConfig();
 
-  // Mobile Layout
   if (isMobile) {
     return (
       <Stack
@@ -397,27 +381,7 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
           outline: 'none',
         }}
       >
-        {/* Auto-progression indicator */}
-        {/* {showAutoProgression && (
-          <Fade in={showAutoProgression}>
-            <Box sx={{ 
-              p: 2, 
-              bgcolor: 'success.light', 
-              borderRadius: 2,
-              textAlign: 'center',
-              mb: 1 
-            }}>
-              <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
-                <AutoAwesome sx={{ color: 'success.dark' }} />
-                <Typography variant="body2" color="success.dark" fontWeight={600}>
-                  正解です。次のスライドへ進みます
-                </Typography>
-              </Stack>
-            </Box>
-          </Fade>
-        )} */}
 
-        {/* Progress Section */}
         <Stack alignItems="center" spacing={1}>
           <Stack direction="row" spacing={0.5} alignItems="center">
             {visibleSlides.map(renderDot)}
@@ -434,7 +398,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
           </Typography>
         </Stack>
 
-        {/* Buttons Row */}
         <Stack direction="row" spacing={2} justifyContent="space-between">
           <Button
             startIcon={<NavigateBefore />}
@@ -500,7 +463,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
     );
   }
 
-  // Desktop/Tablet Layout
   return (
     <Stack
       ref={footerRef}
@@ -519,33 +481,12 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
         outline: 'none',
       }}
     >
-      {/* Auto-progression indicator (desktop)
-      {showAutoProgression && (
-        <Fade in={showAutoProgression}>
-          <Box sx={{ 
-            p: 2, 
-            bgcolor: 'success.light', 
-            borderRadius: 2,
-            textAlign: 'center',
-            mb: 1 
-          }}>
-            <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
-              <AutoAwesome sx={{ color: 'success.dark' }} />
-              <Typography variant="body2" color="success.dark" fontWeight={600}>
-                正解です。次のスライドへ進みます
-              </Typography>
-            </Stack>
-          </Box>
-        </Fade>
-      )} */}
 
-      {/* Main Navigation Row */}
       <Stack
         direction="row"
         justifyContent="space-between"
         alignItems="center"
       >
-        {/* Previous Button */}
         <Button
           startIcon={<NavigateBefore />}
           onClick={handleButtonClick(onPrevious)}
@@ -564,7 +505,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
           前へ
         </Button>
 
-        {/* Center Section - Dots + Progress Text */}
         <Stack alignItems="center" spacing={1} sx={{ flex: 1, mx: 2 }}>
           <Stack direction="row" spacing={1} alignItems="center">
             {visibleSlides.map(renderDot)}
@@ -582,7 +522,6 @@ export const SlideFooter: React.FC<SlideFooterProps> = ({
           </Typography>
         </Stack>
 
-        {/* Next/Complete Button */}
         {isLastSlide ? (
           <Button
             variant="contained"

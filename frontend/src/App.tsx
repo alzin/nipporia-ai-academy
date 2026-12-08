@@ -12,21 +12,18 @@ import { Provider, useDispatch, useSelector } from 'react-redux';
 import { checkPayment, checkAuth } from './store/slices/authSlice';
 import { fetchDashboardData } from './store/slices/dashboardSlice';
 
-// Auth Pages
 import { LoginPage } from './pages/LoginPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RegistrationPage } from './pages/RegistrationPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 
-// Admin Pages
 import { Analytics } from './pages/admin/Analytics';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { UserManagement } from './pages/admin/UserManagement';
 import { CourseManagement } from './pages/admin/CourseManagement';
 import { CommunityModeration } from './pages/admin/CommunityModeration';
 
-// Pages
 import { DashboardPage } from './pages/DashboardPage';
 import { ClassroomPage } from './pages/ClassroomPage';
 import { CommunityPage } from './pages/CommunityPage';
@@ -36,7 +33,6 @@ import { CommerceDisclosurePage } from './pages/CommerceDisclosurePage';
 import { TermsPage } from './pages/TermsPage';
 import { SubscriptionPage } from './pages/SubscriptionPage';
 
-// Components
 import { Layout } from './components/layout/Layout';
 import { ProtectedRoute, GuestAllowedRoute } from './components/common/ProtectedRoute';
 import { CourseDetailPage } from './pages/CourseDetailPage';
@@ -53,7 +49,6 @@ function AppContent() {
   const [initializing, setInitializing] = useState(true);
 
   useEffect(() => {
-    // Never block on auth: if the check fails, the visitor continues as a guest.
     const initApp = async () => {
       const result = await dispatch(checkAuth());
       const payload = result.payload as { authenticated?: boolean } | undefined;
@@ -108,7 +103,6 @@ function AppContent() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-        {/* User Routes */}
         <Route
           path="/dashboard"
           element={
@@ -173,7 +167,6 @@ function AppContent() {
           }
         />
 
-        {/* Admin Routes */}
         <Route
           path="/admin"
           element={

@@ -20,7 +20,6 @@ export class GetCommentWithRepliesUseCase {
             throw new Error('Comment not found');
         }
 
-        // Enrich with author information
         const user = await this.userRepository.findById(comment.userId);
         const profile = await this.profileRepository.findByUserId(comment.userId);
 
@@ -31,7 +30,6 @@ export class GetCommentWithRepliesUseCase {
             avatar: profile?.avatarUrl || '',
         };
 
-        // Always fetch replies for parent comments
         if (!comment.parentCommentId) {
             const replies = await this.commentRepository.findReplies(commentId);
 

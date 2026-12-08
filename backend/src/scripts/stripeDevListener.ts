@@ -1,7 +1,3 @@
-// Local stand-in for `stripe listen` (for machines where the Stripe CLI can't run).
-// TEST MODE ONLY. Polls Stripe for new events, keeps the ones that belong to this app,
-// signs them with STRIPE_WEBHOOK_SECRET and posts them to the local webhook endpoint.
-// Usage: npm run dev:stripe-listen   (backend must be running)
 import 'dotenv/config';
 import Stripe from 'stripe';
 

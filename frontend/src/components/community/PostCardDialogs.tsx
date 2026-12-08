@@ -78,7 +78,6 @@ export const PostCardDialogs: React.FC<PostCardDialogsProps> = ({
 
   return (
     <>
-      {/* Delete Confirmation Dialog */}
       <Dialog open={deleteDialogOpen} onClose={onDeleteDialogClose}>
         <DialogTitle>{label}を削除しますか？</DialogTitle>
         <DialogContent>
@@ -102,7 +101,6 @@ export const PostCardDialogs: React.FC<PostCardDialogsProps> = ({
         </DialogActions>
       </Dialog>
 
-      {/* Share Dialog */}
       <Dialog
         open={shareDialogOpen}
         onClose={onShareDialogClose}
@@ -183,7 +181,6 @@ export const PostCardDialogs: React.FC<PostCardDialogsProps> = ({
         </DialogContent>
       </Dialog>
 
-      {/* Report Dialog */}
       <Dialog
         open={reportDialogOpen}
         onClose={onReportDialogClose}

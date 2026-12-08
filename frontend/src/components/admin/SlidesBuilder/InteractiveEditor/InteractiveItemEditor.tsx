@@ -33,7 +33,6 @@ export const InteractiveItemEditor: React.FC<ExtendedInteractiveItemEditorProps>
   onSlideSettingsUpdate,
   allItems = [],
 }) => {
-  // Wrapper function to handle updates with itemIndex
   const handleUpdate = (updates: Partial<InteractiveItem>) => {
     onUpdate(itemIndex, updates);
   };

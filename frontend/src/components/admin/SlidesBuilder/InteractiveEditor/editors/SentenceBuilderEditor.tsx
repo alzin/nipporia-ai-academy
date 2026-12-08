@@ -1,4 +1,3 @@
-// Enhanced SentenceBuilderEditor component
 import React, { useState, useEffect, memo, useCallback, useRef } from "react";
 import {
   Stack,
@@ -36,9 +35,7 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
       : [];
     const distractors = Array.isArray(item.distractors) ? item.distractors : [];
 
-    // Clean up any existing empty words on component mount (index-safe for duplicates)
     useEffect(() => {
-      // Build a map from old index -> new index, skipping empties by position
       const indexMap: Record<number, number> = {};
       const cleanWords: string[] = [];
       words.forEach((w, i) => {
@@ -48,10 +45,8 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
         }
       });
 
-      // If nothing changed, bail
       if (cleanWords.length === words.length) return;
 
-      // Remap correctOrder using the indexMap (drop entries pointing to removed empties)
       const cleanOrder = correctOrder
         .map((oldIdx) =>
           Object.prototype.hasOwnProperty.call(indexMap, oldIdx)
@@ -67,7 +62,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Handle adding words to the correct sentence (duplicates allowed)
     const handleAddWord = useCallback(() => {
       const trimmedWord = newWord.trim();
       if (!trimmedWord) return;
@@ -83,7 +77,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
       setNewWord("");
     }, [newWord, words, correctOrder, onUpdate]);
 
-    // Handle adding distractor words (duplicates allowed)
     const handleAddDistractor = useCallback(() => {
       const trimmed = newDistractor.trim();
       if (!trimmed) return;
@@ -93,7 +86,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
       setNewDistractor("");
     }, [newDistractor, distractors, onUpdate]);
 
-    // Handle removing distractor words
     const handleRemoveDistractor = useCallback(
       (indexToRemove: number) => {
         const updatedDistractors = distractors.filter(
@@ -104,7 +96,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
       [distractors, onUpdate]
     );
 
-    // Remove a word (by index) from words and reindex correctOrder
     const handleRemoveWord = useCallback(
       (indexToRemove: number) => {
         if (words.length <= 0) return;
@@ -124,7 +115,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
       [words, correctOrder, onUpdate]
     );
 
-    // Drag and drop handlers
     const handleDragStart = useCallback((e: React.DragEvent, index: number) => {
       setDraggedIndex(index);
       e.dataTransfer.effectAllowed = "move";
@@ -166,14 +156,12 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
 
     return (
       <Stack spacing={3}>
-        {/* Header Info */}
         <Alert severity="info" sx={{ mb: 2 }}>
           <Typography variant="body2">
             受講者は正しい言葉を選び、正しい順に並べます。まぎらわしい言葉を加えると、少しむずかしくなります。
           </Typography>
         </Alert>
 
-        {/* Add Correct Words Section */}
         <Box>
           <Typography
             variant="h6"
@@ -209,7 +197,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
 
         <Divider />
 
-        {/* Correct Sentence Order */}
         <Box>
           <Typography
             variant="h6"
@@ -286,7 +273,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
 
         <Divider />
 
-        {/* Add Distractor Words Section */}
         <Box>
           <Typography
             variant="h6"
@@ -311,7 +297,7 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
             />
             <IconButton
               onClick={handleAddDistractor}
-              disabled={!newDistractor.trim()} // allow duplicates; only block empty
+              disabled={!newDistractor.trim()}
               color="primary"
               aria-label="まぎらわしい言葉を追加"
             >
@@ -319,7 +305,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
             </IconButton>
           </Stack>
 
-          {/* Display Distractor Words */}
           {distractors.length > 0 ? (
             <Box
               sx={{
@@ -363,7 +348,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
 
         <Divider />
 
-        {/* Translation Section */}
         <Box>
           <Typography
             variant="h6"
@@ -386,7 +370,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
           />
         </Box>
 
-        {/* Enhanced Preview Section */}
         {(getOrderedWords().length > 0 || distractors.length > 0) && (
           <>
             <Divider />
@@ -399,7 +382,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
                 受講者の画面
               </Typography>
 
-              {/* Correct Sentence */}
               {getOrderedWords().length > 0 && (
                 <Paper
                   elevation={0}
@@ -467,7 +449,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
                 </Paper>
               )}
 
-              {/* All Available Words (shuffled simulation) */}
               <Paper
                 elevation={0}
                 sx={{
@@ -487,7 +468,7 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
                 </Typography>
                 <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
                   {[...getOrderedWords(), ...distractors]
-                    .sort(() => Math.random() - 0.5) // Simple shuffle for preview
+                    .sort(() => Math.random() - 0.5)
                     .map((word, i) => {
                       const isCorrect = getOrderedWords().includes(word);
                       return (
@@ -516,7 +497,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
           </>
         )}
 
-        {/* Enhanced Statistics */}
         <Paper
           sx={{
             p: 2,
@@ -555,7 +535,6 @@ export const SentenceBuilderEditor: React.FC<SentenceBuilderEditorProps> = memo(
           </Stack>
         </Paper>
 
-        {/* Validation Warnings */}
         {words.length < 2 && (
           <Alert severity="warning">
             <Typography variant="body2">

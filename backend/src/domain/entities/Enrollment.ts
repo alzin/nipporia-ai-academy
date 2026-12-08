@@ -1,4 +1,3 @@
-// backend/src/domain/entities/Enrollment.ts
 export interface IEnrollment {
   id: string;
   userId: string;

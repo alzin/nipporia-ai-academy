@@ -1,4 +1,3 @@
-// src/infrastructure/web/swagger/swagger.config.ts
 import swaggerJsdoc from 'swagger-jsdoc';
 import * as path from 'path';
 import { ENV_CONFIG } from '../../config/env.config';

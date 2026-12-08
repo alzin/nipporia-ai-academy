@@ -3,7 +3,6 @@ import { Box, Typography, Paper } from "@mui/material";
 
 import { SlideComponentProps } from "../../types/slide.types";
 
-// sliders
 import { QuizSlide } from "../slides/QuizSlide";
 import { DragDropSlide } from "../slides/DragDropSlide";
 import { FillBlanksSlide } from "../slides/FillBlanksSlide";

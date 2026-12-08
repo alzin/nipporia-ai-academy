@@ -9,13 +9,11 @@ import { selectIsMember } from "../../store/slices/authSlice";
 
 interface Props {
   selectedLesson: Lesson;
-  /** Kept for compatibility; colors come from the theme. */
   selectedCourseColors: { primary: string; secondary: string };
   getLessonTypeIcon: (lessonType: string, size?: "small" | "medium") => React.ReactElement;
 }
 
 export const CourseLessonHeader: React.FC<Props> = ({ selectedLesson, getLessonTypeIcon }) => {
-  // Members can open every lesson, so "無料公開" is only shown to non-members.
   const isMember = useSelector(selectIsMember);
   const access = selectedLesson.isLocked ? "メンバー限定" : selectedLesson.isFree && !isMember ? "無料公開" : "";
 

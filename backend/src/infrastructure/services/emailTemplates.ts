@@ -1,5 +1,3 @@
-// backend/src/infrastructure/services/emailTemplates.ts
-// Shared email copy for ResendEmailService and EmailService (nodemailer).
 import { ENV_CONFIG } from '../config/env.config';
 
 export const BRAND_NAME = 'Nipporia AI Academy';

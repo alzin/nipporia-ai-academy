@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/controllers/announcement.controller.ts
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { CreateAnnouncementUseCase } from '../../../application/use-cases/announcement/CreateAnnouncementUseCase';

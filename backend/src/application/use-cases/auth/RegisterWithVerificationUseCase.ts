@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/auth/RegisterWithVerificationUseCase.ts
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { User, UserRole } from '../../../domain/entities/User';
 import { IPasswordService } from '../../../domain/services/IPasswordService';
@@ -24,7 +23,6 @@ export class RegisterWithVerificationUseCase {
     ) { }
 
     async execute(dto: RegisterWithVerificationDTO): Promise<{ user: User; verificationCode: string }> {
-        // Check if user already exists
         const existingUser = await this.userRepository.findByEmail(dto.email);
 
         if (existingUser) {
@@ -35,12 +33,10 @@ export class RegisterWithVerificationUseCase {
                 throw new Error('User already exists');
             }
 
-            // User exists but not verified - update the existing user
             const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
             const expirationDate = new Date();
             expirationDate.setMinutes(expirationDate.getMinutes() + 10);
 
-            // Update the existing user with new verification code and expiration
             existingUser.password = await this.passwordService.hash(dto.password);
             existingUser.verificationCode = verificationCode;
             existingUser.exprirat = expirationDate;
@@ -60,7 +56,6 @@ export class RegisterWithVerificationUseCase {
 
             await this.profileRepository.update(userProfile);
 
-            // Send verification email
             await this.emailService.sendVerificationCode(dto.email, verificationCode);
 
             if (!isAddedToMarketingEmails) {
@@ -70,32 +65,28 @@ export class RegisterWithVerificationUseCase {
             return { user: updatedUser, verificationCode };
         }
 
-        // Hash password for new user
         const hashedPassword = await this.passwordService.hash(dto.password);
 
-        // Generate 6-digit verification code
         const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
 
         const expirationDate = new Date();
         expirationDate.setMinutes(expirationDate.getMinutes() + 10);
 
-        // Create new user with isverify = false
-        // Trial dates are set to null initially - they will be set on email verification
         const user = new User(
             `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
             dto.email.trim(),
             hashedPassword,
             UserRole.STUDENT,
             true,
-            false, // isverify
+            false,
             verificationCode,
             expirationDate,
-            false, // hasSeedTourVideo
+            false,
             dto.marketingEmails || false,
-            null, // trialStartDate - set on email verification
-            null, // trialEndDate - set on email verification
-            false, // trialConvertedToPaid
-            false, // hasEverPaid
+            null,
+            null,
+            false,
+            false,
             new Date(),
             new Date()
         );
@@ -114,7 +105,6 @@ export class RegisterWithVerificationUseCase {
 
         await this.profileRepository.create(profile);
 
-        // Send verification email
         await this.emailService.sendVerificationCode(dto.email, verificationCode);
 
         await this.brevoService.syncContactToLists(dto.email, dto.name, !!dto.marketingEmails);

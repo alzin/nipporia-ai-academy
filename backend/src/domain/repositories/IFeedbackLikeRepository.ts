@@ -1,4 +1,3 @@
-// backend/src/domain/repositories/IFeedbackLikeRepository.ts
 import { FeedbackLike } from "../entities/FeedbackLike";
 
 export interface IFeedbackLikeRepository {

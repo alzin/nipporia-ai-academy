@@ -325,7 +325,6 @@ export const LessonsList: React.FC<LessonsListProps> = ({
                       </Stack>
 
                       <ListItemText
-                        // Render as divs: the primary/secondary slots contain Stacks and Chips (divs), which can't sit inside <p>.
                         slotProps={{ primary: { component: 'div' }, secondary: { component: 'div' } }}
                         primary={
                           <Stack

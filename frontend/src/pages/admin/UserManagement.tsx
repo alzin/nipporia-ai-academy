@@ -51,7 +51,6 @@ import api from "../../services/api";
 import { useSweetAlert } from "../../utils/sweetAlert";
 import AdminNavigationButton from "../../components/admin/AdminNavigationButton";
 
-// ── Filter Types ───────────────────────────────────────────────────────────────
 interface FilterState {
   roles: string[];
   statuses: string[];
@@ -111,7 +110,6 @@ const formatDate = (value: string) =>
 
 type SortField = "joined" | "name";
 
-// ── Reusable FilterChipGroup ───────────────────────────────────────────────────
 const FilterChipGroup: React.FC<{
   label: string;
   icon: React.ReactElement;
@@ -213,7 +211,6 @@ export const UserManagement: React.FC = () => {
     severity: "success" as "success" | "error" | "warning" | "info",
   });
 
-  // ── Filter State ───────────────────────────────────────────────────────────
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [sortField, setSortField] = useState<SortField>("joined");
@@ -270,7 +267,6 @@ export const UserManagement: React.FC = () => {
         toggleUserStatus(user);
         break;
       case "changeRole":
-        // Implement role change
         break;
     }
   };
@@ -311,7 +307,6 @@ export const UserManagement: React.FC = () => {
     }
   };
 
-  // ── Filter Helpers ─────────────────────────────────────────────────────────
   const updateFilter = <K extends keyof FilterState>(
     key: K,
     value: FilterState[K],
@@ -335,7 +330,6 @@ export const UserManagement: React.FC = () => {
     return count;
   }, [filters]);
 
-  // ── Active Filter Tags (for chips display) ────────────────────────────────
   const activeFilterTags = useMemo(() => {
     const tags: { key: string; label: string; onRemove: () => void }[] = [];
 
@@ -413,7 +407,6 @@ export const UserManagement: React.FC = () => {
 
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
-      {/* ── Header ──────────────────────────────────────────────────────────── */}
       <Stack
         direction="row"
         justifyContent="space-between"
@@ -447,7 +440,6 @@ export const UserManagement: React.FC = () => {
         </Stack>
       </Stack>
 
-      {/* ── Collapsible Filter Panel ────────────────────────────────────────── */}
       <Collapse in={filtersOpen} timeout={300}>
         <Paper
           variant="outlined"
@@ -489,7 +481,6 @@ export const UserManagement: React.FC = () => {
             </Stack>
           </Stack>
 
-          {/* Row 1: Categorical filters */}
           <Box
             sx={{
               display: "grid",
@@ -538,7 +529,6 @@ export const UserManagement: React.FC = () => {
 
           <Divider sx={{ mb: 2.5 }} />
 
-          {/* Row 2: Range filters */}
           <Box
             sx={{
               display: "grid",
@@ -550,7 +540,6 @@ export const UserManagement: React.FC = () => {
               gap: 3,
             }}
           >
-            {/* Date Range */}
             <Box>
               <Stack
                 direction="row"
@@ -595,7 +584,6 @@ export const UserManagement: React.FC = () => {
         </Paper>
       </Collapse>
 
-      {/* ── Active Filter Chips ─────────────────────────────────────────────── */}
       {activeFilterTags.length > 0 && !filtersOpen && (
         <Stack
           direction="row"
@@ -640,7 +628,6 @@ export const UserManagement: React.FC = () => {
         </Stack>
       )}
 
-      {/* ── Main Table Card ─────────────────────────────────────────────────── */}
       <Card>
         <CardContent>
           <TextField
@@ -871,7 +858,6 @@ export const UserManagement: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* ── Action Menu ─────────────────────────────────────────────────────── */}
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
@@ -884,7 +870,6 @@ export const UserManagement: React.FC = () => {
         </MenuItem>
       </Menu>
 
-      {/* ── Snackbar ────────────────────────────────────────────────────────── */}
       <Snackbar
         open={snackbar.open}
         autoHideDuration={6000}

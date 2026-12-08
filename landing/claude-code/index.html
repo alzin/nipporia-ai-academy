@@ -2,7 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-  <!-- Google tag: GA4 (G-Z8BNJK5E36) + Google Ads (AW-18058706051). Events: src/utils/analytics.ts -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z8BNJK5E36"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -11,7 +10,6 @@
     gtag("config", "G-Z8BNJK5E36");
     gtag("config", "AW-18058706051");
   </script>
-  <!-- Microsoft Clarity (project zgeknqrdeg) -->
   <script>
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -37,13 +35,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<!--
-  公開先：https://academy.nipporia.com/claude-code/（視聴サイトと同じサーバー）。
-  価格：メンバーシップ（月額 ¥3,220 / 年額 ¥32,200、税込）。クリスマスキャンペーン（2026-12-25 23:59 JST まで、初回のお支払いが半額）は data-campaign の部分で、期限を過ぎるとスクリプトが消す。視聴サイトの Stripe の価格と同じにしておくこと。
-  講座の回数・無料の回・タイトルは、/api/courses と /api/courses/:id/lessons の内容と合わせておくこと（2026-11-30 に確認）。
-  「今後追加予定」の講座は準備中。公開の時期は書かない。
-  アイコン：Lucide（ISC ライセンス）をページ内の SVG スプライトとして埋め込み。
--->
 <style>
 :root{
   --navy:#1A2659;
@@ -84,7 +75,6 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 :is(a,button,summary):focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
 .dark :is(a,button,summary):focus-visible,.final :is(a,button,summary):focus-visible,footer :is(a,button,summary):focus-visible{outline-color:var(--yellow)}
 
-/* ---------- buttons ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:60px;padding:0 12px 0 32px;border-radius:999px;border:0;overflow:hidden;
   background:var(--cta);color:#fff;font:inherit;font-size:17px;font-weight:900;letter-spacing:.06em;line-height:1.3;text-decoration:none;cursor:pointer;
   box-shadow:0 5px 0 var(--cta-edge),0 14px 24px -10px rgba(204,61,10,.55);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
@@ -110,7 +100,6 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 .link:hover{text-decoration-color:currentColor}
 .link .i{width:18px;height:18px}
 
-/* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header)}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--en);font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
@@ -126,7 +115,6 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
 @media (min-width:1000px){.gnav{display:flex}}
 @media (max-width:420px){.hero .eyebrow .ey-b{display:none}.brand .sub{display:none}.top .wrap{padding:0 14px}.top-actions{gap:10px}}
 
-/* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;padding:28px 0 56px;background:
   radial-gradient(circle at 1px 1px,rgba(26,38,89,.13) 1.2px,transparent 1.4px) 0 0/18px 18px,
   linear-gradient(180deg,#F6F8FD 0%,#FFFFFF 70%)}
@@ -179,7 +167,6 @@ a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
   .chip.c3{display:inline-flex;right:0;top:-8px;animation:bob 5s 2.2s ease-in-out infinite}
 }
 
-/* ---------- section common ---------- */
 section{padding:72px 0;position:relative}
 @media (min-width:900px){section{padding:104px 0}}
 .mist{background:var(--mist)}
@@ -194,7 +181,6 @@ section{padding:72px 0;position:relative}
 .dark .head h2{color:#fff}
 .dark .head p{color:#D5DAEC}
 
-/* reveal */
 .js [data-r]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .js [data-r].in{opacity:1;transform:none}
 .js [data-r="2"]{transition-delay:.08s}.js [data-r="3"]{transition-delay:.16s}.js [data-r="4"]{transition-delay:.24s}
@@ -202,7 +188,6 @@ section{padding:72px 0;position:relative}
 .js .hero [data-h="1"]{animation-delay:.05s}.js .hero [data-h="2"]{animation-delay:.15s}.js .hero [data-h="3"]{animation-delay:.25s}.js .hero [data-h="4"]{animation-delay:.35s}.js .hero [data-h="5"]{animation-delay:.45s}
 @keyframes up{to{opacity:1;transform:none}}
 
-/* ---------- sample ---------- */
 .sample-grid{display:grid;gap:24px;align-items:center}
 .player{margin:0}
 .player .win{transform:none}
@@ -216,7 +201,6 @@ section{padding:72px 0;position:relative}
 .sample-pts span{display:block;margin-top:2px;font-size:14px;color:var(--muted);line-height:1.6}
 @media (min-width:900px){.sample-grid{grid-template-columns:1.35fr 1fr;gap:48px}}
 
-/* ---------- worries ---------- */
 .worries{position:relative;overflow:hidden}
 .worries::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1.2px,transparent 1.4px) 0 0/18px 18px;pointer-events:none}
 .worry-grid{position:relative;display:grid;gap:14px}
@@ -234,7 +218,6 @@ section{padding:72px 0;position:relative}
 .turn p .y{color:var(--yellow)}
 .turn img{width:min(300px,72%);margin:22px auto 0;border-radius:28px;box-shadow:0 0 0 6px var(--yellow),0 24px 40px -18px rgba(0,0,0,.5)}
 
-/* ---------- points ---------- */
 .pts{display:grid;gap:56px}
 .pt{display:grid;gap:22px;align-items:center}
 .pt .vis{position:relative}
@@ -255,7 +238,6 @@ section{padding:72px 0;position:relative}
   .pt:nth-child(even) .vis::before{inset:14% 10% -8% -4%;transform:rotate(-2deg)}
 }
 
-/* ---------- make ---------- */
 .make-grid{display:grid;gap:22px}
 @media (min-width:900px){.make-grid{grid-template-columns:1fr 1fr;gap:28px}}
 .make{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 20px 40px -28px rgba(26,38,89,.45);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -267,7 +249,6 @@ section{padding:72px 0;position:relative}
 .make h3{font-size:clamp(18px,2.8vw,22px);font-weight:900}
 .make .link{margin-top:auto}
 
-/* ---------- gains ---------- */
 .gain-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:600px){.gain-grid{grid-template-columns:1fr 1fr}}
 @media (min-width:960px){.gain-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
@@ -277,7 +258,6 @@ section{padding:72px 0;position:relative}
 .gain .ic .i{width:24px;height:24px}
 .gain p{font-weight:700;color:var(--ink);line-height:1.6;align-self:center}
 
-/* ---------- route + courses ---------- */
 .route{list-style:none;margin:0 0 40px;padding:0;display:grid;gap:12px}
 @media (min-width:768px){.route{grid-template-columns:repeat(3,1fr);gap:16px}}
 .route a{display:flex;align-items:center;gap:14px;height:100%;padding:16px 16px 16px 18px;background:#fff;border:2px solid var(--navy);border-radius:var(--r-lg);text-decoration:none;color:var(--ink);transition:background .2s ease,transform .2s ease}
@@ -333,7 +313,6 @@ section{padding:72px 0;position:relative}
 .lessons .tag{font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:999px;background:var(--yellow);color:var(--navy);white-space:nowrap}
 @media (max-width:480px){.lessons li{gap:10px;padding:12px 14px}.lessons .no{min-width:3.2em}}
 
-/* ---------- cta band ---------- */
 .band{position:relative;overflow:hidden;background:var(--yellow);padding:56px 0;text-align:center}
 .band::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(26,38,89,.05) 0 14px,transparent 14px 28px)}
 .band .wrap{position:relative}
@@ -344,7 +323,6 @@ section{padding:72px 0;position:relative}
 .band .cta-box .over .i{color:var(--navy)}
 @media (min-width:900px){.band{padding:72px 0}}
 
-/* ---------- soon ---------- */
 .soon-grid{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 @media (min-width:600px){.soon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:960px){.soon-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
@@ -356,7 +334,6 @@ section{padding:72px 0;position:relative}
 .soon p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:2px}
 .soon-note{max-width:40em;margin:22px auto 0;text-align:center;font-size:14px;color:var(--muted)}
 
-/* ---------- community ---------- */
 .comm{display:grid;gap:14px;max-width:1040px;margin:0 auto}
 @media (min-width:900px){.comm{grid-template-columns:repeat(3,1fr);gap:18px}}
 .comm>div{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 22px 24px}
@@ -370,7 +347,6 @@ section{padding:72px 0;position:relative}
 
 .art-wide{margin:0 auto 32px;max-width:600px}
 .art-wide img{width:100%;border-radius:22px;box-shadow:0 20px 40px -28px rgba(26,38,89,.45);border:1px solid var(--line)}
-/* ---------- reassure ---------- */
 .safe{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 @media (min-width:768px){.safe{grid-template-columns:1fr 1fr;gap:16px}}
 .safe li{display:flex;gap:16px;align-items:flex-start;padding:20px;background:#fff;border-radius:var(--r-lg);border:1px solid var(--line)}
@@ -379,7 +355,6 @@ section{padding:72px 0;position:relative}
 .safe b{display:block;font-size:17px;color:var(--ink);line-height:1.5}
 .safe p{margin-top:4px;font-size:15px}
 
-/* ---------- price ---------- */
 .price{max-width:720px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(26,38,89,.45);border:3px solid var(--navy);text-align:center}
 .price .ph{background:var(--navy);color:#fff;padding:16px 20px;font-size:17px;font-weight:900;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;gap:10px}
 .price .ph .i{color:var(--yellow);width:22px;height:22px}
@@ -395,7 +370,6 @@ section{padding:72px 0;position:relative}
 .plan .cp{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--cta);color:var(--yellow);font-size:13px;font-weight:900}
 .cta-box .under.xmas{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 12px 4px 8px;border-radius:999px;background:#FFF0EA;box-shadow:inset 0 0 0 1.5px var(--cta);color:var(--cta);font-weight:900}
 .cta-box .under.xmas .gift{width:18px;height:18px;flex:none;transform-origin:50% 85%;animation:wiggle 2.6s 1.3s ease-in-out infinite}
-/* ---------- クリスマスキャンペーン（data-campaign。2026-12-25 23:59 JST を過ぎると消える） ---------- */
 html:has(.xbar){scroll-padding-top:calc(var(--header) + 56px)}
 .xbar{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 14px;min-height:42px;padding:6px 14px;background:linear-gradient(90deg,#A8250B,var(--cta) 30%,#D9480F 50%,var(--cta) 70%,#A8250B);color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1.45;text-align:center}
 .xbar::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
@@ -467,7 +441,6 @@ html:has(.xbar){scroll-padding-top:calc(var(--header) + 56px)}
   .flow li:not(:last-child)::after{display:none}
 }
 
-/* ---------- faq ---------- */
 .faq-list{max-width:820px;margin:0 auto}
 .faq-list details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
 .faq-list summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:12px;padding:16px 52px 16px 16px;min-height:56px;font-weight:700;line-height:1.6;color:var(--ink);position:relative}
@@ -480,7 +453,6 @@ html:has(.xbar){scroll-padding-top:calc(var(--header) + 56px)}
 .faq-list .a::before{content:"A";display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:var(--navy);font-family:var(--en);font-size:14px;font-weight:800}
 .faq-list .a p{padding-top:2px}
 
-/* ---------- final ---------- */
 .final{position:relative;overflow:hidden;background:var(--navy);color:#E6E9F5;text-align:center;padding:72px 0}
 .final::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.08) 1.2px,transparent 1.4px) 0 0/18px 18px;pointer-events:none}
 .final .wrap{position:relative}
@@ -500,7 +472,6 @@ footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#fff;t
 footer p{text-wrap:pretty}
 @media (min-width:768px){footer{padding-bottom:40px}}
 
-/* ---------- SP bar ---------- */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -12px rgba(26,38,89,.35);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .buybar.show{transform:none}
 .buybar .btn.sm{flex:1 1 0;min-width:0;min-height:48px;padding:0 10px;font-size:15px;white-space:nowrap}
@@ -1152,11 +1123,9 @@ footer p{text-wrap:pretty}
 </div>
 
 <script>
-/* クリスマスキャンペーンの表示は、2026-12-25 23:59 JST を過ぎたら消す */
 (function(){
   var end=Date.parse("2026-12-25T23:59:59+09:00");
   if(Date.now()>end){document.querySelectorAll("[data-campaign]").forEach(function(e){e.remove();});return;}
-  /* 残り時間（例：21日 05:12:33。最後の1日は「本日まで 05:12:33」） */
   var cds=document.querySelectorAll("[data-countdown]"),days=document.querySelectorAll("[data-countdown-days]");
   function two(n){return(n<10?"0":"")+n;}
   function tick(){var ms=end-Date.now();if(ms<=0){document.querySelectorAll("[data-campaign]").forEach(function(e){e.remove();});return;}
@@ -1165,7 +1134,6 @@ footer p{text-wrap:pretty}
     cds.forEach(function(e){e.textContent=t;});days.forEach(function(e){e.textContent=d>0?"あと"+d+"日":"本日まで";});
     setTimeout(tick,1000-Date.now()%1000);}
   tick();
-  /* 雪（動きを減らす設定のときは出さない） */
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   document.querySelectorAll("[data-snow]").forEach(function(box){var n=+box.getAttribute("data-snow"),h=box.offsetHeight+20;
     for(var i=0;i<n;i++){var f=document.createElement("i");f.className="flake";f.setAttribute("aria-hidden","true");var sz=2+Math.random()*4;
@@ -1174,9 +1142,7 @@ footer p{text-wrap:pretty}
 })();
 (function(){
   var d=document.documentElement,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* 下部のバーのボタンが押されたら GA4 に記録（計測がないページでは何もしない） */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a&&typeof window.gtag==='function')window.gtag('event','cta_click',{cta_id:a.getAttribute('data-cta')});});
-  /* 下部の申し込みバー（スマホは横いっぱい、パソコンは中央に小さく）：ヒーローを過ぎてから、料金の場所に来るまで表示 */
   var bar=document.getElementById('buybar'),hero=document.getElementById('top'),price=document.getElementById('price');
   if('IntersectionObserver' in window&&bar){
     var heroOut=false,priceIn=false;
@@ -1185,11 +1151,9 @@ footer p{text-wrap:pretty}
     new IntersectionObserver(function(e){priceIn=e[0].isIntersecting;update();}).observe(price);
   }
   if(reduce||!('IntersectionObserver' in window))return;
-  /* スクロールで表示 */
   d.classList.add('js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
   document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el);});
-  /* 数字のカウントアップ（実際の数字だけ） */
   document.querySelectorAll('[data-count]').forEach(function(el){
     var to=+el.getAttribute('data-count'),t0=null;el.textContent='0';
     function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
@@ -1198,7 +1162,6 @@ footer p{text-wrap:pretty}
 })();
 </script>
 <script type="module">
-/* 日本語の改行：BudouX で文節の切れ目を入れる（どのブラウザでも同じ折り返しにする） */
 import('./js/budoux/ja.js').then(function(m){
   document.querySelectorAll('h1,h2,h3,h4,p,li,summary,figcaption,dt,dd').forEach(function(el){
     if(el.querySelector('p,li,h2,h3,ul,ol,dl,video,svg'))return;

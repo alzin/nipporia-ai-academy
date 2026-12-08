@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/controllers/dashboard.controller.ts
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { GetDashboardDataUseCase } from '../../../application/use-cases/dashboard/GetDashboardDataUseCase';

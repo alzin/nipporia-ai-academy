@@ -37,7 +37,6 @@ interface UseCommunityDataReturn {
 export const useCommunityData = (): UseCommunityDataReturn => {
   const dispatch = useDispatch<AppDispatch>();
 
-  // Community state (posts)
   const {
     posts,
     loading: postsLoading,
@@ -46,7 +45,6 @@ export const useCommunityData = (): UseCommunityDataReturn => {
     error: postsError,
   } = useSelector((state: RootState) => state.community);
 
-  // Announcements state
   const {
     announcements,
     loading: announcementsLoading,
@@ -55,7 +53,6 @@ export const useCommunityData = (): UseCommunityDataReturn => {
     error: announcementsError,
   } = useSelector((state: RootState) => state.announcements);
 
-  // Feedback state
   const {
     feedback,
     loading: feedbackLoading,
@@ -63,10 +60,6 @@ export const useCommunityData = (): UseCommunityDataReturn => {
     hasMoreFeedback,
     error: feedbackError,
   } = useSelector((state: RootState) => state.feedback);
-
-  // No fetch on mount here: CommunityPage calls resetData(tab) for the tab on screen, which
-  // loads it once. Fetching every tab here as well loaded posts twice, and the second response
-  // swapped every image's signed URL, so the images reloaded and the cards jumped.
 
   const loadMore = useCallback(
     (tabValue: TabValue) => {

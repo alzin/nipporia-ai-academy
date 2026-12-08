@@ -22,23 +22,18 @@ import {
 import { HotspotItem } from "../../../../../types/interactive-items.types";
 
 interface ImageBounds {
-  // Container dimensions
   containerWidth: number;
   containerHeight: number;
 
-  // Natural image dimensions
   naturalWidth: number;
   naturalHeight: number;
 
-  // Rendered image dimensions (after object-fit: contain is applied)
   renderedWidth: number;
   renderedHeight: number;
 
-  // Offset of the rendered image within the container
   offsetX: number;
   offsetY: number;
 
-  // Aspect ratios
   naturalAspectRatio: number;
   containerAspectRatio: number;
 }
@@ -74,14 +69,12 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
       item.imageUrl || slideSettings?.imageUrl || ""
     );
 
-    // Each hotspot can have its own image URL
     const imageUrl = item.imageUrl || slideSettings?.imageUrl;
     const canUpload = !!onSlideSettingsUpdate;
 
     const updateImageUrl = useCallback(
       (url: string) => {
         setImageLoadError(false);
-        // Update the item with its own image URL
         onUpdate({ imageUrl: url });
       },
       [onUpdate]
@@ -122,7 +115,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
       setImageLoadError(false);
     }, [updateImageUrl]);
 
-    // Calculate image bounds when image loads or container resizes
     const updateImageBounds = useCallback(() => {
       if (!imageRef.current || !previewBoxRef.current) return;
 
@@ -144,13 +136,11 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
       let offsetY: number;
 
       if (naturalAspectRatio > containerAspectRatio) {
-        // Image is wider than container - limited by width
         renderedWidth = containerWidth;
         renderedHeight = containerWidth / naturalAspectRatio;
         offsetX = 0;
         offsetY = (containerHeight - renderedHeight) / 2;
       } else {
-        // Image is taller than container - limited by height
         renderedHeight = containerHeight;
         renderedWidth = containerHeight * naturalAspectRatio;
         offsetX = (containerWidth - renderedWidth) / 2;
@@ -171,13 +161,11 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
       });
     }, []);
 
-    // Handle image load
     const handleImageLoad = useCallback(() => {
       updateImageBounds();
       setImageLoadError(false);
     }, [updateImageBounds]);
 
-    // Handle window resize
     useEffect(() => {
       const handleResize = () => updateImageBounds();
 
@@ -185,7 +173,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
       return () => window.removeEventListener("resize", handleResize);
     }, [updateImageBounds]);
 
-    // Dragging handlers for position preview
     const handleMouseDown = useCallback(() => {
       setIsDragging(true);
     }, []);
@@ -198,7 +185,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
         const mouseX = e.clientX - rect.left;
         const mouseY = e.clientY - rect.top;
 
-        // Check if click is within image bounds
         const isInBounds =
           mouseX >= imageBounds.offsetX &&
           mouseX <= imageBounds.offsetX + imageBounds.renderedWidth &&
@@ -207,20 +193,17 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
 
         if (!isInBounds) return;
 
-        // Calculate position relative to image
         const imageX = mouseX - imageBounds.offsetX;
         const imageY = mouseY - imageBounds.offsetY;
 
-        // Convert to percentage of actual image
         const xPercent = (imageX / imageBounds.renderedWidth) * 100;
         const yPercent = (imageY / imageBounds.renderedHeight) * 100;
 
-        // Clamp to valid range
         const finalX = Math.max(0, Math.min(100, xPercent));
         const finalY = Math.max(0, Math.min(100, yPercent));
 
         onUpdate({
-          x: Math.round(finalX * 10) / 10, // Round to 1 decimal place
+          x: Math.round(finalX * 10) / 10,
           y: Math.round(finalY * 10) / 10,
         });
       },
@@ -231,7 +214,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
       setIsDragging(false);
     }, []);
 
-    // Set up mouse up listener when dragging
     useEffect(() => {
       if (isDragging) {
         document.addEventListener("mouseup", handleMouseUp);
@@ -241,14 +223,12 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
 
     return (
       <Stack spacing={3}>
-        {/* Image Upload/URL Section */}
         <Box>
           <Typography variant="h6" gutterBottom>
             背景画像
           </Typography>
 
           <Stack spacing={2}>
-            {/* Image Upload Button */}
             <Button
               component="label"
               variant="outlined"
@@ -264,7 +244,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
               />
             </Button>
 
-            {/* Image URL Input */}
             <TextField
               fullWidth
               label="または画像の URL"
@@ -281,14 +260,12 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
               }
             />
 
-            {/* Error Alert */}
             {imageLoadError && (
               <Alert severity="error" onClose={() => setImageLoadError(false)}>
                 画像を読み込めませんでした。ファイルの種類か URL を確かめてください。
               </Alert>
             )}
 
-            {/* Image Preview */}
             {imageUrl && (
               <Paper variant="outlined" sx={{ p: 2, bgcolor: "background.default", position: "relative" }}>
                 <Stack
@@ -344,7 +321,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
           </Stack>
         </Box>
 
-        {/* Hotspot Configuration */}
         <Paper
           sx={{
             p: 2,
@@ -488,7 +464,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
               />
             )}
 
-            {/* Hotspot Indicator - Draggable */}
             {imageBounds && (
               <Box
                 sx={{
@@ -531,10 +506,8 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
               </Box>
             )}
 
-            {/* Debug Overlays */}
             {debugMode && imageBounds && (
               <>
-                {/* Container bounds - RED */}
                 <Box
                   sx={{
                     position: "absolute",
@@ -545,7 +518,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                   }}
                 />
 
-                {/* Image bounds - BLUE */}
                 <Box
                   sx={{
                     position: "absolute",
@@ -559,7 +531,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                   }}
                 />
 
-                {/* White space indicators */}
                 {imageBounds.offsetX > 0 && (
                   <>
                     <Box
@@ -618,7 +589,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                   </>
                 )}
 
-                {/* Debug info panel */}
                 <Paper
                   sx={{
                     position: "absolute",
@@ -666,7 +636,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
               </>
             )}
 
-            {/* Preview Area */}
             <Box
               sx={{
                 position: "relative",
@@ -696,7 +665,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                 />
               )}
 
-              {/* Hotspot Indicator - Draggable */}
               {imageBounds && (
                 <Box
                   sx={{
@@ -739,10 +707,8 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                 </Box>
               )}
 
-              {/* Debug Overlays */}
               {debugMode && imageBounds && (
                 <>
-                  {/* Container bounds - RED */}
                   <Box
                     sx={{
                       position: "absolute",
@@ -753,7 +719,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                     }}
                   />
 
-                  {/* Image bounds - BLUE */}
                   <Box
                     sx={{
                       position: "absolute",
@@ -767,7 +732,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                     }}
                   />
 
-                  {/* White space indicators */}
                   {imageBounds.offsetX > 0 && (
                     <>
                       <Box
@@ -826,7 +790,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                     </>
                   )}
 
-                  {/* Debug info panel */}
                   <Paper
                     sx={{
                       position: "absolute",
@@ -874,7 +837,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                 </>
               )}
 
-              {/* Coordinates Display */}
               <Paper
                 sx={{
                   position: "absolute",
@@ -916,7 +878,6 @@ export const HotspotEditor: React.FC<HotspotEditorProps> = memo(
                 </Stack>
               </Paper>
 
-              {/* Grid Lines */}
               {imageUrl && (
                 <>
                   <Box

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-export type TabValue = 0 | 1 | 2; // 0: announcements, 1: posts, 2: feedback
+export type TabValue = 0 | 1 | 2;
 
 interface UseCommunityTabsReturn {
   tabValue: TabValue;
@@ -11,10 +11,8 @@ interface UseCommunityTabsReturn {
 export const useCommunityTabs = (): UseCommunityTabsReturn => {
   const navigate = useNavigate();
   const location = useLocation();
-  // みんなの投稿 is the main tab. お知らせ only opens from a ?tab=announcements link.
   const [tabValue, setTabValue] = useState<TabValue>(1);
 
-  // Handle URL parameters on mount and URL changes
   useEffect(() => {
     const urlParams = new URLSearchParams(location.search);
     const tabParam = urlParams.get("tab");

@@ -1,16 +1,3 @@
-// One-time Stripe setup for production (live mode). Safe to run again: it reuses
-// what already exists (prices by lookup key, webhook by URL, portal by metadata).
-//
-// Creates, in the account of STRIPE_SECRET_KEY:
-//   - product 「Nipporia AI Academy メンバーシップ」 with 月額 ¥3,220 and 年額 ¥32,200 (tax included)
-//   - a customer portal configuration (cancel at period end, switch plan, update card, invoices)
-//   - a webhook endpoint for <SITE_URL>/api/payment/webhook
-//
-// Usage: STRIPE_SECRET_KEY=sk_live_... SITE_URL=https://academy.nipporia.com \
-//        npx ts-node --transpile-only src/scripts/setupStripeLive.ts [--webhook-secret-file <path>]
-// Prints the IDs to put in the environment. The webhook signing secret is only
-// shown by Stripe when the endpoint is created; it is written to --webhook-secret-file
-// (never printed).
 import fs from 'fs';
 import Stripe from 'stripe';
 
@@ -35,7 +22,6 @@ async function main() {
   }
   const stripe = new Stripe(key);
 
-  // ---------- product + prices ----------
   const lookup = { monthly: 'nipporia_monthly', yearly: 'nipporia_yearly' };
   const existing = await stripe.prices.list({ lookup_keys: Object.values(lookup), active: true, expand: ['data.product'] });
   let monthly = existing.data.find((p) => p.lookup_key === lookup.monthly);
@@ -63,7 +49,6 @@ async function main() {
     });
   }
 
-  // ---------- customer portal ----------
   const portals = await stripe.billingPortal.configurations.list({ limit: 100 });
   let portal = portals.data.find((c) => c.metadata?.app === APP && c.active);
   const portalParams: Stripe.BillingPortal.ConfigurationCreateParams = {
@@ -90,7 +75,6 @@ async function main() {
     portal = await stripe.billingPortal.configurations.create(portalParams);
   }
 
-  // ---------- webhook ----------
   const url = `${site}/api/payment/webhook`;
   const hooks = await stripe.webhookEndpoints.list({ limit: 100 });
   let hook = hooks.data.find((h) => h.url === url);

@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/middleware/auth.middleware.ts
 import { Request, Response, NextFunction } from 'express';
 import { TokenService } from '../../services/TokenService';
 import { COOKIE_NAMES } from '../../config/cookieConfig';
@@ -42,10 +41,6 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
   }
 };
 
-/**
- * Sets req.user when a valid access-token cookie is present.
- * Never rejects: guests (no/invalid token) continue without req.user.
- */
 export const optionalAuthenticate = (req: AuthRequest, _res: Response, next: NextFunction): void => {
   try {
     const accessToken = req.cookies?.[COOKIE_NAMES.ACCESS_TOKEN];
@@ -57,15 +52,10 @@ export const optionalAuthenticate = (req: AuthRequest, _res: Response, next: Nex
       }
     }
   } catch {
-    // Treat as guest
   }
   next();
 };
 
-/**
- * Use after `authenticate`. ADMIN always passes; otherwise the user needs an
- * active subscription (existing subscription check: active / trialing).
- */
 export const requireActiveSubscription = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
     if (!req.user) {
@@ -108,7 +98,6 @@ export const authorize = (...roles: string[]) => {
   };
 };
 
-// CSRF Protection Middleware
 export const validateCSRF = (req: Request, res: Response, next: NextFunction): void => {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
     return next();

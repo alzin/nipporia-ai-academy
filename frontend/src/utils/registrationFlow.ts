@@ -1,23 +1,13 @@
-// frontend/src/utils/registrationFlow.ts
 import { getStoredPlan, PlanType } from './planStorage';
 
-/**
- * Registration flow types
- */
 export type RegistrationFlowType = 'free_trial' | 'paid';
 
-/**
- * Step configuration for each step in the registration flow
- */
 export interface RegistrationStep {
   id: string;
   label: string;
   path: string;
 }
 
-/**
- * Flow configuration containing all steps and metadata
- */
 export interface RegistrationFlowConfig {
   flowType: RegistrationFlowType;
   totalSteps: number;
@@ -25,11 +15,6 @@ export interface RegistrationFlowConfig {
   selectedPlan: PlanType | null;
 }
 
-/**
- * Step definitions for Free Trial flow (2 steps)
- * 1. Basic Info (Name, Email, Password)
- * 2. Verify Email -> Redirect to Dashboard
- */
 const FREE_TRIAL_STEPS: RegistrationStep[] = [
   {
     id: 'basic_info',
@@ -43,12 +28,6 @@ const FREE_TRIAL_STEPS: RegistrationStep[] = [
   },
 ];
 
-/**
- * Step definitions for Paid flow (3 steps)
- * 1. Basic Info (Name, Email, Password)
- * 2. Verify Email
- * 3. Checkout & Pay -> Redirect to Success Page
- */
 const PAID_FLOW_STEPS: RegistrationStep[] = [
   {
     id: 'basic_info',
@@ -67,21 +46,11 @@ const PAID_FLOW_STEPS: RegistrationStep[] = [
   },
 ];
 
-/**
- * Determines the registration flow type based on sessionStorage
- * @returns The flow type: 'paid' if plan exists, 'free_trial' otherwise
- */
 export const getRegistrationFlowType = (): RegistrationFlowType => {
   const storedPlan = getStoredPlan();
   return storedPlan ? 'paid' : 'free_trial';
 };
 
-/**
- * Gets the complete registration flow configuration
- * This is the main function to use for dynamic step calculation
- * 
- * @returns RegistrationFlowConfig with all flow details
- */
 export const getRegistrationFlowConfig = (): RegistrationFlowConfig => {
   const storedPlan = getStoredPlan();
   const flowType = storedPlan ? 'paid' : 'free_trial';
@@ -95,34 +64,17 @@ export const getRegistrationFlowConfig = (): RegistrationFlowConfig => {
   };
 };
 
-/**
- * Gets the current step number based on step ID
- * @param stepId - The ID of the current step
- * @returns The step number (1-indexed) or 1 if not found
- */
 export const getStepNumber = (stepId: string): number => {
   const config = getRegistrationFlowConfig();
   const index = config.steps.findIndex(step => step.id === stepId);
   return index >= 0 ? index + 1 : 1;
 };
 
-/**
- * Gets step configuration by step ID
- * @param stepId - The ID of the step
- * @returns The step configuration or undefined if not found
- */
 export const getStepConfig = (stepId: string): RegistrationStep | undefined => {
   const config = getRegistrationFlowConfig();
   return config.steps.find(step => step.id === stepId);
 };
 
-/**
- * Determines the redirect URL after email verification
- * - Free Trial: Redirect to Dashboard
- * - Paid Flow: Redirect to Subscription/Checkout
- * 
- * @returns The URL to redirect to after verification
- */
 export const getPostVerificationRedirect = (): string => {
   const config = getRegistrationFlowConfig();
 
@@ -133,10 +85,6 @@ export const getPostVerificationRedirect = (): string => {
   return '/dashboard';
 };
 
-/**
- * Hook-friendly helper to get all registration flow data
- * Use this in components that need to display step indicators
- */
 export const useRegistrationFlowData = (currentStepId: string) => {
   const config = getRegistrationFlowConfig();
   const currentStepNumber = getStepNumber(currentStepId);

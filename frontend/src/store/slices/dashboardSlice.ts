@@ -1,4 +1,3 @@
-// frontend/src/store/slices/dashboardSlice.ts
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { dashboardService, DashboardData } from '../../services/dashboardService';
 
@@ -7,7 +6,6 @@ interface DashboardState {
     loading: boolean;
     error: string | null;
     lastFetched: string | null;
-    /** A request is on its way. */
     fetching: boolean;
 }
 
@@ -26,8 +24,6 @@ export const fetchDashboardData = createAsyncThunk(
         return response;
     },
     {
-        // The app loads this at startup and the Home page asks again when it opens: while one
-        // request is on its way, a second one is skipped instead of sent.
         condition: (_, { getState }) => !(getState() as { dashboard: DashboardState }).dashboard.fetching,
     }
 );

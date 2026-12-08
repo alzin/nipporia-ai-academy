@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/feedback/GetFeedbackListUseCase.ts
 import { IFeedbackRepository } from '../../../domain/repositories/IFeedbackRepository';
 import { Feedback } from '../../../domain/entities/Feedback';
 

@@ -21,13 +21,11 @@ export interface VerifyCheckoutSessionResponse {
         isTrial: boolean;
         interval: string;
     };
-    // New fields for trial conversion analytics
     trialConversion: {
         wasInFreeTrial: boolean;
-        isFirstConversion: boolean; // Only true if this is the FIRST time converting
+        isFirstConversion: boolean;
     };
-    // New field for first-time payment tracking (GA4)
-    isFirstEverPaid: boolean; // Only true if this is the user's first ever paid subscription
+    isFirstEverPaid: boolean;
 }
 
 export class VerifyCheckoutSessionUseCase {
@@ -58,7 +56,6 @@ export class VerifyCheckoutSessionUseCase {
             }
         }
 
-        // Check trial conversion status
         let wasInFreeTrial = false;
         let isFirstConversion = false;
         let isFirstEverPaid = false;
@@ -67,19 +64,13 @@ export class VerifyCheckoutSessionUseCase {
         if (userId && this.userRepository) {
             const user = await this.userRepository.findById(userId);
             if (user) {
-                // User was in free trial if they had trial dates set
                 wasInFreeTrial = user.trialStartDate !== null && user.trialEndDate !== null;
 
-                // Check if this is the first conversion
                 isFirstConversion = wasInFreeTrial && !isTrial && user.trialConvertedToPaid;
 
-                // 🎯 Check hasEverPaid flag - this is set when user makes their FIRST paid transaction
-                // This flag is permanent and never resets, even if they cancel and re-subscribe
                 if (!user.hasEverPaid && !isTrial) {
-                    // This is the first paid transaction ever
                     isFirstEverPaid = true;
 
-                    // Mark user as having paid (permanent flag)
                     user.hasEverPaid = true;
                     await this.userRepository.update(user);
 

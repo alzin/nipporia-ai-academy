@@ -71,14 +71,13 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
     };
 
     const removeOption = (optionIndex: number) => {
-      if ((quizContent.options?.length || 0) <= 2) return; // Keep minimum 2 options
+      if ((quizContent.options?.length || 0) <= 2) return;
 
       const newOptions =
         quizContent.options?.filter((_: any, i: number) => i !== optionIndex) ||
         [];
       let updates: any = { options: newOptions };
 
-      // Handle single choice - adjust correctAnswer if needed
       if (quizContent.type === "single-choice") {
         if (
           quizContent.correctAnswer >= optionIndex &&
@@ -86,16 +85,15 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
         ) {
           updates.correctAnswer = quizContent.correctAnswer - 1;
         } else if (quizContent.correctAnswer === optionIndex) {
-          updates.correctAnswer = 0; // Reset to first option if deleted option was selected
+          updates.correctAnswer = 0;
         }
       }
 
-      // Handle multiple choice - remove from correctAnswers array and adjust indices
       if (quizContent.type === "multiple-choice") {
         const currentCorrect = quizContent.correctAnswers || [];
         const newCorrect = currentCorrect
-          .filter((i: number) => i !== optionIndex) // Remove the deleted option
-          .map((i: number) => (i > optionIndex ? i - 1 : i)); // Adjust indices
+          .filter((i: number) => i !== optionIndex)
+          .map((i: number) => (i > optionIndex ? i - 1 : i));
         updates.correctAnswers = newCorrect;
       }
 
@@ -111,7 +109,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
       updateQuizContent({ correctAnswers: newCorrect });
     };
 
-    // Initialize with default values if needed
     React.useEffect(() => {
       if (!quizContent.type) {
         updateQuizContent({
@@ -124,7 +121,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
 
     return (
       <Stack spacing={3}>
-        {/* Basic Quiz Info */}
         <TextField
           fullWidth
           label="タイトル"
@@ -148,7 +144,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
           placeholder="問題文を入力します"
         />
 
-        {/* Quiz Type Selection - Only Single and Multiple Choice */}
         <FormControl fullWidth>
           <InputLabel>形式</InputLabel>
           <Select
@@ -158,12 +153,10 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
               const newType = e.target.value;
               let updates: any = { type: newType };
 
-              // Convert between types
               if (
                 newType === "single-choice" &&
                 quizContent.type === "multiple-choice"
               ) {
-                // Convert multiple choice to single choice - use first correct answer
                 const firstCorrect = quizContent.correctAnswers?.[0] || 0;
                 updates.correctAnswer = firstCorrect;
                 updates.correctAnswers = undefined;
@@ -171,7 +164,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
                 newType === "multiple-choice" &&
                 quizContent.type === "single-choice"
               ) {
-                // Convert single choice to multiple choice - use current correct answer
                 const currentCorrect = quizContent.correctAnswer || 0;
                 updates.correctAnswers = [currentCorrect];
                 updates.correctAnswer = undefined;
@@ -205,7 +197,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
           </Select>
         </FormControl>
 
-        {/* Quiz Options */}
         <Card variant="outlined" sx={{ p: 3 }}>
           <Stack
             direction="row"
@@ -332,7 +323,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
           </Alert>
         </Card>
 
-        {/* Quiz Settings */}
         <Card variant="outlined" sx={{ p: 3 }}>
           <Typography variant="h6" fontWeight={600} gutterBottom>
             クイズの設定
@@ -400,7 +390,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
           </Grid>
         </Card>
 
-        {/* Explanation */}
         <TextField
           fullWidth
           multiline
@@ -412,7 +401,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
           helperText="受講者が答えたあとに表示されます"
         />
 
-        {/* Quiz Preview */}
         <Card variant="outlined" sx={{ bgcolor: "background.default" }}>
           <CardContent>
             <Typography variant="subtitle2" gutterBottom fontWeight={600}>
@@ -451,7 +439,6 @@ export const QuizSlideEditor: React.FC<QuizSlideEditorProps> = memo(
               {quizContent.question || "ここに問題文が表示されます"}
             </Typography>
 
-            {/* Preview Options */}
             {quizContent.type === "single-choice" && (
               <RadioGroup>
                 {(quizContent.options || []).map(

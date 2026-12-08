@@ -1,4 +1,3 @@
-// frontend/src/components/admin/VideoManagement.tsx
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Box,
@@ -45,8 +44,6 @@ import {
 } from "../../services/videoService";
 import AdminNavigationButton from "./AdminNavigationButton";
 
-// ===== Forms & Types =====
-// Removed title, duration, and isActive
 interface VideoFormData extends CreateOrUpdateVideoData {
   description: string;
   videoUrl: string;
@@ -74,7 +71,6 @@ const VideoForm: React.FC<{
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [previewThumbnail, setPreviewThumbnail] = useState<string | null>(null);
 
-  // --- Reset form whenever dialog opens or when the bound video changes ---
   useEffect(() => {
     if (open) {
       const init = buildInitialForm(video);
@@ -89,7 +85,6 @@ const VideoForm: React.FC<{
     }
   }, [open, video]);
 
-  // --- Keep preview in sync with url/type ---
   useEffect(() => {
     if (formData.videoType === VideoType.YOUTUBE && formData.videoUrl) {
       const thumb = videoService.getYouTubeThumbnail(formData.videoUrl);
@@ -441,7 +436,6 @@ export const VideoManagement: React.FC = () => {
         </Card>
       )}
 
-      {/* Form Dialog */}
       <VideoForm
         open={showForm}
         onClose={() => setShowForm(false)}
@@ -450,7 +444,6 @@ export const VideoManagement: React.FC = () => {
         loading={isCreatingOrUpdating}
       />
 
-      {/* Delete Confirmation */}
       <Dialog
         open={showDeleteConfirm}
         onClose={() => setShowDeleteConfirm(false)}

@@ -19,7 +19,6 @@ export class ActivityController {
             const { page = 1, limit = 20, startDate, endDate, types } = req.query;
             const userId = req.params.userId || req.user!.userId;
 
-            // Parse activity types if provided
             const activityTypes = types
                 ? (types as string).split(',').filter(t => Object.values(ActivityType).includes(t as ActivityType)) as ActivityType[]
                 : undefined;

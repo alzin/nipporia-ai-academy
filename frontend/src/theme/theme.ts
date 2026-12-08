@@ -1,8 +1,5 @@
 import { alpha, createTheme, responsiveFontSizes } from '@mui/material/styles';
 
-// Colors from the course landing page (landing/claude-code, the "designmark" design).
-// Navy is the brand colour, yellow is for highlights on navy or as a soft tint,
-// and orange-red (cta) is kept for the main action buttons.
 export const colors = {
   paper: '#F4F6FB',
   card: '#FFFFFF',
@@ -18,7 +15,6 @@ export const colors = {
   cta: '#CC3D0A',
   ctaHover: '#A9320A',
   ctaEdge: '#8A2905',
-  // Brand accents used across components (selected states, icons, borders).
   accent: '#1A2659',
   accentHover: '#24336F',
   accentSoft: '#FFF6D6',
@@ -37,7 +33,6 @@ export const colors = {
 export const fontFamily =
   '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif';
 
-// Latin display font for the logo and big numbers, as on the landing page.
 export const brandFontFamily = `"Montserrat", ${fontFamily}`;
 
 const focusRing = {
@@ -129,7 +124,6 @@ export const theme = responsiveFontSizes(
           },
           sizeSmall: { minHeight: 36, paddingLeft: 14, paddingRight: 14 },
           sizeLarge: { minHeight: 52, paddingLeft: 26, paddingRight: 26, fontSize: '1rem' },
-          // Main actions use the landing page's orange-red button with its darker bottom edge.
           containedPrimary: {
             backgroundColor: colors.cta,
             boxShadow: `0 3px 0 ${colors.ctaEdge}`,

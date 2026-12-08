@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/controllers/profile.controller.ts
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { GetMyProfileUseCase } from '../../../application/use-cases/profile/GetMyProfileUseCase';

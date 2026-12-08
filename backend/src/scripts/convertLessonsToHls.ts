@@ -1,11 +1,3 @@
-// Converts lesson videos stored in the bucket into AES-128 encrypted HLS
-// (hls/<source key without extension>/index.m3u8, seg_NNN.ts, key.bin, meta.json).
-// The player only ever gets the encrypted version; see LessonMediaService.
-//
-// Usage: npm run video:hls                 converts videos that are new or changed
-//        npm run video:hls -- --force      converts everything again (new keys)
-//        npm run video:hls -- --lesson <id>
-// Needs ffmpeg on PATH (or FFMPEG_PATH).
 import 'reflect-metadata';
 import 'dotenv/config';
 import { spawn } from 'child_process';
@@ -65,7 +57,6 @@ async function convert(lessonId: string, title: string, sourceKey: string): Prom
     const keyFile = path.join(dir, 'key.bin');
     fs.writeFileSync(keyFile, crypto.randomBytes(16));
     const keyInfo = path.join(dir, 'keyinfo.txt');
-    // Line 1: key URI written into the playlist (the API replaces it with a signed link).
     fs.writeFileSync(keyInfo, `key\n${keyFile}\n${crypto.randomBytes(16).toString('hex')}\n`);
 
     const out = path.join(dir, 'out');
@@ -87,7 +78,6 @@ async function convert(lessonId: string, title: string, sourceKey: string): Prom
         ContentType: 'video/mp2t', CacheControl: 'private, max-age=86400',
       }).promise();
     }
-    // Key and playlist last, so a half-finished upload never pairs a new key with old segments.
     await s3.putObject({ Bucket: bucket, Key: `${prefix}key.bin`, Body: fs.readFileSync(keyFile), ContentType: 'application/octet-stream', CacheControl: 'no-store' }).promise();
     await s3.putObject({ Bucket: bucket, Key: `${prefix}index.m3u8`, Body: fs.readFileSync(path.join(out, 'index.m3u8')), ContentType: 'application/vnd.apple.mpegurl', CacheControl: 'no-store' }).promise();
     await s3.putObject({
@@ -112,7 +102,7 @@ async function main() {
   for (const row of rows) {
     if (onlyLesson && row.id !== onlyLesson) continue;
     const sourceKey = media.sourceKey(row.contentUrl);
-    if (!sourceKey) continue; // YouTube or another host
+    if (!sourceKey) continue;
     const result = await convert(row.id, row.title, sourceKey);
     if (result === 'converted') converted++;
     console.log(`${result.padEnd(9)} ${sourceKey}  (${row.title})`);

@@ -1,4 +1,3 @@
-// Enhanced FlashcardSlide.tsx with auto-progression when all cards are flipped
 import React, { useState, useEffect } from "react";
 import {
   Box,
@@ -38,28 +37,22 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
   const slideId = `flashcard-${slide.id}`;
   const totalCards = content.items?.length || 0;
 
-  // Calculate progress
   const flippedCards = Object.values(flashcardStates).filter(Boolean).length;
   const progress = totalCards > 0 ? (flippedCards / totalCards) * 100 : 0;
   const allCardsFlipped = flippedCards === totalCards && totalCards > 0;
 
-  // Auto-complete when all cards are flipped
   useEffect(() => {
     if (allCardsFlipped && !hasTriggeredCompletion && totalCards > 0) {
       setHasTriggeredCompletion(true);
 
-      // Mark slide as progressed
       setSlideProgress((prev) => new Set(prev).add(currentSlide));
 
-      // Trigger confetti
       confetti({
         particleCount: 50,
         spread: 60,
         origin: { y: 0.7 },
       });
 
-      // Use the checkAnswer function to trigger auto-progression
-      // For flashcards, we'll pass a simple completion state
       const completionData = {
         allCardsFlipped: true,
         totalCards,
@@ -67,10 +60,9 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
         cardStates: flashcardStates
       };
 
-      // Trigger the validation and auto-progression system
       setTimeout(() => {
         checkAnswer(slideId, completionData, completionData, "flashcard");
-      }, 500); // Small delay to let confetti show
+      }, 500);
     }
   }, [allCardsFlipped, hasTriggeredCompletion, totalCards, currentSlide, setSlideProgress, checkAnswer, slideId, flippedCards, flashcardStates]);
 
@@ -86,7 +78,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
     setHasTriggeredCompletion(false);
   };
 
-  // Early return if no cards
   if (!content.items || content.items.length === 0) {
     return (
       <Box sx={{
@@ -128,14 +119,11 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
         sx={{
           textAlign: "center",
           mb: 4,
-          // color: "text.secondary",
-          // fontSize: "1.1rem",
         }}
       >
         {content.instruction || "カードをクリックすると答えが見られます"}
       </Typography>
 
-      {/* Progress Section */}
       <Paper sx={{
         p: { xs: 2, md: 3 },
         mb: { xs: 3, md: 4 },
@@ -184,7 +172,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
       </Paper>
 
 
-      {/* Completion Message */}
       {allCardsFlipped && (
         <Fade in>
           <Alert
@@ -208,7 +195,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
         </Fade>
       )}
 
-      {/* Flashcards Grid */}
       <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mb: { xs: 3, md: 4 }, mt: 2 }}>
         {content.items?.map((item: any, index: number) => {
           const isFlipped = flashcardStates[item.id] || false;
@@ -234,7 +220,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
                   transition={{ duration: 0.7 }}
                   animate={{ rotateY: isFlipped ? 180 : 0 }}
                 >
-                  {/* Front Side */}
                   <motion.div
                     style={{
                       position: "absolute",
@@ -313,7 +298,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
                     </Card>
                   </motion.div>
 
-                  {/* Back Side */}
                   <motion.div
                     style={{
                       position: "absolute",
@@ -389,7 +373,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
         }) || []}
       </Grid>
 
-      {/* Action Buttons */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}
@@ -414,34 +397,6 @@ export const FlashcardSlide: React.FC<SlideComponentProps> = ({
 
       </Stack>
 
-      {/* Instructions */}
-      {/* {flippedCards === 0 && (
-        <Paper
-          sx={{
-            p: { xs: 2, md: 3 },
-            mt: 3,
-            bgcolor: "info.50",
-            border: "1px solid",
-            borderColor: "info.200",
-            borderRadius: 3,
-          }}
-        >
-          <Typography variant="body2" color="info.dark" sx={{ fontWeight: 500, mb: 1 }}>
-            💡 How to use flashcards:
-          </Typography>
-          <Stack spacing={0.5}>
-            <Typography variant="body2" color="info.dark">
-              • Click on any card to flip it and reveal the answer
-            </Typography>
-            <Typography variant="body2" color="info.dark">
-              • Review all cards to complete this activity
-            </Typography>
-            <Typography variant="body2" color="info.dark">
-              • Once all cards are flipped, you'll automatically move to the next slide
-            </Typography>
-          </Stack>
-        </Paper>
-      )} */}
     </Box>
   );
 };

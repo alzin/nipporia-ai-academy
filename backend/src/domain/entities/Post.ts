@@ -13,7 +13,6 @@ export interface IPost {
   author: IAuthor;
   isLiked: boolean;
   commentsCount: number;
-  /** Labeled example thread (badge 「サンプル投稿」), never set for real posts */
   isSample: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -50,7 +49,6 @@ export class Post implements IPost {
     this.isLiked = !this.isLiked;
   }
 
-  // Add methods for comments count
   incrementCommentsCount(): void {
     this.commentsCount++;
   }

@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/auth/VerifyEmailUseCase.ts
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { ITokenService } from '../../../domain/services/ITokenService';
 import { ENV_CONFIG } from '../../../infrastructure/config/env.config';
@@ -6,7 +5,6 @@ import { ENV_CONFIG } from '../../../infrastructure/config/env.config';
 export interface VerifyEmailDTO {
     email: string;
     code: string;
-    // Optional: skip trial setup if user is in paid flow
     skipTrialSetup?: boolean;
 }
 
@@ -19,35 +17,28 @@ export class VerifyEmailUseCase {
     ) { }
 
     async execute(dto: VerifyEmailDTO) {
-        // Find user by email
         const user = await this.userRepository.findByEmail(dto.email);
         if (!user) {
             throw new Error('User not found');
         }
 
-        // Check if already verified
         if (user.isverify) {
             throw new Error('Email already verified');
         }
 
-        // Verify the code matches
         if (dto.code !== user.verificationCode) {
             throw new Error('Invalid verification code');
         }
 
-        // Check expiration
         if (user.exprirat && new Date() > user.exprirat) {
             throw new Error('Verification code expired');
         }
 
-        // Update user
         user.verificationCode = null
         user.isverify = true;
-        user.exprirat = null; // Clear expiration
+        user.exprirat = null;
         user.updatedAt = new Date();
 
-        // Optional no-card free trial (FREE_TRIAL_DAYS, default 0 = no trial).
-        // skipTrialSetup is true when user has pre-selected a plan
         if (!dto.skipTrialSetup && this.FREE_TRIAL_DAYS > 0) {
             const trialStartDate = new Date();
             const trialEndDate = new Date();
@@ -60,14 +51,12 @@ export class VerifyEmailUseCase {
 
         await this.userRepository.update(user);
 
-        // Generate new token pair
         const tokenPair = this.tokenService.generateTokenPair({
             userId: user.id,
             email: user.email,
             role: user.role
         });
 
-        // Generate CSRF token
         const csrfToken = this.tokenService.generateCSRFToken();
 
         return {
@@ -78,7 +67,6 @@ export class VerifyEmailUseCase {
             },
             tokens: tokenPair,
             csrfToken,
-            // Return trial info for frontend
             trialInfo: {
                 isInFreeTrial: !dto.skipTrialSetup && this.FREE_TRIAL_DAYS > 0 && !!user.trialStartDate,
                 trialEndDate: user.trialEndDate,

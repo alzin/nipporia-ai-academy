@@ -102,7 +102,6 @@ export const InstructorNotes: React.FC<InstructorNotesProps> = memo(
           </Grid>
         </Grid>
 
-        {/* Learning Objectives */}
         <Box>
           <Typography variant="subtitle2" gutterBottom>
             学習のねらい
@@ -119,7 +118,6 @@ export const InstructorNotes: React.FC<InstructorNotesProps> = memo(
           />
         </Box>
 
-        {/* Tags */}
         <Box>
           <Typography variant="subtitle2" gutterBottom>
             タグ（カンマ区切り）

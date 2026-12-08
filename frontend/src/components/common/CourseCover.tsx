@@ -3,19 +3,12 @@ import { Box, SxProps, Theme } from "@mui/material";
 import { colors } from "../../theme/theme";
 
 interface CourseCoverProps {
-  /** Cover image URL. When empty (or the image fails to load) nothing is rendered, so callers keep their usual look. */
   src?: string | null;
-  /** Used as the alt text: the course title. */
   title: string;
-  /** Load right away (true) or when scrolled near (false). */
   eager?: boolean;
   sx?: SxProps<Theme>;
 }
 
-/**
- * A course's main cover image in a fixed 16:9 box. The box keeps its space while
- * the image loads, so the layout does not shift.
- */
 export const CourseCover: React.FC<CourseCoverProps> = ({ src, title, eager = false, sx }) => {
   const [failed, setFailed] = useState(false);
 

@@ -1,7 +1,6 @@
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 
-// Use Cases
 import { GetAllCoursesUseCase } from '../../../application/use-cases/course/GetAllCoursesUseCase';
 import { GetCourseByIdUseCase } from '../../../application/use-cases/course/GetCourseByIdUseCase';
 import { GetCourseLessonsUseCase } from '../../../application/use-cases/course/GetCourseLessonsUseCase';

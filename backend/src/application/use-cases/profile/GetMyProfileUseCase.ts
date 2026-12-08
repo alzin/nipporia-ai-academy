@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/profile/GetMyProfileUseCase.ts
 import { ProfileRepository } from '../../../infrastructure/database/repositories/ProfileRepository';
 
 export interface GetMyProfileRequest {

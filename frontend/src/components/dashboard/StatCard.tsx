@@ -6,7 +6,6 @@ interface StatCardProps {
   icon: React.ReactNode;
   title: string;
   value: string | number;
-  /** Kept for compatibility; the card always uses the accent color. */
   color?: string;
   onClick?: () => void;
   loading?: boolean;
@@ -21,7 +20,6 @@ export const StatCard: React.FC<StatCardProps> = ({ icon, title, value, onClick,
             {title}
           </Typography>
           {loading ? (
-            // Same type style and spacing as the number, so the card keeps its height.
             <Typography variant="h4" component="p" sx={{ lineHeight: 1.3, mt: 0.5 }}>
               <Skeleton width={72} />
             </Typography>

@@ -102,7 +102,6 @@ export const PostCard: React.FC<PostCardProps> = ({
   const isOwnItem = currentUserId === post.author?.userId;
   const menuOpen = Boolean(anchorEl);
 
-  // Initialize edit media from existing URLs
   useEffect(() => {
     if (
       isEditing &&
@@ -211,7 +210,6 @@ export const PostCard: React.FC<PostCardProps> = ({
       try {
         let mediaUrls: string[] = [];
 
-        // Handle media for posts and feedback (not announcements)
         if (!post.isAnnouncement && editSelectedMedia.length > 0) {
           const newFiles = editSelectedMedia.filter(
             (media) => !media.preview.startsWith("http") && media.file.size > 0,
@@ -219,7 +217,6 @@ export const PostCard: React.FC<PostCardProps> = ({
 
           if (newFiles.length > 0) {
             const files = newFiles.map((media) => media.file);
-            // Use appropriate service based on post type
             const uploadResponse = post.isFeedback
               ? await (
                   await import("../../services/feedbackService")
@@ -236,7 +233,6 @@ export const PostCard: React.FC<PostCardProps> = ({
           mediaUrls.push(...existingUrls);
         }
 
-        // Call appropriate edit function based on post type
         if (post.isAnnouncement) {
           await onEdit(post.id, editContent);
         } else {
@@ -316,8 +312,6 @@ export const PostCard: React.FC<PostCardProps> = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
-      // No `layout` here: it animated every size change with a scale transform, so on
-      // page load each card stretched to ~3x its height while its images came in.
     >
       <Card
         id={`${itemType}-${post.id}`}
@@ -365,7 +359,6 @@ export const PostCard: React.FC<PostCardProps> = ({
             isSample={post.isSample}
           />
 
-          {/* Content - Editable or Display */}
           {isEditing ? (
             <Box sx={{ mb: 2 }}>
               <TextField
@@ -436,7 +429,6 @@ export const PostCard: React.FC<PostCardProps> = ({
             </Box>
           )}
 
-          {/* Media Display */}
           {!post.isAnnouncement &&
             post.mediaUrls &&
             post.mediaUrls.length > 0 &&
@@ -458,7 +450,6 @@ export const PostCard: React.FC<PostCardProps> = ({
           />
         </CardActions>
 
-        {/* Comments Section */}
         <Comments
           postId={post.id}
           commentsCount={post.commentsCount}
@@ -469,7 +460,6 @@ export const PostCard: React.FC<PostCardProps> = ({
         />
       </Card>
 
-      {/* Menus and Dialogs */}
       {isOwnItem && (
         <PostCardMenu
           anchorEl={anchorEl}

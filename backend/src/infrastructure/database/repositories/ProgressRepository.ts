@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/ProgressRepository.ts (Enhanced version)
 import { Repository, In } from 'typeorm';
 import { AppDataSource } from '../config/database.config';
 import { ProgressEntity } from '../entities/Progress.entity';
@@ -34,7 +33,6 @@ export class ProgressRepository implements IProgressRepository {
     return entities.map(e => this.toDomain(e));
   }
 
-  // New method: Find progress for user in multiple courses (enrolled courses only)
   async findByUserAndCourses(userId: string, courseIds: string[]): Promise<Progress[]> {
     if (courseIds.length === 0) {
       return [];
@@ -52,7 +50,6 @@ export class ProgressRepository implements IProgressRepository {
     return entities.map(e => this.toDomain(e));
   }
 
-  // Enhanced method: Get completed lessons count with course filtering
   async getCompletedLessonCountForCourses(userId: string, courseIds: string[]): Promise<number> {
     if (courseIds.length === 0) {
       return 0;
@@ -99,7 +96,6 @@ export class ProgressRepository implements IProgressRepository {
     return new Map(rows.map((r) => [r.courseId, parseInt(r.count) || 0]));
   }
 
-  // New method: Get recent completed lessons from enrolled courses only
   async getRecentCompletedLessons(userId: string, courseIds: string[], limit: number = 10): Promise<Progress[]> {
     if (courseIds.length === 0) {
       return [];

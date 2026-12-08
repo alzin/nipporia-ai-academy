@@ -6,11 +6,9 @@ import { AppDataSource } from './infrastructure/database/config/database.config'
 
 async function bootstrap() {
   try {
-    // Initialize database
     await AppDataSource.initialize();
     console.log('Database connected successfully');
 
-    // Start server
     const server = new Server(ENV_CONFIG.PORT);
     await server.start();
   } catch (error) {

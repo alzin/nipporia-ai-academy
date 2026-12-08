@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/entities/User.entity.ts (UPDATE YOUR EXISTING FILE)
 import { Entity, PrimaryColumn, Column, CreateDateColumn, UpdateDateColumn, OneToOne } from 'typeorm';
 import { UserRole } from '../../../domain/entities/User';
 
@@ -33,12 +32,11 @@ export class UserEntity {
   exprirat!: Date | null;
 
   @Column({ default: false })
-  hasSeedTourVideo!: boolean; // ADD THIS FIELD
+  hasSeedTourVideo!: boolean;
 
   @Column({ default: false })
-  marketingEmails!: boolean; // ADD THIS FIELD
+  marketingEmails!: boolean;
 
-  // Free trial fields (no credit card required)
   @Column({ type: 'timestamp', nullable: true, default: null })
   trialStartDate!: Date | null;
 
@@ -46,10 +44,10 @@ export class UserEntity {
   trialEndDate!: Date | null;
 
   @Column({ default: false })
-  trialConvertedToPaid!: boolean; // Flag to ensure trial_converted_to_paid event fires only once
+  trialConvertedToPaid!: boolean;
 
   @Column({ default: false })
-  hasEverPaid!: boolean; // Permanent flag - set to true on first paid transaction (never resets)
+  hasEverPaid!: boolean;
 
   @CreateDateColumn()
   createdAt!: Date;

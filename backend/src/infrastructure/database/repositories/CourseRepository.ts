@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/CourseRepository.ts
 import { Repository } from 'typeorm';
 import { AppDataSource } from '../config/database.config';
 import { CourseEntity } from '../entities/Course.entity';
@@ -32,13 +31,10 @@ export class CourseRepository implements ICourseRepository {
     return entities.map(e => this.toDomain(e));
   }
 
-  /** Courses with their lesson count and how many lessons anyone can watch (isFree or order <= freeLessonCount). */
   async findAllWithLessonCounts(isActive?: boolean): Promise<(Course & { lessonCount: number; freeLessonTotal: number })[]> {
     const where: any = {};
     if (isActive !== undefined) where.isActive = isActive;
 
-    // Two small queries side by side. This used to load every lesson with all its columns
-    // (slides, quiz data, ...) just to count them.
     const [entities, lessonRows] = await Promise.all([
       this.repository.find({ where, order: { order: 'ASC' } }),
       this.repository.manager.query(
@@ -63,10 +59,6 @@ export class CourseRepository implements ICourseRepository {
     });
   }
 
-  /**
-   * For each course the user is enrolled in: how many lessons it has and how many the user has
-   * completed. One query, in place of the course list page asking for every course's full lesson list.
-   */
   async findProgressSummaryForUser(userId: string): Promise<{ courseId: string; totalLessons: number; completedLessons: number }[]> {
     const rows: { courseId: string; totalLessons: string; completedLessons: string }[] = await this.repository.manager.query(
       `SELECT e."courseId",

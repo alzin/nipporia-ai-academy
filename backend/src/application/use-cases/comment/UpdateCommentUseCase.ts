@@ -26,18 +26,15 @@ export class UpdateCommentUseCase {
             throw new Error('Comment not found');
         }
 
-        // Check if user owns the comment
         if (existingComment.userId !== userId) {
             throw new Error('You can only edit your own comments');
         }
 
-        // Update the comment
         existingComment.content = content.trim();
         existingComment.updatedAt = new Date();
 
         const updatedComment = await this.commentRepository.update(existingComment);
 
-        // Enrich with author information
         const user = await this.userRepository.findById(updatedComment.userId);
         const profile = await this.profileRepository.findByUserId(updatedComment.userId);
 

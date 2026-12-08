@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<!-- Saved design sample (not the live page). No tracking. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code を安全に使いこなす動画講座｜Nipporia AI Academy</title>
 <meta name="description" content="頼み方、結果の確かめ方、権限とデータの守り方。Claude Code を効率よく安全に使うための動画講座が、ひとつのメンバーシップで全部見られます。いまは4講座・全56回。各講座の約3割は登録なしで無料。質問できるコミュニティつき。">
@@ -22,13 +21,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<!--
-  公開先：https://academy.nipporia.com/claude-code/（視聴サイトと同じサーバー）。
-  価格：メンバーシップ（月額 ¥3,220 / 年額 ¥32,200、税込）。視聴サイトの Stripe の価格と同じにしておくこと。
-  講座の回数・無料の回・タイトルは、/api/courses と /api/courses/:id/lessons の内容と合わせておくこと（2026-11-30 に確認）。
-  「今後追加予定」の講座は準備中。公開の時期は書かない。
-  アイコン：Lucide（ISC License）をページ内に埋め込み。NOTES.md を参照。
--->
 <style>
 :root{
   --navy-950:#0B1531;
@@ -74,7 +66,6 @@ a{color:inherit}
 :is(a,button,summary):focus-visible{outline:3px solid var(--navy-700);outline-offset:3px;border-radius:8px}
 .on-dark :is(a,button,summary):focus-visible{outline-color:var(--yellow)}
 
-/* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:56px;padding:12px 28px;border-radius:999px;border:0;background:var(--cta);color:#fff;font:inherit;font-size:19px;font-weight:700;letter-spacing:.05em;line-height:1.3;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -10px rgba(200,64,10,.65);transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
 .btn .i{transition:transform .2s ease}
 @media (hover:hover){.btn:hover{background:var(--cta-hover);transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(166,52,8,.7)}.btn:hover .i{transform:translateX(4px)}}
@@ -88,7 +79,6 @@ a{color:inherit}
 .micro{font-size:14px;color:var(--muted);line-height:1.7}
 .on-dark .micro{color:#D3DAEE}
 
-/* header */
 .top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header)}
 .brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:900;text-decoration:none;color:var(--navy-900);white-space:nowrap;letter-spacing:.02em}
@@ -106,7 +96,6 @@ a{color:inherit}
   .gnav a:hover{background:var(--navy-50)}
 }
 
-/* section scaffolding */
 section{position:relative;padding:72px 0}
 @media (min-width:768px){section{padding:104px 0}}
 .sec-head{max-width:46rem;margin:0 auto 40px;text-align:center}
@@ -120,13 +109,11 @@ section{position:relative;padding:72px 0}
 .tint{background:var(--navy-50)}
 .dots{position:absolute;pointer-events:none;width:220px;height:220px;background-image:radial-gradient(currentColor 1.6px,transparent 1.7px);background-size:14px 14px;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%);opacity:.35}
 
-/* reveal animation */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 .no-js .rv{opacity:1;transform:none}
 
-/* ===== hero ===== */
 .hero{padding:40px 0 0;background:radial-gradient(1200px 500px at 85% -10%,#2A4697 0%,transparent 60%),linear-gradient(160deg,var(--navy-900) 0%,var(--navy-950) 100%);color:#fff;overflow:hidden}
 .hero .dots.a{color:#8FA6E8;right:-40px;top:40px}
 .hero .dots.b{color:var(--yellow);left:-80px;bottom:120px;width:180px;height:180px;opacity:.25}
@@ -200,7 +187,6 @@ section{position:relative;padding:72px 0}
 @media (prefers-reduced-motion:no-preference){.hero-bg{animation:bgin 1.6s ease both}}
 @keyframes bgin{from{opacity:0;transform:scale(1.04)}}
 
-/* ===== worries (dark) ===== */
 .worry-sec{background:var(--navy-900);color:#fff;overflow:hidden}
 .worry-sec .dots{color:#6F86CC;right:-60px;top:30px}
 .worry-wrap{display:grid;gap:32px;align-items:center}
@@ -227,7 +213,6 @@ section{position:relative;padding:72px 0}
   .turn img{margin:0;width:220px}
 }
 
-/* ===== points ===== */
 .points{display:grid;gap:56px}
 .point{display:grid;gap:24px;align-items:center}
 .point .shot{position:relative;margin:0}
@@ -249,7 +234,6 @@ section{position:relative;padding:72px 0}
 .assure .ic .i{width:24px;height:24px;vertical-align:0}
 @media (min-width:768px){.assure{grid-template-columns:repeat(4,1fr)}}
 
-/* ===== after / showcase ===== */
 .show{display:grid;gap:28px;align-items:end}
 .mock{margin:0;text-align:center}
 .mock figcaption{margin-top:14px;font-size:14px;color:var(--muted);line-height:1.7}
@@ -269,7 +253,6 @@ section{position:relative;padding:72px 0}
 }
 @media (min-width:1024px){.gains{grid-template-columns:repeat(3,1fr)}}
 
-/* ===== CTA band ===== */
 .cta-band{padding:56px 0;background:linear-gradient(120deg,var(--yellow-soft),#FFE7A3);overflow:hidden}
 .cta-band .dots{color:var(--cta);right:4%;top:-30px;opacity:.25}
 .cta-box{position:relative;display:grid;gap:18px;justify-items:center;text-align:center}
@@ -278,7 +261,6 @@ section{position:relative;padding:72px 0}
 .cta-box .btn{width:100%;max-width:420px}
 .cta-box .row2{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px}
 
-/* ===== curriculum ===== */
 .courses{display:grid;gap:28px}
 .ccard{display:grid;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-1)}
 .ccard .cover{position:relative;margin:0}
@@ -319,7 +301,6 @@ section{position:relative;padding:72px 0}
   .acts .btn.ghost{width:auto}
 }
 
-/* ===== soon ===== */
 .soon-grid{display:grid;gap:10px}
 .soon{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--r-m);background:#fff;border:1.5px dashed #B9C2D8}
 .soon .ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--navy-50);color:var(--navy-700)}
@@ -331,7 +312,6 @@ section{position:relative;padding:72px 0}
 @media (min-width:640px){.soon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.soon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* ===== community ===== */
 .comm-photo{max-width:960px;margin:0 auto 32px}
 .comm-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 45%;border-radius:var(--r-l);box-shadow:var(--shadow-2)}
 .comm-photo figcaption{margin-top:8px;text-align:right;font-size:14px;color:var(--muted)}
@@ -347,7 +327,6 @@ section{position:relative;padding:72px 0}
 .comm-cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px}
 @media (min-width:900px){.comm{grid-template-columns:repeat(3,1fr)}}
 
-/* ===== price ===== */
 .price-sec{background:linear-gradient(180deg,var(--navy-50),#fff)}
 .price-grid{display:grid;gap:32px;align-items:start}
 .price{position:relative;border-radius:28px;background:#fff;border:2px solid var(--navy-800);box-shadow:var(--shadow-2);overflow:hidden}
@@ -392,7 +371,6 @@ section{position:relative;padding:72px 0}
   .terms div{grid-template-columns:9em 1fr;gap:12px}
 }
 
-/* ===== faq ===== */
 .faq-list{max-width:820px;margin:0 auto;display:grid;gap:10px}
 .qa{border-radius:var(--r-m);background:#fff;border:1px solid var(--line);overflow:hidden}
 .qa>summary{position:relative;display:flex;align-items:flex-start;gap:12px;min-height:60px;padding:16px 52px 16px 16px;cursor:pointer;list-style:none;font-weight:700;line-height:1.6;color:var(--navy-900)}
@@ -405,7 +383,6 @@ section{position:relative;padding:72px 0}
 .qa .acc-body p{color:var(--ink);font-size:15px}
 @media (hover:hover){.qa>summary:hover{background:var(--navy-50)}}
 
-/* ===== closing ===== */
 .closing{background:linear-gradient(160deg,var(--navy-800),var(--navy-950));color:#fff;overflow:hidden;text-align:center}
 .closing-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center;opacity:.32;pointer-events:none}
 .closing .wrap{position:relative;z-index:1}
@@ -416,14 +393,12 @@ section{position:relative;padding:72px 0}
 .closing .row{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:30px}
 .closing .btn{width:100%;max-width:420px}
 
-/* footer */
 footer{padding:32px 0 120px;background:var(--navy-950);color:#B8C2DE;font-size:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:10px}
 footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#E6ECFA}
 footer p{text-wrap:pretty}
 @media (min-width:768px){footer{padding-bottom:40px}}
 
-/* mobile buy bar */
 .buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(16,29,69,.3);transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .buybar.show{transform:none}
 .buybar .p{font-family:var(--en);font-weight:800;font-size:21px;line-height:1.2;color:var(--navy-900)}
@@ -1028,14 +1003,12 @@ footer p{text-wrap:pretty}
 (function(){
   document.body.classList.remove('no-js');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* スクロールで、ふわっと表示 */
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});}
   else{
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(e){io.observe(e)});
   }
-  /* 数字のカウントアップ（実際の数字だけ） */
   var nums=document.querySelectorAll('[data-count]');
   if(!reduce&&'IntersectionObserver' in window){
     var co=new IntersectionObserver(function(es){es.forEach(function(e){
@@ -1046,7 +1019,6 @@ footer p{text-wrap:pretty}
     })},{threshold:.6});
     nums.forEach(function(n){co.observe(n)});
   }
-  /* スマホ下部の申し込みバー：ヒーローを過ぎてから、料金の場所に来るまで表示 */
   var bar=document.getElementById('buybar'),hero=document.getElementById('top'),price=document.getElementById('price');
   if(!('IntersectionObserver' in window)||!bar)return;
   var heroOut=false,priceIn=false;
@@ -1056,7 +1028,6 @@ footer p{text-wrap:pretty}
 })();
 </script>
 <script type="module">
-/* 日本語の改行：BudouX で文節の切れ目を入れる（どのブラウザでも同じ折り返しにする） */
 import('../../js/budoux/ja.js').then(function(m){
   document.querySelectorAll('h1,h2,h3,h4,p,li,summary,figcaption,dt,dd,q').forEach(function(el){
     if(el.querySelector('p,li,h2,h3,ul,ol,dl,video,svg,img,div,b,.mk,.ib'))return;

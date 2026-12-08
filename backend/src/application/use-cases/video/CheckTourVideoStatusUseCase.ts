@@ -19,11 +19,11 @@ export class CheckTourVideoStatusUseCase {
     }
 
     const hasSeenTour = user.hasSeedTourVideo || false;
-    const shouldShowTour = !hasSeenTour; // 🎯 TRUE FOR FIRST-TIME USERS!
+    const shouldShowTour = !hasSeenTour;
 
     return {
       hasSeenTour,
-      shouldShowTour // This triggers auto-show modal for new users
+      shouldShowTour
     };
   }
 }

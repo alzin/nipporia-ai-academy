@@ -1,4 +1,3 @@
-// frontend/src/pages/SubscriptionSuccessPage.tsx
 import React, { useEffect, useState } from "react";
 import {
   Box,
@@ -17,10 +16,8 @@ import { getPlanName } from "../utils/plans";
 import { trackPurchase } from "../utils/analytics";
 
 
-// Key for storing processed session IDs
 const PROCESSED_SESSIONS_KEY = "processed_payment_sessions";
 
-// Helper to get processed sessions from sessionStorage
 const getProcessedSessions = (): string[] => {
   try {
     const stored = sessionStorage.getItem(PROCESSED_SESSIONS_KEY);
@@ -30,7 +27,6 @@ const getProcessedSessions = (): string[] => {
   }
 };
 
-// Helper to mark a session as processed
 const markSessionAsProcessed = (sessionId: string): void => {
   const sessions = getProcessedSessions();
   if (!sessions.includes(sessionId)) {
@@ -39,7 +35,6 @@ const markSessionAsProcessed = (sessionId: string): void => {
   }
 };
 
-// Helper to check if session was already processed
 const isSessionProcessed = (sessionId: string): boolean => {
   return getProcessedSessions().includes(sessionId);
 };
@@ -54,12 +49,9 @@ export const SubscriptionSuccessPage: React.FC = () => {
 
   const sessionId = searchParams.get("session_id");
 
-  // Prevent browser back button from returning to this page
   useEffect(() => {
-    // Replace the current history entry so user can't go back to this page
     window.history.replaceState(null, "", window.location.href);
 
-    // Handle popstate (back button) - redirect to dashboard
     const handlePopState = () => {
       navigate("/dashboard", { replace: true });
     };
@@ -73,14 +65,12 @@ export const SubscriptionSuccessPage: React.FC = () => {
 
   useEffect(() => {
     const verifySession = async () => {
-      // 1. Basic Validation
       if (!sessionId) {
         setError("お支払いの情報が見つかりませんでした。");
         setLoading(false);
         return;
       }
 
-      // Check if this session was already processed (prevent revisiting)
       if (isSessionProcessed(sessionId)) {
         navigate("/dashboard", { replace: true });
         return;
@@ -89,12 +79,10 @@ export const SubscriptionSuccessPage: React.FC = () => {
       if (processed) return;
 
       try {
-        // 2. Direct API Call
         const response = await api.post("/payment/verify-checkout-session", {
           sessionId,
         });
 
-        // 3. Process Success
         if (
           response.data.status === "paid" &&
           response.data.transactionDetails
@@ -104,13 +92,11 @@ export const SubscriptionSuccessPage: React.FC = () => {
           setPlanName(getPlanName(transactionDetails.plan));
 
           const currency = (transactionDetails.currency || "JPY").toUpperCase();
-          // Stripe amounts are in the smallest unit; yen has no smaller unit.
           const value =
             currency === "JPY"
               ? transactionDetails.value
               : transactionDetails.value / 100;
 
-          // Count only a user's first paid subscription, not renewals or re-subscriptions.
           if (
             !transactionDetails.isTrial &&
             isFirstEverPaid &&
@@ -138,7 +124,6 @@ export const SubscriptionSuccessPage: React.FC = () => {
 
     verifySession();
 
-    // Mark session as processed only when leaving the page (unmount)
     return () => {
       if (sessionId) {
         markSessionAsProcessed(sessionId);

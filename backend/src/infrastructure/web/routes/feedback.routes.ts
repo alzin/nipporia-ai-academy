@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/routes/feedback.routes.ts
 import { Router } from 'express';
 import { body } from 'express-validator';
 import multer from 'multer';
@@ -10,15 +9,13 @@ const feedbackRouter = (feedbackController: FeedbackController): Router => {
   const router = Router();
 
 
-  // Configure multer for media uploads
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
-      fileSize: 100 * 1024 * 1024, // 100MB max file size
-      files: 10, // Maximum 10 files at once
+      fileSize: 100 * 1024 * 1024,
+      files: 10,
     },
     fileFilter: (req, file, cb) => {
-      // Allowed file types
       const allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
       const allowedVideoTypes = ['video/mp4', 'video/mpeg', 'video/quicktime', 'video/webm', 'video/x-msvideo'];
       const allowedTypes = [...allowedImageTypes, ...allowedVideoTypes];
@@ -33,11 +30,10 @@ const feedbackRouter = (feedbackController: FeedbackController): Router => {
 
   const member = [authenticate, requireActiveSubscription];
 
-  // Media upload routes
   router.post(
     '/upload-media',
     ...member,
-    upload.array('media', 10), // Accept up to 10 files with field name 'media'
+    upload.array('media', 10),
     feedbackController.uploadMedia.bind(feedbackController)
   );
 
@@ -55,7 +51,6 @@ const feedbackRouter = (feedbackController: FeedbackController): Router => {
     feedbackController.deleteMedia.bind(feedbackController)
   );
 
-  // Feedback CRUD routes
   router.post(
     '/',
     ...member,
@@ -107,13 +102,11 @@ const feedbackRouter = (feedbackController: FeedbackController): Router => {
     ...member,
     feedbackController.deleteFeedback.bind(feedbackController));
 
-  // Like functionality
   router.post(
     '/:feedbackId/toggle-like',
     ...member,
     feedbackController.toggleLike.bind(feedbackController));
 
-  // Comment routes
   router.get(
     '/:feedbackId/comments',
     optionalAuthenticate,

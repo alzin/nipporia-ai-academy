@@ -21,17 +21,14 @@ export class ToggleAnnouncementLikeUseCase {
   async execute(dto: ToggleAnnouncementLikeDTO): Promise<ToggleAnnouncementLikeResponse> {
     const { userId, announcementId } = dto;
 
-    // Check if announcement exists (pass currentUserId to get isLiked status)
     const announcement = await this.announcementRepository.findById(announcementId, userId);
     if (!announcement) {
       throw new Error('Announcement not found');
     }
 
-    // Check if user already liked the announcement
     const existingLike = await this.announcementLikeRepository.findByUserAndAnnouncement(userId, announcementId);
 
     if (existingLike) {
-      // Unlike the announcement
       await this.announcementLikeRepository.delete(userId, announcementId);
       await this.announcementRepository.decrementLikes(announcementId);
       
@@ -40,7 +37,6 @@ export class ToggleAnnouncementLikeUseCase {
         likesCount: Math.max(0, announcement.likesCount - 1)
       };
     } else {
-      // Like the announcement
       const newLike = new AnnouncementLike(
         `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
         userId,

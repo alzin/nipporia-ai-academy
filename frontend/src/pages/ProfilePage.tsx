@@ -18,12 +18,10 @@ import { setUserProfile } from "../store/slices/authSlice";
 import { profileService } from "../services/profileService";
 import { MemberAvatar } from "../components/common/MemberAvatar";
 
-const SOURCE_MAX_BYTES = 20 * 1024 * 1024; // before we shrink it
+const SOURCE_MAX_BYTES = 20 * 1024 * 1024;
 const OUTPUT_SIZE = 512;
 
-/** Crops the centre square, shrinks it to 512px and re-encodes it. Re-encoding also drops EXIF data such as GPS. */
 async function toSquareImage(file: File): Promise<{ blob: Blob; filename: string }> {
-  // Browsers apply the photo's EXIF rotation by default here.
   const bitmap = await createImageBitmap(file);
   const side = Math.min(bitmap.width, bitmap.height);
   const canvas = document.createElement("canvas");

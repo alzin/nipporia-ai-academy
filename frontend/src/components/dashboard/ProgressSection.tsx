@@ -3,13 +3,11 @@ import { Card, CardContent, Typography, LinearProgress, Stack, Box, Skeleton, Di
 import { ActivityFeed } from "../activity/ActivityFeed";
 import { RecentActivity, CourseProgress } from "../../services/dashboardService";
 
-/** How many courses there were last time (saved by the course list), 3 the first time. */
 const rememberedCourseCount = () => {
   try {
     const saved = Number(window.localStorage.getItem("classroom:courseCount"));
     if (saved > 0 && saved <= 12) return saved;
   } catch {
-    // storage blocked: use the default
   }
   return 3;
 };
@@ -30,8 +28,6 @@ export const ProgressSection: React.FC<ProgressSectionProps> = ({ courseProgress
           </Typography>
 
           {loading ? (
-            // One placeholder row per course, shaped like the real rows, so the card is already
-            // the right height when the numbers arrive.
             <Stack divider={<Divider flexItem />} spacing={2} role="status" aria-label="読み込み中…">
               {Array.from({ length: rememberedCourseCount() }).map((_, i) => (
                 <Box key={i} aria-hidden>
@@ -44,7 +40,6 @@ export const ProgressSection: React.FC<ProgressSectionProps> = ({ courseProgress
                       <Skeleton />
                     </Typography>
                   </Stack>
-                  {/* The real caption sits in a body-text line (28px), so the placeholder keeps that height. */}
                   <Box sx={{ height: 28, display: "flex", alignItems: "center" }}>
                     <Skeleton width="30%" sx={{ fontSize: "0.75rem" }} />
                   </Box>

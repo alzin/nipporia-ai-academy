@@ -1,4 +1,3 @@
-// frontend/src/utils/sweetAlert.ts
 import Swal from 'sweetalert2'
 
 const MySwal = Swal;
@@ -75,7 +74,6 @@ export const useSweetAlert = () => {
       didOpen: (toast) => {
         toast.addEventListener('mouseenter', MySwal.stopTimer);
         toast.addEventListener('mouseleave', MySwal.resumeTimer);
-        // Keep the toast above MUI dialogs
         const container = toast.closest('.swal2-container') as HTMLElement;
         if (container) {
           container.style.zIndex = '999999';

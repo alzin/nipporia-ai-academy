@@ -1,4 +1,3 @@
-// frontend/src/components/common/ProtectedRoute.tsx
 import React from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -10,10 +9,6 @@ interface ProtectedRouteProps {
   requiredRole?: string;
 }
 
-/**
- * Requires a logged-in user (and optionally a role).
- * Pages that guests may view don't use this; see GuestAllowedRoute.
- */
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
   requiredRole,
@@ -38,7 +33,6 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   return <>{children}</>;
 };
 
-/** Viewable by everyone, guests included. Waits for the first auth check only. */
 export const GuestAllowedRoute: React.FC<{ children: React.ReactElement }> = ({
   children,
 }) => {

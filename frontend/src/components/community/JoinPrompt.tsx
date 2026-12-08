@@ -2,10 +2,6 @@ import React from "react";
 import { Paper, Typography, Button, Stack } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
-/**
- * Replaces the post input for signed-in members without a plan.
- * Visitors who are not signed in see nothing here: the header already has ログイン and 無料で登録.
- */
 export const JoinPrompt: React.FC = () => {
   const navigate = useNavigate();
 

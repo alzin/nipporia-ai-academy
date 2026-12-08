@@ -10,6 +10,5 @@ export interface LessonFormState {
   contentData: any;
   requiresReflection: boolean;
   passingScore: number;
-  /** 無料公開: playable by everyone, guests included */
   isFree: boolean;
 }

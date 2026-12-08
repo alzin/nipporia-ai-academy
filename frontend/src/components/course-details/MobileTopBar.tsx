@@ -5,18 +5,12 @@ import { CourseCover } from "../common/CourseCover";
 
 interface Props {
   title?: string;
-  /** Course cover; shown as a small 16:9 thumbnail next to the title when set. */
   coverImageUrl?: string | null;
-  /** 第N回 of the lesson on screen, and how many lessons the course has. */
   currentOrder?: number;
   totalLessons?: number;
   onOpenDrawer: () => void;
 }
 
-/**
- * Phone header for a course: the course title, then one clearly labelled button for the
- * lesson list. (An icon-only ☰ here looked exactly like the site menu in the navbar.)
- */
 export const MobileTopBar: React.FC<Props> = ({ title, coverImageUrl, currentOrder, totalLessons, onOpenDrawer }) => {
   return (
     <Box sx={{ mb: 2 }}>

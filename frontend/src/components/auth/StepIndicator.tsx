@@ -3,7 +3,6 @@ import { Box, Stack, Typography } from "@mui/material";
 interface IStepIndicatorProps {
   currentStep: number;
   label: string;
-  /** Total number of steps in the registration flow. Defaults to 3 for backward compatibility. */
   totalSteps?: number;
 }
 

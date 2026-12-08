@@ -1,5 +1,3 @@
-// backend/src/infrastructure/web/routes/auth.routes.ts
-
 import { Router } from 'express';
 import { body } from 'express-validator';
 import { AuthController } from '../controllers/auth.controller';
@@ -19,7 +17,6 @@ const authRouter = (authController: AuthController): Router => {
 
   router.post(
     '/login',
-    // loginLimiter,
     [
       body('email').isEmail(),
       body('password').notEmpty()

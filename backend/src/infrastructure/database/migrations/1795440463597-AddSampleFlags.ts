@@ -1,7 +1,5 @@
 import { MigrationInterface, QueryRunner } from "typeorm";
 
-// Marks the labeled example threads in the community (「サンプル投稿」).
-// Additive: existing rows get false, so no real post or comment shows the badge.
 export class AddSampleFlags1795440463597 implements MigrationInterface {
     name = 'AddSampleFlags1795440463597'
 

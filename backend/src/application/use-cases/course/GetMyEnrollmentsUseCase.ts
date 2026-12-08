@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/course/GetMyEnrollmentsUseCase.ts
 import { CourseRepository } from '../../../infrastructure/database/repositories/CourseRepository';
 import { EnrollmentRepository } from '../../../infrastructure/database/repositories/EnrollmentRepository';
 

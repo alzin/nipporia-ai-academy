@@ -12,7 +12,6 @@ export const ClassroomService = {
     return response.data;
   },
 
-  /** Progress on every course the user is enrolled in, in one request (logged-in users only). */
   getMyProgress: async (): Promise<CourseProgress[]> => {
     const response = await api.get('/courses/my-progress');
     return response.data;

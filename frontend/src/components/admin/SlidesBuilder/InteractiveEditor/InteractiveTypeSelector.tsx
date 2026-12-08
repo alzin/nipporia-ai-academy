@@ -23,10 +23,8 @@ export const InteractiveTypeSelector: React.FC<InteractiveTypeSelectorProps> = (
   const currentType = interactiveContent.type || 'drag-drop';
 
   const handleTypeChange = (typeValue: string) => {
-    // Show confirmation dialog
     const isConfirmed = window.confirm("種類を変えると、入力した項目と設定は消えます。変更しますか？");
 
-    // Only proceed if user confirms
     if (isConfirmed) {
       onUpdateContent({
         type: typeValue as any,

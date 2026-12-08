@@ -14,7 +14,6 @@ export class CreateCourseUseCase {
     ) { }
 
     async execute(input: CreateCourseInput) {
-        // Place the new course at the end
         const existingCourses = await this.courseRepository.findAll();
         const maxOrder = existingCourses.length > 0
             ? Math.max(...existingCourses.map(c => c.order || 0))

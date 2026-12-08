@@ -1,7 +1,6 @@
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 
-// Import use cases
 import { GetUsersUseCase } from '../../../application/use-cases/admin/user-managment/GetUsersUseCase';
 import { UpdateUserStatusUseCase } from '../../../application/use-cases/admin/user-managment/UpdateUserStatusUseCase';
 
@@ -30,38 +29,30 @@ import { LessonType } from '../../../domain/entities/Lesson';
 export class AdminController {
 
   constructor(
-    // User Management Use Cases
     private readonly getUsersUseCase: GetUsersUseCase,
     private readonly updateUserStatusUseCase: UpdateUserStatusUseCase,
 
-    // Course Management Use Cases
     private readonly createCourseUseCase: CreateCourseUseCase,
     private readonly updateCourseUseCase: UpdateCourseUseCase,
     private readonly deleteCourseUseCase: DeleteCourseUseCase,
     private readonly courseCoverUseCase: CourseCoverUseCase,
 
-    // Lesson Management Use Cases
     private readonly createLessonUseCase: CreateLessonUseCase,
     private readonly updateLessonUseCase: UpdateLessonUseCase,
     private readonly deleteLessonUseCase: DeleteLessonUseCase,
     private readonly getLessonForAdminUseCase: GetLessonForAdminUseCase,
 
 
-    // Post Management Use Cases
     private readonly getFlaggedPostsUseCase: GetFlaggedPostsUseCase,
     private readonly deletePostUseCase: DeletePostUseCase,
     private readonly unflagPostUseCase: UnflagPostUseCase,
 
-    // Analytics Use Cases
     private readonly getAnalyticsOverviewUseCase: GetAnalyticsOverviewUseCase,
     private readonly getRevenueAnalyticsUseCase: GetRevenueAnalyticsUseCase,
     private readonly getEngagementAnalyticsUseCase: GetEngagementAnalyticsUseCase,
 
-    // Community Use Cases
     private readonly createPostUseCase: CreatePostUseCase
   ) { }
-
-  // ========== USER MANAGEMENT ==========
 
   private parseArrayQuery(value: unknown): string[] {
     if (!value) return [];
@@ -122,8 +113,6 @@ export class AdminController {
     }
   }
 
-  // ========== COURSE MANAGEMENT ==========
-
   async createCourse(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const { title, description, icon, freeLessonCount = 0 } = req.body;
@@ -171,7 +160,6 @@ export class AdminController {
     }
   }
 
-  /** POST /admin/courses/:courseId/cover (multipart, field "cover"): upload or replace the cover. */
   async uploadCourseCover(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const file = (req as any).file as Express.Multer.File | undefined;
@@ -194,7 +182,6 @@ export class AdminController {
     }
   }
 
-  /** DELETE /admin/courses/:courseId/cover: remove the cover (cards fall back to the icon). */
   async removeCourseCover(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const course = await this.courseCoverUseCase.remove(req.params.courseId);
@@ -207,8 +194,6 @@ export class AdminController {
       next(error);
     }
   }
-
-  // ========== LESSON MANAGEMENT ==========
 
   async createLesson(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -293,8 +278,6 @@ export class AdminController {
     }
   }
 
-  // ========== POST MANAGEMENT ==========
-
   async getFlaggedPosts(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const posts = await this.getFlaggedPostsUseCase.execute();
@@ -328,8 +311,6 @@ export class AdminController {
     }
   }
 
-  // ========== ANALYTICS ==========
-
   async getAnalyticsOverview(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {
       const analyticsData = await this.getAnalyticsOverviewUseCase.execute();
@@ -356,8 +337,6 @@ export class AdminController {
       next(error);
     }
   }
-
-  // ========== ANNOUNCEMENTS ==========
 
   async createAnnouncement(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
     try {

@@ -4,7 +4,6 @@ import { MediaAccessError } from '../../../domain/errors/MediaAccessError';
 export interface UploadMediaRequest {
     userId: string;
     userRole: string;
-    // Admin only: choose the folder and file name. Members always upload to community/<userId>/.
     targetFolder?: string;
     customFileName?: string;
     files: Array<{
@@ -34,7 +33,6 @@ export class UploadMediaUseCase {
             throw new MediaAccessError('Only admins can choose the upload folder or file name');
         }
 
-        // Validate files
         for (const file of files) {
             S3StorageService.validateCommunityMediaFile({
                 buffer: file.buffer,

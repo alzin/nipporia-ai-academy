@@ -1,4 +1,3 @@
-// frontend/src/components/admin/SlidesBuilder/SlideList.tsx
 import React, { useState } from 'react';
 import {
   Paper,
@@ -33,7 +32,7 @@ interface SlideListProps {
   onAddSlide: (type?: SlideContent['type']) => void;
   onDuplicateSlide: (index: number) => void;
   onRemoveSlide: (index: number) => void;
-  onReorderSlides?: (slides: Slide[]) => void; // New prop for reordering
+  onReorderSlides?: (slides: Slide[]) => void;
   validationErrors: Record<string, string[]>;
   showAdvancedSettings: boolean;
   onToggleAdvancedSettings: () => void;
@@ -60,19 +59,16 @@ export const SlideList: React.FC<SlideListProps> = ({
   showAdvancedSettings,
   onToggleAdvancedSettings,
 }) => {
-  // Drag and drop state
   const [draggedSlide, setDraggedSlide] = useState<Slide | null>(null);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
-  // Drag and Drop handlers
   const handleDragStart = (e: React.DragEvent<HTMLDivElement>, slide: Slide, index: number) => {
     setDraggedSlide(slide);
     setDraggedIndex(index);
     e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/html', ''); // Required for Firefox
+    e.dataTransfer.setData('text/html', '');
 
-    // Add visual feedback
     if (e.currentTarget) {
       e.currentTarget.style.opacity = '0.5';
     }
@@ -83,7 +79,6 @@ export const SlideList: React.FC<SlideListProps> = ({
     setDraggedIndex(null);
     setDragOverIndex(null);
 
-    // Reset visual feedback
     if (e.currentTarget) {
       e.currentTarget.style.opacity = '1';
     }
@@ -99,7 +94,6 @@ export const SlideList: React.FC<SlideListProps> = ({
   };
 
   const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
-    // Only clear if we're leaving the entire drop zone
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX;
     const y = e.clientY;
@@ -120,17 +114,14 @@ export const SlideList: React.FC<SlideListProps> = ({
       return;
     }
 
-    // Create new array with reordered slides
     const newSlides = [...slides];
     const [draggedItem] = newSlides.splice(draggedIndex, 1);
     newSlides.splice(dropIndex, 0, draggedItem);
 
-    // Call the reorder callback if provided
     if (onReorderSlides) {
       onReorderSlides(newSlides);
     }
 
-    // Update active slide index if needed
     if (activeSlide === draggedIndex) {
       onSlideSelect(dropIndex);
     } else if (draggedIndex < activeSlide && dropIndex >= activeSlide) {
@@ -139,7 +130,6 @@ export const SlideList: React.FC<SlideListProps> = ({
       onSlideSelect(activeSlide + 1);
     }
 
-    // Clean up
     setDraggedSlide(null);
     setDraggedIndex(null);
     setDragOverIndex(null);

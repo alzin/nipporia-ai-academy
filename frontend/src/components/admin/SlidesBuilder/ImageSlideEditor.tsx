@@ -98,7 +98,6 @@ export const ImageSlideEditor: React.FC<ImageSlideEditorProps> = memo(
           </Grid>
         </Grid>
 
-        {/* 画像のプレビュー */}
         {content.content?.url && (
           <Card sx={{ mt: 2 }}>
             <CardContent>

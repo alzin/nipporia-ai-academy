@@ -1,4 +1,3 @@
-# src/infrastructure/web/swagger/definitions/auth.yml
 tags:
 - name: Authentication
   description: User authentication and authorization endpoints

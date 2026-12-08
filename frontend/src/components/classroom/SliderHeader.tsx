@@ -62,7 +62,6 @@ export const SlideHeader: React.FC<SlideHeaderProps> = ({
         zIndex: 100,
       }}
     >
-      {/* Left Side - Slide Info */}
       <Stack direction="row" spacing={1} alignItems="center">
         <Box component="span" sx={{ display: 'inline-flex', color: 'text.secondary' }} aria-hidden>
           {getSlideIcon(slideType)}
@@ -72,22 +71,7 @@ export const SlideHeader: React.FC<SlideHeaderProps> = ({
         </Typography>
       </Stack>
 
-      {/* Right Side - Controls */}
       <Stack direction="row" spacing={1}>
-        {/* {isFullscreen && (
-          <IconButton 
-            onClick={onExitFullscreen} 
-            sx={{ 
-              bgcolor: 'action.hover',
-              '&:hover': {
-                bgcolor: 'action.selected'
-              }
-            }}
-            title="全画面表示を終了"
-          >
-            <Close />
-          </IconButton>
-        )} */}
         <IconButton
           onClick={onToggleFullscreen}
           sx={{ width: 44, height: 44 }}

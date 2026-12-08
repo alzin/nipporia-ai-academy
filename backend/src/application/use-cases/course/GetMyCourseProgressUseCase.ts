@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/course/GetMyCourseProgressUseCase.ts
 import { CourseRepository } from '../../../infrastructure/database/repositories/CourseRepository';
 
 export interface CourseProgressSummary {
@@ -8,7 +7,6 @@ export interface CourseProgressSummary {
     completionPercentage: number;
 }
 
-/** Progress on every course the user is enrolled in, for the course list. */
 export class GetMyCourseProgressUseCase {
     constructor(private courseRepository: CourseRepository) { }
 

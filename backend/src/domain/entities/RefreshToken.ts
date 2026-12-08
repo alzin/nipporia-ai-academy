@@ -1,4 +1,3 @@
-// backend/src/domain/entities/RefreshToken.ts
 export interface IRefreshToken {
     id: string;
     userId: string;

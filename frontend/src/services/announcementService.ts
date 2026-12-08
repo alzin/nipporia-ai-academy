@@ -1,4 +1,3 @@
-// frontend/src/services/announcementService.ts - Updated to use community routes
 import api from './api';
 import { Comment, CreateCommentData, UpdateCommentData } from './commentService';
 
@@ -34,7 +33,6 @@ export interface UpdateAnnouncementData {
 }
 
 export const announcementService = {
-  // Announcement operations - Use announcement endpoints
   async getAnnouncements(page: number = 1, limit: number = 20): Promise<AnnouncementsPaginatedResponse> {
     const response = await api.get('/announcements', {
       params: { page, limit },
@@ -67,7 +65,6 @@ export const announcementService = {
     return response.data;
   },
 
-  // CHANGED: Comment operations now use community routes
   async getComments(announcementId: string, page: number = 1, limit: number = 20, includeReplies: boolean = true) {
     const response = await api.get(`/community/posts/${announcementId}/comments`, {
       params: { page, limit, includeReplies },
@@ -85,7 +82,6 @@ export const announcementService = {
     return response.data;
   },
 
-  // CHANGED: Update comment using community route
   async updateComment(commentId: string, data: { content: string }) {
     const response = await api.put(`/community/comments/${commentId}`, data);
     return response.data;
@@ -96,7 +92,6 @@ export const announcementService = {
     return response.data;
   },
 
-  // Validation helpers
   validateAnnouncementContent(content: string): { valid: boolean; error?: string } {
     if (!content.trim()) {
       return {

@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/entities/Lesson.entity.ts
 import { Entity, PrimaryColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
 import { CourseEntity } from './Course.entity';
 import { LessonType } from '../../../domain/entities/Lesson';

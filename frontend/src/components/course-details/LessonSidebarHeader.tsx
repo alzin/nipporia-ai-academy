@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight, Close, MenuBook } from "@mui/icons-material"
 interface LessonSidebarHeaderProps {
   selectedCourse?: any;
   sidebarCollapsed: boolean;
-  /** Kept for compatibility; colors come from the theme. */
   selectedCourseColors: { primary: string; secondary: string };
   setSidebarCollapsed: (v: boolean) => void;
   isMobile: boolean;

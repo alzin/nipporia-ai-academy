@@ -29,7 +29,6 @@ export class DeleteAnnouncementCommentUseCase {
             throw new Error('Failed to delete comment');
         }
 
-        // Update announcement comment count
         const newTotalCommentCount = await this.commentRepository.countByPost(existingComment.postId);
         const announcement = await this.announcementRepository.findById(existingComment.postId);
 

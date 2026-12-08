@@ -15,9 +15,6 @@ export class VideoEntity {
   @PrimaryColumn()
   id!: string;
 
-  // @Column()
-  // title!: string;
-
   @Column('text')
   description!: string;
 

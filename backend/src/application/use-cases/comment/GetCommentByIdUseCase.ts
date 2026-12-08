@@ -20,7 +20,6 @@ export class GetCommentByIdUseCase {
             throw new Error('Comment not found');
         }
 
-        // Enrich with author information
         const user = await this.userRepository.findById(comment.userId);
         const profile = await this.profileRepository.findByUserId(comment.userId);
 

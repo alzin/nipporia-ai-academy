@@ -18,7 +18,6 @@ export class GetAnalyticsOverviewUseCase {
             const now = new Date();
             const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-            // Fetch all users once
             const allUsers = await this.userRepository.findAll();
             const totalUsers = allUsers.length;
             const activeUsers = allUsers.filter(item => item.isActive).length;
@@ -37,7 +36,6 @@ export class GetAnalyticsOverviewUseCase {
                 ? Math.round(((recentUsers - previousPeriodUsers) / previousPeriodUsers) * 100)
                 : 0;
 
-            // ✅ OPTIMIZED: Calculate completion rate efficiently
             let totalCompletionRate = 0;
             try {
                 totalCompletionRate = await this.calculateCompletionRateOptimized();
@@ -62,18 +60,10 @@ export class GetAnalyticsOverviewUseCase {
         }
     }
 
-    /**
-     * ✅ OPTIMIZED: Reduces queries from O(users * courses * 2) to O(courses + 1)
-     * 
-     * Example: 100 users × 10 courses × 2 queries = 2,000 queries
-     * Becomes: 10 courses + 1 bulk query = 11 queries (99.5% reduction!)
-     */
     private async calculateCompletionRateOptimized(): Promise<number> {
-        // Get active courses
         const courses = await this.courseRepository.findAll(true);
         if (courses.length === 0) return 0;
 
-        // ✅ Cache lessons per course (1 query per course instead of per user-course combo)
         const courseLessonsMap = new Map<string, number>();
         await Promise.all(
             courses.map(async (course) => {
@@ -82,19 +72,15 @@ export class GetAnalyticsOverviewUseCase {
             })
         );
 
-        // ✅ Get ALL progress records at once (1 query instead of users × courses queries)
         const allProfiles = await this.profileRepository.findAll();
         if (allProfiles.length === 0) return 0;
 
-        // Create a map to store progress by userId and courseId
         const progressMap = new Map<string, Map<string, number>>();
 
-        // Fetch progress for all users in parallel
         await Promise.all(
             allProfiles.map(async (profile) => {
                 const userProgressMap = new Map<string, number>();
 
-                // Get progress for all courses for this user
                 await Promise.all(
                     courses.map(async (course) => {
                         const progress = await this.progressRepository.findByUserAndCourse(
@@ -110,7 +96,6 @@ export class GetAnalyticsOverviewUseCase {
             })
         );
 
-        // Calculate completion rates
         let totalProgressSum = 0;
         let userCourseCount = 0;
 

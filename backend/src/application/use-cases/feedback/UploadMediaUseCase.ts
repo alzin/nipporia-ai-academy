@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/feedback/UploadMediaUseCase.ts
 import { S3StorageService } from '../../../infrastructure/services/S3StorageService';
 
 export interface UploadMediaRequest {
@@ -24,7 +23,6 @@ export class UploadMediaUseCase {
     async execute(request: UploadMediaRequest): Promise<UploadMediaResponse> {
         const { userId, files } = request;
 
-        // Validate files
         for (const file of files) {
             S3StorageService.validateCommunityMediaFile({
                 buffer: file.buffer,

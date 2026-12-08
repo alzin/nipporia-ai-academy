@@ -1,5 +1,3 @@
-// Updated InteractiveSlides.tsx with auto-progression support
-
 import React from "react";
 import { Box, Card, CardContent, Typography } from "@mui/material";
 import { motion, AnimatePresence } from "framer-motion";
@@ -34,7 +32,6 @@ export const InteractiveSlides: React.FC<InteractiveSlidesProps> = ({
     handleComplete,
     setCurrentSlide,
     canNavigateToNext,
-    // NEW: Get validation state for auto-progression feedback
     validationResults,
     showFeedback,
   } = useInteractiveSlides(slides, onComplete);
@@ -67,7 +64,6 @@ export const InteractiveSlides: React.FC<InteractiveSlidesProps> = ({
         overflow: "hidden",
       }}
     >
-      {/* Header of Slide */}
       <SlideHeader
         currentSlide={currentSlide}
         totalSlides={slides.length}
@@ -77,10 +73,8 @@ export const InteractiveSlides: React.FC<InteractiveSlidesProps> = ({
         onExitFullscreen={exitFullscreen}
       />
 
-      {/* Progress Bar */}
       <ProgressBar progress={progress} />
 
-      {/* Main Slide Content Area */}
       <Box
         sx={{
           my: 3,
@@ -92,7 +86,6 @@ export const InteractiveSlides: React.FC<InteractiveSlidesProps> = ({
           top: "0"
         }}
       >
-        {/* Slide Content */}
         <Box
           sx={{
             flexGrow: 1,
@@ -136,7 +129,6 @@ export const InteractiveSlides: React.FC<InteractiveSlidesProps> = ({
         </Box>
       </Box>
 
-      {/* Footer of Slide - Updated with new props for auto-progression */}
       <SlideFooter
         currentSlide={currentSlide}
         totalSlides={slides.length}
@@ -149,7 +141,6 @@ export const InteractiveSlides: React.FC<InteractiveSlidesProps> = ({
         onSlideClick={setCurrentSlide}
         canNavigateToNext={canNavigateToNext()}
         slides={slides}
-        // NEW: Pass validation state for auto-progression feedback
         validationResults={validationResults}
         showFeedback={showFeedback}
       />

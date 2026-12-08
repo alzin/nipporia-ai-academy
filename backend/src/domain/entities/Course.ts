@@ -1,4 +1,3 @@
-// backend/src/domain/entities/Course.ts
 export interface ICourse {
   id: string;
   title: string;
@@ -7,7 +6,6 @@ export interface ICourse {
   isActive: boolean;
   freeLessonCount: number;
   order: number;
-  /** Main cover image (plain S3 object URL; signed on the way out). */
   coverImageUrl?: string | null;
   createdAt: Date;
   updatedAt: Date;

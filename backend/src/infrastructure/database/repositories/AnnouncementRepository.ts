@@ -28,9 +28,8 @@ export class AnnouncementRepository implements IAnnouncementRepository {
     const entity = this.toEntity(announcement);
     const saved = await this.repository.save(entity);
     
-    // Fetch author info for the created announcement
     const author = await this.getAuthorInfo(saved.userId);
-    return this.toDomain(saved, author, false, 0); // New announcements have 0 comments
+    return this.toDomain(saved, author, false, 0);
   }
 
   async findById(id: string, currentUserId?: string): Promise<Announcement | null> {
@@ -51,7 +50,6 @@ export class AnnouncementRepository implements IAnnouncementRepository {
     });
     
     const announcementIds = entities.map(e => e.id);
-    // Likes, comment counts and authors don't depend on each other: one round trip, not three.
     const [likedAnnouncementIds, commentsCountMap, authors] = await Promise.all([
       currentUserId ? this.announcementLikeRepository.findLikedAnnouncementsByUser(currentUserId, announcementIds) : Promise.resolve([] as string[]),
       this.getCommentsCountForAnnouncements(announcementIds),
@@ -78,7 +76,6 @@ export class AnnouncementRepository implements IAnnouncementRepository {
     const likedAnnouncementIds = currentUserId ? 
       await this.announcementLikeRepository.findLikedAnnouncementsByUser(currentUserId, announcementIds) : [];
     
-    // Get comments count for all announcements
     const commentsCountMap = await this.getCommentsCountForAnnouncements(announcementIds);
     
     const author = await this.getAuthorInfo(userId);
@@ -99,10 +96,8 @@ export class AnnouncementRepository implements IAnnouncementRepository {
 
   async delete(id: string): Promise<boolean> {
     try {
-      // First delete all comments for this announcement
-      await this.commentRepository.delete({ postId: id }); // Using postId field for announcements too
+      await this.commentRepository.delete({ postId: id });
       
-      // Then delete the announcement itself
       const result = await this.repository.delete(id);
       return result.affected !== 0;
     } catch (error) {
@@ -121,10 +116,9 @@ export class AnnouncementRepository implements IAnnouncementRepository {
     return this.findById(id);
   }
 
-  // Comments count methods
   async getCommentsCount(announcementId: string): Promise<number> {
     return await this.commentRepository.count({
-      where: { postId: announcementId } // Using postId field for announcements too
+      where: { postId: announcementId }
     });
   }
 
@@ -141,10 +135,8 @@ export class AnnouncementRepository implements IAnnouncementRepository {
 
     const countMap = new Map<string, number>();
     
-    // Initialize all announcements with 0 comments
     announcementIds.forEach(id => countMap.set(id, 0));
     
-    // Set actual counts
     counts.forEach(({ postId, count }) => {
       countMap.set(postId, parseInt(count, 10));
     });

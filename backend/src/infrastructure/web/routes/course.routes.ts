@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/routes/course.routes.ts
 import { Router } from 'express';
 import { CourseController } from '../controllers/course.controller';
 import { authenticate, optionalAuthenticate } from '../middleware/auth.middleware';
@@ -6,7 +5,6 @@ import { authenticate, optionalAuthenticate } from '../middleware/auth.middlewar
 const courseRouter = (courseController: CourseController): Router => {
     const router = Router();
 
-    // Public (guest-readable) routes. Lesson content is gated per lesson in the use cases.
     router.get('/', optionalAuthenticate, courseController.getAllCourses.bind(courseController));
     router.get('/my-enrollments', authenticate, courseController.getMyEnrollments.bind(courseController));
     router.get('/my-progress', authenticate, courseController.getMyCourseProgress.bind(courseController));

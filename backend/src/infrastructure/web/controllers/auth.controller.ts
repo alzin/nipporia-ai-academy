@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/controllers/auth.controller.ts
 import { Request, Response, NextFunction } from 'express';
 import { RegisterUserUseCase } from '../../../application/use-cases/auth/RegisterUserUseCase';
 import { LoginUseCase } from '../../../application/use-cases/auth/LoginUseCase';
@@ -33,15 +32,14 @@ export class AuthController {
   private setSessionCookies(res: Response, tokens: { accessToken: string; refreshToken: string }): void {
     res.cookie(COOKIE_NAMES.ACCESS_TOKEN, tokens.accessToken, {
       ...getAccessTokenCookieConfig(),
-      maxAge: 24 * 60 * 60 * 1000, // 1 day
+      maxAge: 24 * 60 * 60 * 1000,
     });
     res.cookie(COOKIE_NAMES.REFRESH_TOKEN, tokens.refreshToken, {
       ...getRefreshTokenCookieConfig(),
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      maxAge: 7 * 24 * 60 * 60 * 1000,
     });
   }
 
-  /** Public settings the login pages need (Google client ID is public by design). */
   async config(_req: Request, res: Response): Promise<void> {
     res.json({ googleClientId: ENV_CONFIG.GOOGLE_CLIENT_ID || null });
   }
@@ -97,18 +95,17 @@ export class AuthController {
         userAgent
       });
 
-      // Set cookies
       const accessTokenConfig = getAccessTokenCookieConfig();
       const refreshTokenConfig = getRefreshTokenCookieConfig();
 
       res.cookie(COOKIE_NAMES.ACCESS_TOKEN, tokens.accessToken, {
         ...accessTokenConfig,
-        maxAge: 24 * 60 * 60 * 1000, // 1 day
+        maxAge: 24 * 60 * 60 * 1000,
       });
 
       res.cookie(COOKIE_NAMES.REFRESH_TOKEN, tokens.refreshToken, {
         ...refreshTokenConfig,
-        maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+        maxAge: 7 * 24 * 60 * 60 * 1000,
       });
 
       res.json(response);
@@ -134,7 +131,6 @@ export class AuthController {
         refreshToken
       });
 
-      // Set new cookies
       const accessTokenConfig = getAccessTokenCookieConfig();
       const refreshTokenConfig = getRefreshTokenCookieConfig();
 
@@ -191,7 +187,6 @@ export class AuthController {
 
       await this.requestPasswordResetUseCase.execute({ email });
 
-      // Always return success to prevent email enumeration
       res.json({
         message: 'If an account exists with this email, a password reset link has been sent.'
       });
@@ -269,7 +264,6 @@ export class AuthController {
         skipTrialSetup: skipTrialSetup || false
       });
 
-      // Set cookies
       const accessTokenConfig = getAccessTokenCookieConfig();
       const refreshTokenConfig = getRefreshTokenCookieConfig();
 

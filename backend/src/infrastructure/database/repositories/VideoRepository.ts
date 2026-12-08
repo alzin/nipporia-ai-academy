@@ -12,7 +12,6 @@ export class VideoRepository implements IVideoRepository {
   }
 
   async create(video: Video): Promise<Video> {
-    // Only allow one video - clear existing first
     await this.repository.clear();
     
     const entity = this.toEntity(video);
@@ -34,12 +33,10 @@ export class VideoRepository implements IVideoRepository {
     const entity = this.toEntity(video);
     
     await this.repository.update(entity.id, {
-      // title: entity.title,
       description: entity.description,
       videoUrl: entity.videoUrl,
       videoType: entity.videoType,
       thumbnailUrl: entity.thumbnailUrl,
-      // duration: entity.duration,
       isActive: entity.isActive,
       updatedAt: new Date()
     });
@@ -74,12 +71,10 @@ export class VideoRepository implements IVideoRepository {
   private toEntity(video: Video): VideoEntity {
     const entity = new VideoEntity();
     entity.id = video.id;
-    // entity.title = video.title;
     entity.description = video.description;
     entity.videoUrl = video.videoUrl;
     entity.videoType = video.videoType;
     entity.thumbnailUrl = video.thumbnailUrl;
-    // entity.duration = video.duration;
     entity.isActive = video.isActive;
     entity.createdBy = video.createdBy;
     entity.createdAt = video.createdAt;
@@ -90,12 +85,10 @@ export class VideoRepository implements IVideoRepository {
   private toDomain(entity: VideoEntity): Video {
     return new Video(
       entity.id,
-      // entity.title,
       entity.description,
       entity.videoUrl,
       entity.videoType,
       entity.thumbnailUrl,
-      // entity.duration,
       entity.isActive,
       entity.createdBy,
       entity.createdAt,

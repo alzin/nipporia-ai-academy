@@ -1,4 +1,3 @@
-// frontend/src/pages/LoginPage.tsx
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';

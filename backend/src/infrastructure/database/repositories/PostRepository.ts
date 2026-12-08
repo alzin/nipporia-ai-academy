@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/PostRepository.ts (Updated)
 import { Repository } from 'typeorm';
 import { loadAuthor, loadAuthors } from './authorInfo';
 import { AppDataSource } from '../config/database.config';
@@ -33,9 +32,8 @@ export class PostRepository implements IPostRepository {
     const entity = this.toEntity(post);
     const saved = await this.repository.save(entity);
 
-    // Fetch author info for the created post
     const author = await this.getAuthorInfo(saved.userId);
-    return this.toDomain(saved, author, false, 0); // New posts have 0 comments
+    return this.toDomain(saved, author, false, 0);
   }
 
   async findById(id: string, currentUserId?: string): Promise<Post | null> {
@@ -71,7 +69,6 @@ export class PostRepository implements IPostRepository {
     });
 
     const postIds = entities.map(e => e.id);
-    // Likes, comment counts and authors don't depend on each other: one round trip, not three.
     const [likedPostIds, commentsCountMap, authors] = await Promise.all([
       currentUserId ? this.postLikeRepository.findLikedPostsByUser(currentUserId, postIds) : Promise.resolve([] as string[]),
       this.getCommentsCountForPosts(postIds),
@@ -102,7 +99,6 @@ export class PostRepository implements IPostRepository {
     const likedPostIds = currentUserId ?
       await this.postLikeRepository.findLikedPostsByUser(currentUserId, postIds) : [];
 
-    // Get comments count for all posts
     const commentsCountMap = await this.getCommentsCountForPosts(postIds);
 
     const author = await this.getAuthorInfo(userId);
@@ -123,10 +119,8 @@ export class PostRepository implements IPostRepository {
 
   async delete(id: string): Promise<boolean> {
     try {
-      // First delete all comments for this post
       await this.commentRepository.delete({ postId: id });
 
-      // Then delete the post itself
       const result = await this.repository.delete(id);
       return result.affected !== 0;
     } catch (error) {
@@ -145,13 +139,11 @@ export class PostRepository implements IPostRepository {
     return this.findById(id);
   }
 
-  // Comments count methods
   async getCommentsCount(postId: string): Promise<number> {
     const count = await this.commentRepository.count({
       where: { postId }
     });
 
-    // Ensure it's a number
     return typeof count === 'string' ? parseInt(count, 10) : count;
   }
 
@@ -168,10 +160,8 @@ export class PostRepository implements IPostRepository {
 
     const countMap = new Map<string, number>();
 
-    // Initialize all posts with 0 comments
     postIds.forEach(id => countMap.set(id, 0));
 
-    // Set actual counts
     counts.forEach(({ postId, count }) => {
       countMap.set(postId, parseInt(count, 10));
     });
@@ -179,16 +169,10 @@ export class PostRepository implements IPostRepository {
     return countMap;
   }
 
-  // Method to increment comment count when a comment is added
   async incrementCommentsCount(postId: string): Promise<void> {
-    // We don't need to store comment count in post entity since we calculate it dynamically
-    // This method can be used for optimization if needed in the future
   }
 
-  // Method to decrement comment count when a comment is deleted
   async decrementCommentsCount(postId: string): Promise<void> {
-    // We don't need to store comment count in post entity since we calculate it dynamically
-    // This method can be used for optimization if needed in the future
   }
 
   private async checkIfLiked(postId: string, userId: string): Promise<boolean> {
@@ -200,7 +184,6 @@ export class PostRepository implements IPostRepository {
     return loadAuthor(this.profileRepository, userId);
   }
 
-  // FIXED: Parameter order and ensure commentsCount is a number
   private toDomain(entity: PostEntity, author: IAuthor, isLiked: boolean, commentsCount: number): Post {
     return new Post(
       entity.id,
@@ -211,7 +194,7 @@ export class PostRepository implements IPostRepository {
       isLiked,
       entity.createdAt,
       entity.updatedAt,
-      commentsCount,  // must be a number
+      commentsCount,
       entity.isSample
     );
   }

@@ -1,9 +1,7 @@
-// backend/src/infrastructure/web/controllers/video.controller.ts - Updated with Dependency Injection
 import { Request, Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { VideoType } from '../../../domain/entities/Video';
 
-// Use Cases
 import { CreateOrUpdateVideoUseCase } from '../../../application/use-cases/video/CreateOrUpdateVideoUseCase';
 import { GetVideoUseCase } from '../../../application/use-cases/video/GetVideosUseCase';
 import { DeleteVideoUseCase } from '../../../application/use-cases/video/DeleteVideoUseCase';
@@ -81,7 +79,6 @@ export class VideoController {
     try {
       const video = await this.getVideoUseCase.execute();
 
-      // Only return active videos
       if (video && !video.isActive) {
         res.json({
           success: true,
@@ -107,7 +104,7 @@ export class VideoController {
 
       res.json({
         success: true,
-        data: status // { hasSeenTour: boolean, shouldShowTour: boolean }
+        data: status
       });
     } catch (error) {
       next(error);

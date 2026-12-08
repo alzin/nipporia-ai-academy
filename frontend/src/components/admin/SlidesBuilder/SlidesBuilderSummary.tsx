@@ -104,7 +104,6 @@ export const SlidesBuilderSummary: React.FC<SlidesBuilderSummaryProps> = ({
               </Grid>
             </Grid>
 
-            {/* 種類ごとの枚数 */}
             <Box>
               <Typography variant="subtitle2" gutterBottom>
                 種類ごとの枚数

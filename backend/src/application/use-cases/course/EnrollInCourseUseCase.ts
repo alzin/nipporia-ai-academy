@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/course/EnrollInCourseUseCase.ts
 import { ICourseRepository } from '../../../domain/repositories/ICourseRepository';
 import { IEnrollmentRepository } from '../../../domain/repositories/IEnrollmentRepository';
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
@@ -17,13 +16,11 @@ export class EnrollInCourseUseCase {
   ) {}
 
   async execute(dto: EnrollInCourseDTO): Promise<Enrollment> {
-    // Check if course exists
     const course = await this.courseRepository.findById(dto.courseId);
     if (!course || !course.isActive) {
       throw new Error('Course not found or inactive');
     }
 
-    // Check if already enrolled
     const existingEnrollment = await this.enrollmentRepository.findByUserAndCourse(
       dto.userId,
       dto.courseId
@@ -32,7 +29,6 @@ export class EnrollInCourseUseCase {
       throw new Error('Already enrolled in this course');
     }
 
-    // Create enrollment
     const enrollment = new Enrollment(
       `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
       dto.userId,

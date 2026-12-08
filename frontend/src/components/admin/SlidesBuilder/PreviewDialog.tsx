@@ -81,7 +81,6 @@ export const PreviewDialog: React.FC<PreviewDialogProps> = ({
           </Typography>
         </Alert>
 
-        {/* Here you would render the actual InteractiveSlides component with the slides data */}
         <Box sx={{
           height: 'calc(100% - 80px)',
           bgcolor: 'grey.100',

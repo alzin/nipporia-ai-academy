@@ -1,7 +1,6 @@
 import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 
-// Use Cases
 import { UploadMediaUseCase } from '../../../application/use-cases/feedback/UploadMediaUseCase';
 import { DeleteMediaUseCase } from '../../../application/use-cases/feedback/DeleteMediaUseCase';
 import { CreateFeedbackUseCase } from '../../../application/use-cases/feedback/CreateFeedbackUseCase';
@@ -16,11 +15,9 @@ import { GetCommentCountUseCase } from '../../../application/use-cases/feedback/
 
 export class FeedbackController {
   constructor(
-    // Media use cases
     private uploadMediaUseCase: UploadMediaUseCase,
     private deleteMediaUseCase: DeleteMediaUseCase,
 
-    // Feedback use cases
     private createFeedbackUseCase: CreateFeedbackUseCase,
     private getFeedbackListUseCase: GetFeedbackListUseCase,
     private getFeedbackByIdUseCase: GetFeedbackByIdUseCase,
@@ -28,7 +25,6 @@ export class FeedbackController {
     private updateFeedbackUseCase: UpdateFeedbackUseCase,
     private deleteFeedbackUseCase: DeleteFeedbackUseCase,
 
-    // Comment use cases
     private getCommentsByFeedbackUseCase: GetCommentsByFeedbackUseCase,
     private createCommentOnFeedbackUseCase: CreateCommentOnFeedbackUseCase,
     private getCommentCountUseCase: GetCommentCountUseCase
@@ -261,7 +257,6 @@ export class FeedbackController {
     }
   }
 
-  // Comment operations on feedback
   async getCommentsByFeedback(req: AuthRequest, res: Response, next: NextFunction) {
     try {
       const { feedbackId } = req.params;

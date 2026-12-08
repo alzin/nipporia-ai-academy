@@ -29,7 +29,6 @@ const PLAN_LABELS: Record<string, string> = {
 
 const toggleSx = { width: 44, height: 44 };
 
-// Short reassurances under the form, in the landing page's wording.
 const REASSURANCES = [
   "登録は無料です",
   "どの講座も約3割の回は無料です",
@@ -56,7 +55,6 @@ export const RegistrationPage: React.FC = () => {
     effectivePlan,
   } = useRegistration();
 
-  // Get dynamic step configuration based on flow type
   const { totalSteps, currentStepLabel } =
     useRegistrationFlowData("basic_info");
 

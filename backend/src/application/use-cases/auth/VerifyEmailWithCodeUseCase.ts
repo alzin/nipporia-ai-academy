@@ -11,7 +11,7 @@ export class VerifyEmailWithCodeUseCase {
     async execute(params: {
         email: string;
         code: string;
-        skipTrialSetup?: boolean; // Pass true when user has pre-selected a plan
+        skipTrialSetup?: boolean;
     }) {
         const { email, code, skipTrialSetup } = params;
 

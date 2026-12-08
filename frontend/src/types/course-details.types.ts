@@ -1,4 +1,3 @@
-// types.ts
 export interface Course {
   id: string;
   title: string;
@@ -19,16 +18,13 @@ export interface Lesson {
   order: number;
   lessonType: LessonType;
   contentUrl?: string;
-  /** Video stored on our servers: played as an encrypted stream via /media (no file URL is sent). */
   hasProtectedVideo?: boolean;
   contentData?: any;
   requiresReflection?: boolean;
   passingScore?: number;
   isCompleted?: boolean;
   completedAt?: string;
-  /** Free lesson: playable for everyone (set by the server). */
   isFree?: boolean;
-  /** Locked for the current visitor: the server sent metadata only. */
   isLocked?: boolean;
 }
 

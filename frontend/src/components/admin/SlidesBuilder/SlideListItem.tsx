@@ -1,4 +1,3 @@
-// frontend/src/components/admin/SlidesBuilder/SlideListItem.tsx
 import React, { useRef } from 'react';
 import {
   Paper,
@@ -95,7 +94,7 @@ export const SlideListItem: React.FC<SlideListItemProps> = ({
               cursor: 'grabbing'
             }
           }}
-          onClick={(e) => e.stopPropagation()} // Prevent slide selection when dragging
+          onClick={(e) => e.stopPropagation()}
         >
           <DragIndicator />
         </Box>
@@ -120,7 +119,6 @@ export const SlideListItem: React.FC<SlideListItemProps> = ({
       </Stack>
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 3 }}>
-        {/* {slide.content.title || ''} */}
       </Typography>
 
       <Stack direction="row" justifyContent="space-between" alignItems="center">

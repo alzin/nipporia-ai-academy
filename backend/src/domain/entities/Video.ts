@@ -1,4 +1,3 @@
-// backend/src/domain/entities/Video.ts
 export enum VideoType {
   YOUTUBE = 'YOUTUBE',
   S3 = 'S3'
@@ -6,12 +5,10 @@ export enum VideoType {
 
 export interface IVideo {
   id: string;
-  // title: string;
   description: string;
   videoUrl: string;
   videoType: VideoType;
   thumbnailUrl?: string;
-  // duration?: number;
   isActive: boolean;
   createdBy: string;
   createdAt: Date;
@@ -21,12 +18,10 @@ export interface IVideo {
 export class Video implements IVideo {
   constructor(
     public id: string,
-    // public title: string,
     public description: string,
     public videoUrl: string,
     public videoType: VideoType,
     public thumbnailUrl: string | undefined,
-    // public duration: number | undefined,
     public isActive: boolean,
     public createdBy: string,
     public createdAt: Date,

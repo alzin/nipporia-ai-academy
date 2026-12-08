@@ -1,6 +1,5 @@
 import { EnrollmentRepository } from "../../../infrastructure/database/repositories/EnrollmentRepository";
 
-// backend/src/application/use-cases/course/CheckEnrollmentUseCase.ts
 export interface CheckEnrollmentRequest {
     userId: string;
     courseId: string;

@@ -34,7 +34,6 @@ const Label: React.FC<{ caption: string; lesson: Lesson; align: "left" | "right"
   </Box>
 );
 
-/** 前の回 / 次の回 under a lesson, so moving on never needs the lesson list. */
 export const LessonPrevNext: React.FC<Props> = ({ prev, next, onSelect }) => {
   if (!prev && !next) return null;
 
@@ -49,7 +48,6 @@ export const LessonPrevNext: React.FC<Props> = ({ prev, next, onSelect }) => {
     color: "text.primary",
     borderRadius: "14px",
   } as const;
-  // With only one of the two, it takes the full width on phones; on wider screens it keeps its side.
   const spacer = <Box sx={{ flex: 1, display: { xs: "none", sm: "block" } }} />;
 
   return (

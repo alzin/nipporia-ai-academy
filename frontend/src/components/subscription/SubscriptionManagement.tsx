@@ -1,4 +1,3 @@
-// frontend/src/components/subscription/SubscriptionManagement.tsx
 import React, { useState } from "react";
 import {
   Box,
@@ -37,7 +36,6 @@ import { loadStripe } from "@stripe/stripe-js";
 
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLIC_KEY!);
 
-// ─── Component ────────────────────────────────────────────────
 export const SubscriptionManagement: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { showSuccessToast, showError } = useSweetAlert();
@@ -49,7 +47,6 @@ export const SubscriptionManagement: React.FC = () => {
 
   const [loading, setLoading] = useState<string | null>(null);
   const [portalLoading, setPortalLoading] = useState(false);
-  // ── Determine action type for a plan ──────────────────────
   type ActionType = "current" | "change" | "subscribe" | "reactivate";
 
   const getAction = (planId: MembershipPlanId): ActionType => {
@@ -80,7 +77,6 @@ export const SubscriptionManagement: React.FC = () => {
     },
   };
 
-  // ── Handle plan selection (upgrade/downgrade/subscribe) ───
   const handleSelectPlan = async (planId: MembershipPlanId) => {
     setLoading(planId);
     try {
@@ -94,8 +90,6 @@ export const SubscriptionManagement: React.FC = () => {
         metadata: { plan: planId },
       });
 
-      // Checkout redirect first: when a session is returned (e.g. no card on file),
-      // the switch only happens after paying on Stripe.
       if (response.sessionId) {
         const result = await stripe.redirectToCheckout({
           sessionId: response.sessionId,
@@ -104,7 +98,6 @@ export const SubscriptionManagement: React.FC = () => {
         return;
       }
 
-      // Direct switch — no redirect needed
       if (response.upgraded || response.isPaidNow) {
         showSuccessToast(response.message || "プランを切り替えました。");
         await dispatch(checkPayment());
@@ -124,7 +117,6 @@ export const SubscriptionManagement: React.FC = () => {
     }
   };
 
-  // ── Open Stripe Customer Portal (billing / cancel) ────────
   const handleManageViaPortal = async () => {
     setPortalLoading(true);
     try {
@@ -140,28 +132,23 @@ export const SubscriptionManagement: React.FC = () => {
     }
   };
 
-  // ── Derived state ─────────────────────────────────────────
   const currentPlanName = getPlanName(currentPlan);
   const isActive = status === "active" || status === "trialing";
   const isCanceled =
     hasSubscription && status !== "active" && status !== "trialing";
 
-  // Don't show for admins
   if (user?.role === "ADMIN") return null;
 
   const statusText = isCanceled ? "解約済み" : isActive ? "利用中" : null;
 
-  // ─── RENDER ───────────────────────────────────────────────
   return (
     <Box>
-      {/* ── Status banner ─────────────────────────────────── */}
       {isCanceled && (
         <Alert severity="warning" sx={{ mb: 3 }}>
           サブスクリプションは解約されています。下のプランから再開するか、新しく選んでください。
         </Alert>
       )}
 
-      {/* ── Current plan summary card ─────────────────────── */}
       {hasSubscription && (
         <Card sx={{ mb: 4 }}>
           <CardContent sx={{ p: { xs: 2.5, md: 4 } }}>
@@ -221,7 +208,6 @@ export const SubscriptionManagement: React.FC = () => {
         </Card>
       )}
 
-      {/* ── Plan comparison cards ─────────────────────────── */}
       <Typography variant="h6" component="h2" sx={{ mb: 2 }}>
         {hasSubscription ? "プランを変える" : "プランを選ぶ"}
       </Typography>
@@ -285,7 +271,6 @@ export const SubscriptionManagement: React.FC = () => {
                   )}
                 </Stack>
 
-                {/* Price */}
                 <Box mb={2.5}>
                   <Stack direction="row" alignItems="baseline" spacing={0.75}>
                     <Typography
@@ -307,7 +292,6 @@ export const SubscriptionManagement: React.FC = () => {
 
                 <Divider sx={{ mb: 2.5 }} />
 
-                {/* Features */}
                 <Stack
                   component="ul"
                   spacing={1.25}
@@ -335,7 +319,6 @@ export const SubscriptionManagement: React.FC = () => {
                   ))}
                 </Stack>
 
-                {/* Action button */}
                 <Button
                   fullWidth
                   variant={action === "current" ? "outlined" : "contained"}

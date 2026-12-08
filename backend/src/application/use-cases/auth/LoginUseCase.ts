@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/auth/LoginUseCase.ts
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { IPasswordService } from '../../../domain/services/IPasswordService';
 import { ITokenService } from '../../../domain/services/ITokenService';
@@ -49,14 +48,12 @@ export class LoginUseCase {
       throw new AuthenticationError('Account Not Verified', 400);
     }
 
-    // Generate new token pair
     const tokenPair = this.tokenService.generateTokenPair({
       userId: user.id,
       email: user.email,
       role: user.role
     });
 
-    // Generate CSRF token
     const csrfToken = this.tokenService.generateCSRFToken();
 
     const profile = await this.profileRepository.findByUserId(user.id);

@@ -44,20 +44,16 @@ export class Server {
   }
 
   private configureMiddleware(): void {
-    // Cloud Run sits behind one Google front end: trust it for req.ip / secure cookies.
     this.app.set('trust proxy', 1);
 
     this.app.use(helmet({
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          // 'unsafe-inline' only for the small Google tag and Clarity snippets in index.html.
-          // Google tag hosts: GA4 + Google Ads conversion tracking. Clarity: heatmaps/recordings.
           scriptSrc: ["'self'", "'unsafe-inline'", 'https://accounts.google.com/gsi/client', 'https://js.stripe.com', 'https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com', 'https://www.clarity.ms', 'https://*.clarity.ms'],
           styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://accounts.google.com/gsi/style'],
           fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
           imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-          // Lesson videos: encrypted HLS pieces from S3, played through blob: URLs.
           mediaSrc: ["'self'", 'blob:', 'https://*.amazonaws.com'],
           connectSrc: ["'self'", 'https://*.amazonaws.com', 'https://accounts.google.com/gsi/', 'https://api.stripe.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', 'https://www.google.com', 'https://google.com', 'https://googleads.g.doubleclick.net', 'https://stats.g.doubleclick.net', 'https://ad.doubleclick.net', 'https://www.googleadservices.com', 'https://pagead2.googlesyndication.com', 'https://*.clarity.ms'],
           frameSrc: ["'self'", 'https://accounts.google.com/gsi/', 'https://js.stripe.com', 'https://hooks.stripe.com', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://www.googletagmanager.com', 'https://td.doubleclick.net', 'https://bid.g.doubleclick.net'],
@@ -65,7 +61,6 @@ export class Server {
           objectSrc: ["'none'"],
         },
       },
-      // Google sign-in opens a popup that must be able to report back.
       crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
     }));
 
@@ -84,17 +79,15 @@ export class Server {
       if (req.originalUrl === "/api/payment/webhook") {
         next();
       } else {
-        express.json({ limit: '10mb' })(req, res, next); // Increased limit for file uploads
+        express.json({ limit: '10mb' })(req, res, next);
       }
     });
 
-    // Private bucket: sign S3 URLs on the way out, strip signatures on the way in.
     this.app.use('/api', stripS3SignaturesInRequest, signS3UrlsInResponse);
   }
 
   private configureRoutes(): void {
 
-    // API routes
     this.app.use('/api/auth', authRouter(this.dependencies.controllers.auth));
     this.app.use('/api/profile', profileRouter(this.dependencies.controllers.profile));
     this.app.use('/api/courses', courseRouter(this.dependencies.controllers.course));
@@ -109,19 +102,15 @@ export class Server {
     this.app.use('/api/media', mediaRouter(this.dependencies.controllers.media));
     this.app.use('/api/feedback', feedbackRouter(this.dependencies.controllers.feedback));
 
-    // Health check
     this.app.get('/api/health', (_, res) => {
       res.send('OK');
     });
 
-    // Production: the built React app is served from the same origin as the API
-    // (frontend/build copied to ./public in the Docker image).
     const webRoot = path.resolve(process.env.WEB_ROOT || path.join(__dirname, '../../../public'));
     if (fs.existsSync(path.join(webRoot, 'index.html'))) {
       this.app.use(express.static(webRoot, {
         index: false,
         setHeaders: (res, filePath) => {
-          // Hashed build files never change; everything else is revalidated.
           res.setHeader('Cache-Control', filePath.includes(`${path.sep}static${path.sep}`)
             ? 'public, max-age=31536000, immutable'
             : 'no-cache');
@@ -130,7 +119,6 @@ export class Server {
       this.app.use('/api', (_req, res) => {
         res.status(404).json({ error: 'Not found' });
       });
-      // Landing pages (static HTML, landing/<name>/ in the repo).
       const landing = path.join(webRoot, 'claude-code');
       if (fs.existsSync(path.join(landing, 'index.html'))) {
         this.app.use('/claude-code', express.static(landing, {
@@ -138,7 +126,6 @@ export class Server {
             res.setHeader('Cache-Control', filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=86400');
           },
         }));
-        // The bare domain opens the course landing page; the app itself lives under /dashboard, /classroom ...
         this.app.get('/', (_req, res) => res.redirect(302, '/claude-code/'));
       }
       this.app.get(/.*/, (_req, res) => {
@@ -166,7 +153,6 @@ export class Server {
       console.log(`Server running on port ${this.port}`);
       console.log(`API Documentation available at http://localhost:${this.port}/docs`);
 
-      // Log S3 configuration status
       if (ENV_CONFIG.AWS_ACCESS_KEY_ID && ENV_CONFIG.AWS_SECRET_ACCESS_KEY) {
         console.log(`✅ AWS S3 configured for bucket: ${ENV_CONFIG.AWS_S3_BUCKET_NAME}`);
       } else {

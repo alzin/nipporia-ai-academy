@@ -1,4 +1,3 @@
-// frontend/src/pages/SubscriptionPage.tsx
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Link as RouterLink, useLocation } from "react-router-dom";
 import {
@@ -116,13 +115,9 @@ export const SubscriptionPage: React.FC = () => {
     dispatch(logout());
   };
 
-  /**
-   * Determine button state for each plan
-   */
   const getButtonState = (planId: MembershipPlanId): ButtonState => {
     const isCurrentPlan = currentPlan === planId;
 
-    // No subscription → subscribe
     if (!hasSubscription || !currentPlan) {
       return {
         disabled: false,
@@ -131,7 +126,6 @@ export const SubscriptionPage: React.FC = () => {
       };
     }
 
-    // Subscription ended → subscribe again
     if (status !== "active" && status !== "trialing") {
       return {
         disabled: false,
@@ -148,7 +142,6 @@ export const SubscriptionPage: React.FC = () => {
       };
     }
 
-    // The other plan → switch
     return {
       disabled: false,
       label: "このプランに切り替える",
@@ -177,8 +170,6 @@ export const SubscriptionPage: React.FC = () => {
         },
       });
 
-      // Checkout redirect takes priority over a direct change: when a checkout
-      // session is created (e.g. no card on file), the user must pay on Stripe first.
       if (response.sessionId) {
         trackBeginCheckout(planId);
         const result = await stripe.redirectToCheckout({
@@ -193,7 +184,6 @@ export const SubscriptionPage: React.FC = () => {
         return;
       }
 
-      // Direct plan switch (no checkout needed)
       if (response.upgraded || response.isPaidNow) {
         await dispatch(checkPayment());
         setLoading(false);
@@ -245,7 +235,6 @@ export const SubscriptionPage: React.FC = () => {
     return "利用中";
   };
 
-  // The campaign discount applies to new memberships only (Stripe applies it at checkout).
   const showCampaign = !hasSubscription && isCampaignActive();
 
   return (

@@ -109,8 +109,6 @@ export const FillBlanksSlide: React.FC<SlideComponentProps> = ({
         sx={{
           textAlign: "center",
           mb: 4,
-          // color: "text.secondary",
-          // fontSize: "1.1rem",
         }}
       >
         {content.instruction}

@@ -1,4 +1,3 @@
-// frontend/src/services/authService.ts
 import api from './api';
 
 interface LoginResponse {
@@ -51,22 +50,18 @@ export const authService = {
     return response.data;
   },
 
-  // Never throws: a failed check means "guest".
   async checkAuth(): Promise<CheckAuthResponse> {
     try {
       const response = await api.get('/auth/check');
       if (response.data?.authenticated) return response.data;
     } catch (error) {
-      // fall through to refresh
     }
-    // The access token may have expired while the refresh token is still valid.
     try {
       const refreshed = await api.post('/auth/refresh');
       if (refreshed.data?.user) {
         return { authenticated: true, user: refreshed.data.user, csrfToken: refreshed.data.csrfToken };
       }
     } catch (error) {
-      // guest
     }
     return { authenticated: false };
   },

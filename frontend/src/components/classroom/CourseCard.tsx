@@ -8,7 +8,6 @@ import { CourseCover } from "../common/CourseCover";
 export const CourseCard = memo(
   ({ course, onClick, isEnrolled, progress = 0, lessonCount = 0, completedCount = 0 }: CourseCardProps) => {
     const isCompleted = progress === 100;
-    // Free lessons are spread through the course, so say how many, not "the first N".
     const freeCount = course.freeLessonTotal ?? course.freeLessonCount ?? 0;
 
     const meta = [
@@ -30,7 +29,6 @@ export const CourseCard = memo(
         }}
         onClick={onClick}
       >
-        {/* eager: the covers are at the top of the page, so fetch them straight away. */}
         <CourseCover src={course.coverImageUrl} title={course.title} eager />
         <CardContent
           sx={{

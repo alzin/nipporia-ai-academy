@@ -37,19 +37,14 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
   const showSlideFeeback = showFeedback[slideId];
   const validation = validationResults[slideId];
 
-  // Get hotspot items first
   const hotspotItems = useMemo(() => content.items || [], [content.items]);
 
-  // Memoized values - get image URL from first hotspot or slide settings
   const imageUrl = useMemo(() => {
-    // First, try to get from first hotspot's imageUrl
     const firstHotspotImage = hotspotItems?.[0]?.imageUrl;
     if (firstHotspotImage) return firstHotspotImage;
     
-    // Then try slide-level settings
     if (content.settings?.imageUrl) return content.settings.imageUrl;
     
-    // Finally try localStorage fallback
     if (typeof window !== 'undefined') {
       return localStorage.getItem('hotspot-temp-image-url');
     }
@@ -64,7 +59,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
     return 40;
   }, [isMobile, isTablet]);
 
-  // Callbacks
   const handleHotspotClick = useCallback((hotspotId: string) => {
     setHotspotClicks((prev) => new Set(prev).add(hotspotId));
   }, []);
@@ -128,7 +122,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
         {content.instruction}
       </Typography>
 
-      {/* Image with Hotspots */}
       <Paper
         sx={{
           position: "relative",
@@ -140,7 +133,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
       >
         {imageUrl && !imageError ? (
           <Box sx={{ position: "relative", width: "100%" }}>
-            {/* Loading state */}
             {!imageLoaded && (
               <Box
                 sx={{
@@ -162,7 +154,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
               </Box>
             )}
 
-            {/* Main image */}
             <Box
               component="img"
               src={imageUrl}
@@ -178,7 +169,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
               }}
             />
 
-            {/* Hotspot Indicators - only show when image is loaded */}
             {imageLoaded && content.items?.map((item: HotspotItem, index: number) => {
               const itemId = item.id?.toString() || `hotspot-${index}`;
               const isClicked = hotspotClicks.has(itemId);
@@ -223,7 +213,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
                         bgcolor: isClicked ? "success.dark" : "primary.dark",
                         transform: "translate(-50%, -50%) scale(1.1)",
                       },
-                      // Touch targets for mobile
                       "&::before": {
                         content: '""',
                         position: "absolute",
@@ -285,7 +274,6 @@ export const HotspotSlide: React.FC<SlideComponentProps> = ({
         )}
       </Paper>
 
-      {/* Progress Indicator */}
       <Paper sx={{
         p: { xs: 2, md: 3 },
         mb: { xs: 3, md: 4 },

@@ -1,4 +1,3 @@
-// backend/src/domain/entities/Lesson.ts
 export enum LessonType {
   VIDEO = 'VIDEO',
   PDF = 'PDF',
@@ -14,12 +13,12 @@ export interface ILesson {
   order: number;
   lessonType: LessonType;
   contentUrl?: string;
-  contentData?: any; // For storing quiz questions or slides data
+  contentData?: any;
   audioFiles: string[];
   resources: string[];
   requiresReflection: boolean;
   isFree: boolean;
-  passingScore?: number; // For quiz lessons
+  passingScore?: number;
   createdAt: Date;
   updatedAt: Date;
 }

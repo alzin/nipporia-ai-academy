@@ -6,7 +6,6 @@ interface WelcomeSectionProps {
   userName?: string;
   userEmail?: string;
   onRefresh?: () => void;
-  /** Guest: no name, generic welcome */
   isGuest?: boolean;
 }
 

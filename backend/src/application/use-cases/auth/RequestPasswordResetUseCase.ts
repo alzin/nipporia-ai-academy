@@ -29,11 +29,9 @@ export class RequestPasswordResetUseCase {
       throw new AuthenticationError('Account is  inactive', 400);
     }
 
-    // Generate reset token
     const resetToken = this.tokenService.generatePasswordResetToken(user.id, user.email);
 
 
-    // Send reset email
     await this.emailService.sendPasswordResetEmail(user.email, resetToken);
   }
 }

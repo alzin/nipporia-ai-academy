@@ -1,33 +1,19 @@
-// Protected lesson video delivery.
-//
-// Lesson videos are never handed to viewers as a plain or presigned MP4 link.
-// Each video is converted ahead of time (npm run video:hls) into HLS: short
-// AES-128 encrypted segments plus a playlist, stored next to a random key under
-//   hls/<source key without extension>/index.m3u8, seg_000.ts ..., key.bin
-// The bucket is private. The API serves the playlist and the key only to viewers
-// who may watch the lesson, through short-lived signed tokens. Segments are
-// presigned S3 links, but they are encrypted, so a leaked segment link is useless.
 import AWS from 'aws-sdk';
 import jwt from 'jsonwebtoken';
 import { ENV_CONFIG } from '../config/env.config';
 
-/** How long the playlist / key links from /stream stay valid. Only needed at load time. */
 export const MEDIA_TOKEN_TTL_SECONDS = 120;
-/** Encrypted segments: long enough to pause and resume a lesson. */
 const SEGMENT_URL_TTL_SECONDS = 2 * 60 * 60;
-/** Fallback MP4 link for videos that are not converted yet. */
 const FALLBACK_MP4_TTL_SECONDS = 15 * 60;
 
-// Short, so a re-converted video (new key, new segments) is picked up within a minute.
 const CACHE_TTL_MS = 60 * 1000;
 
 interface MediaTokenPayload {
   typ: 'media';
-  l: string; // lessonId
-  u?: string; // userId (for logs)
+  l: string;
+  u?: string;
 }
 
-/** True when the URL points at a file in our private bucket (served only through /api/media). */
 export function isBucketVideoUrl(contentUrl?: string | null): boolean {
   return defaultMediaService().isProtectedVideo(contentUrl);
 }
@@ -57,7 +43,6 @@ export class LessonMediaService {
     });
   }
 
-  /** S3 key of a video stored in our bucket, or null (YouTube, other hosts, empty). */
   sourceKey(contentUrl?: string | null): string | null {
     if (!contentUrl || !this.bucket) return null;
     let url: URL;
@@ -92,8 +77,6 @@ export class LessonMediaService {
     return `hls/${sourceKey.replace(/\.[^/.]+$/, '')}/`;
   }
 
-  // ---------- tokens ----------
-
   signToken(lessonId: string, userId?: string): string {
     const payload: MediaTokenPayload = { typ: 'media', l: lessonId, ...(userId ? { u: userId } : {}) };
     return jwt.sign(payload, this.secret, { expiresIn: MEDIA_TOKEN_TTL_SECONDS });
@@ -108,8 +91,6 @@ export class LessonMediaService {
       return null;
     }
   }
-
-  // ---------- S3 ----------
 
   private async getObject(key: string): Promise<Buffer | null> {
     const hit = this.cache.get(key);
@@ -136,10 +117,6 @@ export class LessonMediaService {
     return this.getObject(`${this.hlsPrefix(sourceKey)}key.bin`);
   }
 
-  /**
-   * The stored playlist with every segment replaced by a presigned link and the
-   * key URI replaced by our authenticated key endpoint.
-   */
   async buildPlaylist(sourceKey: string, keyUrl: string): Promise<string | null> {
     const prefix = this.hlsPrefix(sourceKey);
     const template = await this.getObject(`${prefix}index.m3u8`);
@@ -162,7 +139,6 @@ export class LessonMediaService {
       .join('\n');
   }
 
-  /** Short-lived MP4 link, only for videos that have not been converted to HLS yet. */
   fallbackMp4Url(sourceKey: string): string {
     return this.s3.getSignedUrl('getObject', {
       Bucket: this.bucket,

@@ -1,5 +1,4 @@
 steps:
-  # Build the Docker image
   - name: "gcr.io/cloud-builders/docker"
     args:
       - "build"
@@ -13,13 +12,11 @@ steps:
       - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/${REPO_NAME}/${REPO_NAME}:${COMMIT_SHA}"
       - "."
 
-  # Push the image to Artifact Registry
   - name: "gcr.io/cloud-builders/docker"
     args:
       - "push"
       - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/cloud-run-source-deploy/${REPO_NAME}/${REPO_NAME}:${COMMIT_SHA}"
 
-  # Deploy to Cloud Run
   - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
     entrypoint: "gcloud"
     args:

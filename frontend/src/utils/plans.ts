@@ -1,16 +1,10 @@
-// frontend/src/utils/plans.ts
-// The two membership plans. Prices are tax included and must match the Stripe prices
-// behind STRIPE_MONTHLY_PRICE_ID / STRIPE_YEARLY_PRICE_ID on the backend.
-
 export type MembershipPlanId = "monthly" | "yearly";
 
 export interface MembershipPlan {
   id: MembershipPlanId;
   name: string;
   price: number;
-  /** Shown after the price, e.g. "/ 月" */
   periodLabel: string;
-  /** Short note shown on the card, e.g. "2か月分お得" */
   badge?: string;
 }
 
@@ -37,7 +31,6 @@ export const PLANS: MembershipPlan[] = [
   },
 ];
 
-/** Monthly → yearly counts as an upgrade. */
 export const PLAN_HIERARCHY: Record<string, number> = {
   monthly: 1,
   yearly: 2,

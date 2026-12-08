@@ -1,6 +1,3 @@
-// backend/src/application/use-cases/auth/GoogleLoginUseCase.ts
-// Sign in or register with a Google account (Google Identity Services ID token).
-// Google has already verified the email address, so no verification code is sent.
 import crypto from 'crypto';
 import { OAuth2Client } from 'google-auth-library';
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
@@ -65,7 +62,6 @@ export class GoogleLoginUseCase {
         throw new AuthenticationError('Account is inactive', 400);
       }
       if (!user.isverify) {
-        // Signed up with email but never entered the code: Google proves the address.
         user.isverify = true;
         user.verificationCode = null;
         user.exprirat = null;
@@ -74,7 +70,6 @@ export class GoogleLoginUseCase {
       }
     } else {
       isNewUser = true;
-      // No usable password: the account can add one later through "forgot password".
       const unusablePassword = await this.passwordService.hash(crypto.randomBytes(32).toString('hex'));
       const created = new User(
         `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
@@ -82,11 +77,11 @@ export class GoogleLoginUseCase {
         unusablePassword,
         UserRole.STUDENT,
         true,
-        true, // isverify: verified by Google
+        true,
         null,
         null,
         false,
-        false, // marketingEmails: off unless the user opts in later
+        false,
         null,
         null,
         false,

@@ -1,4 +1,3 @@
-// frontend/src/store/slices/communitySlice.ts (Updated - Remove isAnnouncement)
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import api from '../../services/api';
 import { Comment, CreateCommentData, UpdateCommentData } from '../../services/commentService';
@@ -53,7 +52,6 @@ const initialState: CommunityState = {
   commentError: null,
 };
 
-// Modified fetchPosts to support infinite scroll
 export const fetchPosts = createAsyncThunk(
   'community/fetchPosts',
   async ({ page = 1, limit = 20, append = false }: {
@@ -66,7 +64,6 @@ export const fetchPosts = createAsyncThunk(
   }
 );
 
-// New action specifically for loading more posts
 export const loadMorePosts = createAsyncThunk(
   'community/loadMorePosts',
   async (_, { getState }) => {
@@ -81,7 +78,6 @@ export const loadMorePosts = createAsyncThunk(
   }
 );
 
-// Updated createPost - removed isAnnouncement
 export const createPost = createAsyncThunk(
   'community/createPost',
   async ({ content, mediaUrls = [] }: {
@@ -135,7 +131,6 @@ export const deletePost = createAsyncThunk(
   }
 );
 
-// Comment actions - Updated to use community endpoints
 export const fetchComments = createAsyncThunk(
   'community/fetchComments',
   async ({ postId, page = 1, limit = 20, includeReplies = true }: {
@@ -169,12 +164,10 @@ export const createComment = createAsyncThunk(
       if (response.data.success) {
         const comment = response.data.data;
 
-        // Get current user info from state for optimistic UI updates
         const state = getState() as any;
         const currentUserId = state.auth.user?.id;
         const userProfile = state.dashboard.data?.user;
 
-        // Ensure the comment has author info for immediate display
         const commentWithAuthor = {
           ...comment,
           author: comment.author || {
@@ -252,7 +245,6 @@ export const fetchCommentCount = createAsyncThunk(
   }
 );
 
-// Helper functions for nested comment operations - FIXED VERSION
 const findAndUpdateComment = (comments: Comment[], commentId: string, updatedComment: Comment): Comment[] => {
   return comments.map(comment => {
     if (comment.id === commentId) {
@@ -426,7 +418,6 @@ const communitySlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Posts - Modified to handle both initial load and infinite scroll
       .addCase(fetchPosts.pending, (state, action) => {
         const page = action.meta.arg.page ?? 1;
         const append = action.meta.arg.append ?? false;
@@ -466,7 +457,6 @@ const communitySlice = createSlice({
         state.error = '投稿を読み込めませんでした。もう一度お試しください。';
       })
 
-      // Load More Posts
       .addCase(loadMorePosts.pending, (state) => {
         state.loadingMore = true;
         state.error = null;
@@ -553,7 +543,6 @@ const communitySlice = createSlice({
         state.deleteError = action.payload as string;
       })
 
-      // Comments (same as before)
       .addCase(fetchComments.pending, (state, action) => {
         const postIndex = state.posts.findIndex(p => p.id === action.meta.arg.postId);
         if (postIndex !== -1) {

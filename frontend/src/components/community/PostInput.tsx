@@ -1,5 +1,3 @@
-// frontend/src/components/community/PostInput.tsx
-
 import React from "react";
 import {
   Card,
@@ -16,9 +14,9 @@ import { AttachFile, Lock } from "@mui/icons-material";
 import { usePostInput } from "../../hooks/usePostInput";
 import PostInputHeader from "./PostInputHeader";
 import PostInputActions from "./PostInputActions";
-import { useSelector } from "react-redux"; // Import useSelector
-import { RootState } from "../../store/store"; // Import RootState
-import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { useSelector } from "react-redux";
+import { RootState } from "../../store/store";
+import { useNavigate } from "react-router-dom";
 
 interface IPostInputProps {
   onShowSnackbar?: (
@@ -29,7 +27,6 @@ interface IPostInputProps {
 
 export const PostInput = ({ onShowSnackbar }: IPostInputProps) => {
   const navigate = useNavigate();
-  // Check subscription status from Redux
   const subStatus = useSelector((state: RootState) => state.auth.status);
   const userRole = useSelector((state: RootState) => state.auth.user?.role);
   const isAdmin = userRole === "ADMIN";
@@ -59,8 +56,6 @@ export const PostInput = ({ onShowSnackbar }: IPostInputProps) => {
     handleShowSnackbar,
   } = usePostInput({ onShowSnackbar });
 
-  // --- RESTRICTION VIEW ---
-  // Admin users can always post regardless of subscription status
   if (isCanceled && !isAdmin) {
     return (
       <Card sx={{ mb: 4, p: 3, textAlign: "center" }}>
@@ -97,7 +92,6 @@ export const PostInput = ({ onShowSnackbar }: IPostInputProps) => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
     >
-      {/* Upload progress bar */}
       {isSubmitting && uploadProgress > 0 && (
         <LinearProgress
           variant="determinate"

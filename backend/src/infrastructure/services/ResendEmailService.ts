@@ -11,7 +11,6 @@ import {
 } from './emailTemplates';
 
 export class ResendEmailService implements IEmailService {
-  // Null when RESEND_API_KEY is not set: emails are logged instead of sent (local development).
   private resend: Resend | null;
 
   constructor() {

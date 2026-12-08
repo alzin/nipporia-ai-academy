@@ -142,38 +142,19 @@ export const SlideEditor: React.FC<SlideEditorProps> = ({
               </Select>
             </FormControl>
 
-            {/* <Button
-              variant="outlined"
-              startIcon={<Preview />}
-              onClick={onPreview}
-              sx={{ borderRadius: 2 }}
-            >
-              Preview
-            </Button>
-
-            <Button
-              variant="contained"
-              startIcon={<Save />}
-              sx={{ borderRadius: 2 }}
-            >
-              Save
-            </Button> */}
           </Stack>
         </Stack>
 
         <Divider />
 
-        {/* Validation Errors */}
         {validationErrors.length > 0 && (
           <ValidationDisplay errors={validationErrors} />
         )}
 
-        {/* Content Editor */}
         {renderSlideTypeEditor()}
 
         <Divider />
 
-        {/* Slide Styling */}
         <Accordion>
           <AccordionSummary expandIcon={<ExpandMore />}>
             <Stack direction="row" alignItems="center" spacing={1}>
@@ -193,7 +174,6 @@ export const SlideEditor: React.FC<SlideEditorProps> = ({
           </AccordionDetails>
         </Accordion>
 
-        {/* Instructor Notes */}
         <Accordion>
           <AccordionSummary expandIcon={<ExpandMore />}>
             <Stack direction="row" alignItems="center" spacing={1}>

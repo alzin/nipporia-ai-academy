@@ -9,9 +9,7 @@ import {
 interface CommunityTabsProps {
   value: number;
   onChange: (event: React.SyntheticEvent, newValue: number) => void;
-  /** Feedback needs login to read */
   showFeedback?: boolean;
-  /** お知らせ stays hidden unless a link opens it (?tab=announcements) */
   showAnnouncements?: boolean;
 }
 
@@ -21,7 +19,6 @@ export const CommunityTabs: React.FC<CommunityTabsProps> = ({
   showFeedback = true,
   showAnnouncements = false,
 }) => {
-  // A single tab (visitors only see みんなの投稿) adds nothing, so there's no bar.
   if (!showFeedback && !showAnnouncements) return null;
 
   return (

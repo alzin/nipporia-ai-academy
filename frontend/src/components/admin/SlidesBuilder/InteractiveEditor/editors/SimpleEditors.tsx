@@ -1,4 +1,3 @@
-// frontend/src/components/admin/SlidesBuilder/InteractiveEditor/editors/SimpleEditors.tsx
 import React, { memo, useCallback, useRef } from "react";
 import {
   Stack,
@@ -15,7 +14,6 @@ import {
   TimelineItem,
 } from "../../../../../types/interactive-items.types";
 
-// Matching Editor
 interface MatchingEditorProps {
   item: MatchingItem;
   onUpdate: (updates: Partial<MatchingItem>) => void;
@@ -69,7 +67,6 @@ export const MatchingEditor: React.FC<MatchingEditorProps> = memo(
           </Grid>
         </Grid>
 
-        {/* Preview of the matching pair */}
         <Paper variant="outlined" sx={{ p: 2, bgcolor: "background.default" }}>
           <Typography variant="caption" color="text.secondary" gutterBottom>
             プレビュー
@@ -96,8 +93,6 @@ export const MatchingEditor: React.FC<MatchingEditorProps> = memo(
 
 MatchingEditor.displayName = "MatchingEditor";
 
-// ... rest of the editors remain the same
-// Sorting Editor
 interface SortingEditorProps {
   item: SortingItem;
   onUpdate: (updates: Partial<SortingItem>) => void;
@@ -153,7 +148,6 @@ export const SortingEditor: React.FC<SortingEditorProps> = memo(
 
 SortingEditor.displayName = "SortingEditor";
 
-// Timeline Editor
 interface TimelineEditorProps {
   item: TimelineItem;
   onUpdate: (updates: Partial<TimelineItem>) => void;

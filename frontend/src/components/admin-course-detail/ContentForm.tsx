@@ -31,7 +31,6 @@ export const ContentForm: React.FC<ContentFormProps> = memo(
   }) => {
     const { getValues } = useFormContext<LessonFormState>();
 
-    // Normalize minimal safe defaults when switching types
     useEffect(() => {
       if (lessonType === "QUIZ") {
         const cd = getValues("contentData") as any;
@@ -149,7 +148,6 @@ export const ContentForm: React.FC<ContentFormProps> = memo(
       );
     }
 
-    // VIDEO / PDF
     return (
       <Controller
         name="contentUrl"

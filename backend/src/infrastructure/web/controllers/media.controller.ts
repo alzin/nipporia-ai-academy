@@ -1,10 +1,3 @@
-// backend/src/infrastructure/web/controllers/media.controller.ts
-// Serves lesson videos as encrypted HLS. See LessonMediaService for the design.
-//
-//   GET /api/media/lessons/:lessonId/stream          (cookie auth, same rules as the lesson page)
-//       -> { type: 'hls', url: <playlist link with a 2-minute token> }
-//   GET /api/media/lessons/:lessonId/playlist.m3u8?t  (token) -> playlist, segments presigned
-//   GET /api/media/lessons/:lessonId/key?t            (token) -> 16-byte AES key
 import { NextFunction, Request, Response } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { LessonRepository } from '../../database/repositories/LessonRepository';
@@ -23,7 +16,6 @@ export class MediaController {
     private media: LessonMediaService,
   ) { }
 
-  /** Absolute base of this API, e.g. http://localhost:5000/api */
   private apiBase(req: Request): string {
     if (ENV_CONFIG.API_URL) return ENV_CONFIG.API_URL.replace(/\/+$/, '');
     return `${req.protocol}://${req.get('host')}/api`;
@@ -31,7 +23,6 @@ export class MediaController {
 
   private headers(res: Response): void {
     res.setHeader('Cache-Control', NO_STORE);
-    // Native HLS players (iOS Safari) load these without CORS.
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   }
 
@@ -71,8 +62,6 @@ export class MediaController {
         return;
       }
 
-      // Not converted yet (for example a video an admin just uploaded): short-lived MP4 link.
-      // Sent with res.send so the response signer does not swap in its 6-hour link.
       console.warn(`[media] lesson ${lessonId} has no HLS version yet; run "npm run video:hls".`);
       res.type('application/json').send(JSON.stringify({ type: 'mp4', url: this.media.fallbackMp4Url(sourceKey) }));
     } catch (error) {

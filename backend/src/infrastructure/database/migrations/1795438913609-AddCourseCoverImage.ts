@@ -1,6 +1,5 @@
 import { MigrationInterface, QueryRunner } from "typeorm";
 
-// Optional main cover image for a course (16:9). Nullable, so existing rows keep working.
 export class AddCourseCoverImage1795438913609 implements MigrationInterface {
     name = 'AddCourseCoverImage1795438913609'
 

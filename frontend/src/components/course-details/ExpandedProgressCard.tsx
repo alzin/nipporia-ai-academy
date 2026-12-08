@@ -7,7 +7,6 @@ interface ExpandedProgressCardProps {
   currentProgress: any;
   progressExpanded: boolean;
   setProgressExpanded: (v: boolean) => void;
-  /** Kept for compatibility; colors come from the theme. */
   selectedCourseColors: { primary: string; secondary: string };
 }
 

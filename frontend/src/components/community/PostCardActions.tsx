@@ -15,7 +15,6 @@ interface PostCardActionsProps {
   onShare: () => void;
 }
 
-// Tighter on phones so all three fit on one line (down to a 320px screen).
 const buttonSx = {
   px: { xs: 1, sm: 1.5 },
   fontSize: { xs: "0.875rem", sm: undefined },
@@ -34,8 +33,6 @@ export const PostCardActions: React.FC<PostCardActionsProps> = ({
   onShare,
 }) => {
   const navigate = useNavigate();
-  // Guests and non-members can read but not like. A greyed-out button explains nothing on a
-  // phone (no hover for the tooltip), so a tap takes them to log in or to the plans instead.
   const { canWrite, isGuest, disabledReason } = useCommunityAccess();
   const handleLike = canWrite ? onToggleLike : () => navigate(isGuest ? "/login" : "/subscription");
 

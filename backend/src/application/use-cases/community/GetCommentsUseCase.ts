@@ -28,20 +28,16 @@ export class GetCommentsUseCase {
   async execute(dto: GetCommentsDTO): Promise<GetCommentsResponse> {
     const { postId, page = 1, limit = 20, includeReplies = true } = dto;
 
-    // 1. Get main comments (exclude replies if not including them)
     const { comments, total } = await this.commentRepository.findByPostId(
       postId, 
       { page, limit, excludeReplies: !includeReplies }
     );
 
-    // 2. Enrich comments with author info and get replies if needed
     const enrichedComments = await Promise.all(
       comments.map(async (comment: Comment) => {
-        // Get author info for the main comment
         const author = await this.getAuthorInfo(comment.userId);
         comment.author = author;
 
-        // If including replies, get nested comments with their author info
         if (includeReplies) {
           const replies = await this.commentRepository.findReplies(comment.id);
           comment.replies = await Promise.all(

@@ -25,18 +25,14 @@ export class GetCommentsByPostUseCase {
             includeReplies
         });
 
-        // Backend enhancement: Add metadata to help frontend handle editing states
         const enhancedComments = result.comments.map(comment => ({
             ...comment,
-            // Add server-side flags for better state management
             canEdit: comment.author?.userId === currentUserId,
             canDelete: comment.author?.userId === currentUserId || userRole === 'ADMIN',
             hasReplies: comment.replies && comment.replies.length > 0,
-            // Ensure replies are always included for parent comments
             replies: comment.replies || []
         }));
 
-        // Get the total count of ALL comments (including replies) for accurate count
         const totalCommentsIncludingReplies = await this.commentRepository.countByPost(postId);
 
         return {

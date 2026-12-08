@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/course/CompleteLessonUseCase.ts
 import { ILessonRepository } from '../../../domain/repositories/ILessonRepository';
 import { IProgressRepository } from '../../../domain/repositories/IProgressRepository';
 import { ICourseRepository } from '../../../domain/repositories/ICourseRepository';
@@ -40,19 +39,16 @@ export class CompleteLessonUseCase {
       throw new Error(LESSON_LOCKED_ERROR);
     }
 
-    // Check if reflection is required
     if (lesson.requiresReflection && !dto.reflectionContent) {
       throw new Error('Reflection is required for this lesson');
     }
 
-    // Check if quiz score meets passing criteria
     if (lesson.lessonType === 'QUIZ' && lesson.passingScore) {
       if (!dto.quizScore || dto.quizScore < lesson.passingScore) {
         throw new Error(`Quiz score must be at least ${lesson.passingScore}% to complete this lesson`);
       }
     }
 
-    // Check existing progress
     let progress = await this.progressRepository.findByUserAndLesson(dto.userId, dto.lessonId);
 
     if (progress) {

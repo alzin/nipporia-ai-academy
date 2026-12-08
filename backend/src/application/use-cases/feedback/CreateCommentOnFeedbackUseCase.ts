@@ -19,7 +19,7 @@ export class CreateCommentOnFeedbackUseCase {
 
         return await this.createCommentUseCase.execute({
             userId,
-            postId: feedbackId, // Using postId field for both posts and feedback
+            postId: feedbackId,
             content: content.trim(),
             parentCommentId
         });

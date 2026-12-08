@@ -1,4 +1,3 @@
-// frontend/src/pages/VerifyEmailPage.tsx
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -43,12 +42,10 @@ export const VerifyEmailPage: React.FC = () => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const dispatch = useDispatch<AppDispatch>();
 
-  // Get dynamic step configuration based on flow type
   const { totalSteps, currentStepLabel } =
     useRegistrationFlowData("verify_email");
 
   useEffect(() => {
-    // Get email from session storage
     const storedEmail = sessionStorage.getItem("registration_email");
     if (!storedEmail) {
       navigate("/register");
@@ -58,7 +55,6 @@ export const VerifyEmailPage: React.FC = () => {
   }, [navigate]);
 
   useEffect(() => {
-    // Handle resend timer countdown
     if (resendTimer > 0) {
       const timer = setTimeout(() => setResendTimer(resendTimer - 1), 1000);
       return () => clearTimeout(timer);
@@ -72,7 +68,6 @@ export const VerifyEmailPage: React.FC = () => {
     newCode[index] = value;
     setVerificationCode(newCode);
 
-    // Auto-focus next input
     if (value && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -95,20 +90,16 @@ export const VerifyEmailPage: React.FC = () => {
     setError("");
 
     try {
-      // Check if user has a pre-selected plan
       const storedPlan = getStoredPlan();
 
-      // Pass skipTrialSetup=true if user is in paid flow (has pre-selected plan)
       await api.post("/auth/verify-email-code", {
         email,
         code,
-        skipTrialSetup: !!storedPlan, // Skip trial setup if going to paid flow
+        skipTrialSetup: !!storedPlan,
       });
       sessionStorage.removeItem("registration_email");
       trackSignUp("email");
 
-      // With a plan picked on the landing page, continue to checkout;
-      // otherwise go to the dashboard.
       if (storedPlan) {
         window.location.href = `/subscription?plan=${storedPlan}`;
       } else {
@@ -139,8 +130,8 @@ export const VerifyEmailPage: React.FC = () => {
     try {
       await api.post("/auth/resend-verification", { email });
 
-      setResendTimer(60); // Set 60 second cooldown
-      setError(""); // Clear any errors
+      setResendTimer(60);
+      setError("");
 
       setNotice("新しい確認コードを送りました。メールをご確認ください。");
     } catch (err: any) {

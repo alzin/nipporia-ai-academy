@@ -7,8 +7,6 @@ export class GetFlaggedPostsUseCase {
 
     async execute() {
         const { posts } = await this.postRepository.findAll();
-        // In production, filter by flagged status
-        // return posts.filter(post => post.isFlagged);
         return posts;
     }
 }

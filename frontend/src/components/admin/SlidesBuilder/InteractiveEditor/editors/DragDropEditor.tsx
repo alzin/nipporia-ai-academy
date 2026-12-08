@@ -9,7 +9,6 @@ interface DragDropEditorProps {
 
 export const DragDropEditor: React.FC<DragDropEditorProps> = memo(
   ({ item, onUpdate }) => {
-    // Use refs to track current values for onBlur handlers
     const textRef = useRef(item.text || "");
     const targetRef = useRef(item.target || "");
     const categoryRef = useRef(item.category || "");

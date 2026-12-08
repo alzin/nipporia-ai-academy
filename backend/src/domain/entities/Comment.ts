@@ -13,7 +13,6 @@ export interface IComment {
   parentCommentId?: string;
   author: IAuthor;
   replies?: Comment[];
-  /** Labeled example comment (badge 「サンプル投稿」), never set for real comments */
   isSample?: boolean;
   createdAt: Date;
   updatedAt: Date;

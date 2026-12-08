@@ -1,10 +1,9 @@
-// frontend/src/hooks/useInfiniteScroll.ts
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 interface UseInfiniteScrollOptions {
-  threshold?: number; // Distance from bottom in pixels to trigger load
-  rootMargin?: string; // Margin around the root element
-  enabled?: boolean; // Whether infinite scroll is enabled
+  threshold?: number;
+  rootMargin?: string;
+  enabled?: boolean;
 }
 
 interface UseInfiniteScrollReturn {
@@ -13,7 +12,6 @@ interface UseInfiniteScrollReturn {
   targetRef: React.RefObject<HTMLDivElement | null>;
 }
 
-// Hook using Intersection Observer API (more performant)
 export const useInfiniteScroll = (
   callback: () => void,
   hasMore: boolean,
@@ -51,7 +49,6 @@ export const useInfiniteScroll = (
   return [isFetching, setIsFetching] as const;
 };
 
-// Alternative hook using scroll event (for more control)
 export const useInfiniteScrollEvent = (
   callback: () => void | Promise<void>,
   hasMore: boolean,
@@ -97,7 +94,6 @@ export const useInfiniteScrollEvent = (
   return { isFetching, setIsFetching };
 };
 
-// Throttle utility function
 function throttle<T extends (...args: any[]) => any>(
   func: T,
   limit: number
@@ -112,7 +108,6 @@ function throttle<T extends (...args: any[]) => any>(
   };
 }
 
-// Hook for managing infinite scroll with pagination state
 export const useInfiniteScrollPagination = <T>(
   fetchFunction: (page: number, limit: number) => Promise<{
     data: T[];

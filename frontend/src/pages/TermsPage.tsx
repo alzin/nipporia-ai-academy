@@ -1,7 +1,3 @@
-// frontend/src/pages/TermsPage.tsx
-// 利用規約. Matches what the site already says (prices and cancellation on 特商法,
-// the refund rule, the privacy policy).
-// NOTE: a draft written for this service. It has NOT been reviewed by a lawyer.
 import React, { useEffect } from 'react';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import { Box, Button, Container, Link, Stack, Typography } from '@mui/material';

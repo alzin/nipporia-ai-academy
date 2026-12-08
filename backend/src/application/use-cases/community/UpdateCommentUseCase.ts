@@ -33,13 +33,11 @@ export class UpdateCommentUseCase {
             throw new Error("You can only edit your own comments");
         }
 
-        // Update the comment
         existingComment.content = content.trim();
         existingComment.updatedAt = new Date();
 
         const updatedComment = await this.commentRepository.update(existingComment);
 
-        // Enrich with author information
         const user = await this.userRepository.findById(updatedComment.userId);
         const profile = await this.profileRepository.findByUserId(updatedComment.userId);
 
@@ -50,7 +48,6 @@ export class UpdateCommentUseCase {
             avatar: profile?.avatarUrl || '',
         };
 
-        // Include replies for parent comments
         if (updatedComment.parentCommentId === null || updatedComment.parentCommentId === undefined) {
             const replies = await this.commentRepository.findReplies(commentId);
 
