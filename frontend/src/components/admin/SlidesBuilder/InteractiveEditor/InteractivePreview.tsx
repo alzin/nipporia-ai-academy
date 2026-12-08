@@ -87,7 +87,6 @@ export const InteractivePreview: React.FC<InteractivePreviewProps> = ({
         </Stack>
       </Paper>
       
-      {/* Preview Statistics */}
       {interactiveContent.items?.length > 0 && (
         <Card>
           <CardContent>

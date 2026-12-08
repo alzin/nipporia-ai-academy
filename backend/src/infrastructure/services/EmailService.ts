@@ -1,4 +1,3 @@
-// SMTP (nodemailer) sender. Used when EMAIL_HOST is set (see dependencies/index.ts).
 import nodemailer from 'nodemailer';
 import { IEmailService } from '../../domain/services/IEmailService';
 import { ENV_CONFIG } from '../config/env.config';
@@ -18,7 +17,6 @@ export class EmailService implements IEmailService {
     this.transporter = nodemailer.createTransport({
       host: ENV_CONFIG.EMAIL_HOST,
       port: ENV_CONFIG.EMAIL_PORT,
-      // 465 = TLS from the start; 587 = STARTTLS (production: Microsoft 365, smtp.office365.com).
       secure: ENV_CONFIG.EMAIL_PORT === 465,
       requireTLS: ENV_CONFIG.EMAIL_PORT !== 465,
       auth: {

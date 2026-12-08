@@ -31,66 +31,53 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
   const showQuizFeedback = showFeedback[quizId];
   const validation = validationResults[quizId];
 
-  // Check if quiz is already completed correctly
   const isQuizCompleted = validation?.type === "success";
   const hasWrongAnswer = validation?.type === "error";
 
-  // Create randomized options mapping - memoized to prevent re-shuffling on re-renders
   const randomizedMapping = useMemo(() => {
     if (!content.options) return { shuffledOptions: [], indexMap: [] };
 
-    // Create array of indices and shuffle them
     const indices = content.options.map((_: string, index: number) => index);
     
-    // Fisher-Yates shuffle algorithm
     for (let i = indices.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [indices[i], indices[j]] = [indices[j], indices[i]];
     }
 
-    // Create shuffled options array
     const shuffledOptions = indices.map((originalIndex: number) => content.options![originalIndex]);
     
     return {
       shuffledOptions,
-      indexMap: indices, // Maps display position to original index
+      indexMap: indices,
       reverseMap: indices.reduce((acc: Record<number, number>, originalIndex: number, displayIndex: number) => {
         acc[originalIndex] = displayIndex;
         return acc;
       }, {} as Record<number, number>)
     };
-  }, [content.options, slide.id]); // Include slide.id to ensure consistent shuffling per slide
+  }, [content.options, slide.id]);
 
-  // Convert original answer indices to display indices
   const getDisplayAnswer = (originalAnswer: number | number[] | undefined) => {
     if (originalAnswer === undefined) return originalAnswer;
     
     if (Array.isArray(originalAnswer)) {
-      // For multiple choice, map each original index to display index
       return originalAnswer.map((originalIndex: number) => randomizedMapping.reverseMap[originalIndex]);
     } else {
-      // For single choice, map original index to display index
       return randomizedMapping.reverseMap[originalAnswer];
     }
   };
 
-  // Convert display answer indices back to original indices
   const getOriginalAnswer = (displayAnswer: number | number[] | undefined) => {
     if (displayAnswer === undefined) return displayAnswer;
     
     if (Array.isArray(displayAnswer)) {
-      // For multiple choice, map each display index to original index
       return displayAnswer.map((displayIndex: number) => randomizedMapping.indexMap[displayIndex]);
     } else {
-      // For single choice, map display index to original index
       return randomizedMapping.indexMap[displayAnswer];
     }
   };
 
-  // Get the user's answer in display format
   const displayUserAnswer = getDisplayAnswer(userAnswer);
 
-  // Helper function to check if an option is wrong for single choice
   const isOptionWrong = (displayIndex: number) => {
     if (!hasWrongAnswer || !showQuizFeedback) return false;
     
@@ -104,8 +91,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
       const correctAnswers = content.correctAnswers || [];
       const userAnswers = userAnswer || [];
       
-      // Only highlight as wrong if:
-      // User selected it but it's NOT a correct answer
       const userSelected = userAnswers.includes(originalIndex);
       const isCorrectAnswer = correctAnswers.includes(originalIndex);
       
@@ -115,9 +100,7 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
     return false;
   };
 
-  // Helper function to check if an option is correct (for highlighting correct answers)
   const isOptionCorrect = (displayIndex: number) => {
-    // Don't show correct answer hints for any quiz type - let users figure it out
     return false;
   };
 
@@ -159,14 +142,12 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
   const handleCheckQuizAnswer = () => {
     if (content.type === "single-choice") {
       const correctAnswer = content.correctAnswer;
-      // IMPORTANT: Pass 'quiz' as the interactiveType
       checkAnswer(quizId, userAnswer, correctAnswer, "quiz");
     } else if (content.type === "multiple-choice") {
       const correctAnswers = content.correctAnswers || [];
       const userAnswers = userAnswer || [];
       const sortedUserAnswers = [...userAnswers].sort();
       const sortedCorrectAnswers = [...correctAnswers].sort();
-      // IMPORTANT: Pass 'quiz' as the interactiveType
       checkAnswer(quizId, sortedUserAnswers, sortedCorrectAnswers, "quiz");
     }
   };
@@ -181,7 +162,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
         {content.question}
       </Typography>
 
-     {/* Detailed Feedback (only show after validation) */}
     {showQuizFeedback && validation && (
       <Fade in>
         <Alert
@@ -198,7 +178,7 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
             variant="body1" 
             sx={{ 
               fontWeight: 500,
-              color: "inherit", // Inherit the alert's text color
+              color: "inherit",
             }}
           >
             {validation.message}
@@ -209,7 +189,7 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
               sx={{ 
                 mt: 1, 
                 opacity: 0.9,
-                color: "inherit", // Inherit the alert's text color
+                color: "inherit",
               }}
             >
               解説：{content.explanation}
@@ -219,7 +199,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
       </Fade>
     )}
 
-      {/* Single Choice - Radio Buttons */}
       {content.type === "single-choice" && (
         <RadioGroup
           value={displayUserAnswer?.toString() || ""}
@@ -230,7 +209,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
             const isWrong = isOptionWrong(displayIndex);
             const isCorrect = isOptionCorrect(displayIndex);
             
-            // Determine border and background colors
             let borderColor = "divider";
             let backgroundColor = "background.paper";
             let textColor = "text.primary";
@@ -287,7 +265,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
         </RadioGroup>
       )}
 
-      {/* Multiple Choice - Checkboxes */}
       {content.type === "multiple-choice" && (
         <Box>
           <Typography
@@ -302,7 +279,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
             const isWrong = isOptionWrong(displayIndex);
             const isCorrect = isOptionCorrect(displayIndex);
 
-            // Determine border and background colors
             let borderColor = "divider";
             let backgroundColor = "background.paper";
             let textColor = "text.primary";
@@ -375,7 +351,6 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
         </Box>
       )}
 
-      {/* Check Answer Button */}
       <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
         <Button
           variant="contained"
@@ -383,7 +358,7 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
           onClick={handleCheckQuizAnswer}
           color={isQuizCompleted ? "success" : "primary"}
           disabled={
-            isQuizCompleted || // Disable if already completed
+            isQuizCompleted ||
             (content.type === "single-choice"
               ? typeof userAnswer !== "number"
               : content.type === "multiple-choice" &&
@@ -410,26 +385,12 @@ export const QuizSlide: React.FC<SlideComponentProps> = ({
         </Button>
       </Stack>
 
-      {/* Quiz Type Indicator */}
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
         {content.type === "single-choice"
           ? "答えを1つ選ぶ問題です"
           : "当てはまるものをすべて選ぶ問題です"}
       </Typography>
 
-      {/* Navigation hint for incomplete quiz */}
-      {/* {!isQuizCompleted && validation?.type === 'warning' && (
-        <Alert
-          severity="warning"
-          sx={{
-            mt: 2,
-            borderRadius: 2,
-          }}
-          icon={<QuizIcon />}
-        >
-          このクイズに正解すると次のスライドへ進めます。
-        </Alert>
-      )} */}
     </Box>
   );
 };

@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/subscription/CheckUserSubscriptionUseCase.ts
 import { ISubscriptionRepository } from '../../../domain/repositories/ISubscriptionRepository';
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 
@@ -12,7 +11,6 @@ export interface SubscriptionStatusResponse {
     status: string | null;
     currentPlan: string | null;
     isTrialing: boolean;
-    // New free trial fields (no credit card)
     isInFreeTrial: boolean;
     freeTrialExpired: boolean;
     freeTrialEndDate: Date | null;
@@ -31,10 +29,6 @@ export class CheckUserSubscriptionUseCase {
         private userRepository: IUserRepository
     ) { }
 
-    /**
-     * True when the user may access all lessons and community write features:
-     * ADMIN, or an active/trialing subscription (see hasAccessToCourses).
-     */
     async hasActiveAccess(userId: string): Promise<boolean> {
         try {
             const status = await this.execute({ userId });
@@ -53,18 +47,16 @@ export class CheckUserSubscriptionUseCase {
         const subscription = await this.subscriptionRepository.findByUserId(dto.userId);
         const activeSubscription = await this.subscriptionRepository.findActiveByUserId(dto.userId);
 
-        // Check free trial status (no credit card required trial)
         const now = new Date();
         const isInFreeTrial = user.trialStartDate !== null &&
             user.trialEndDate !== null &&
             now < user.trialEndDate &&
-            !subscription; // Not in free trial if they have a subscription
+            !subscription;
 
         const freeTrialExpired = user.trialEndDate !== null &&
             now >= user.trialEndDate &&
-            !subscription; // Only expired if no subscription exists
+            !subscription;
 
-        // Admin always has access
         if (user.role === 'ADMIN') {
             return {
                 hasSubscription: true,
@@ -80,10 +72,8 @@ export class CheckUserSubscriptionUseCase {
             };
         }
 
-        // Determine access based on subscription OR free trial
         const hasSubscription = subscription !== null;
 
-        // Check if subscription trial/period has expired based on currentPeriodEnd
         let actualStatus = subscription ? subscription.status : (isInFreeTrial ? 'free_trial' : null);
         let isSubscriptionValid = false;
 
@@ -91,9 +81,8 @@ export class CheckUserSubscriptionUseCase {
             const subscriptionEndDate = new Date(subscription.currentPeriodEnd);
             const hasExpired = now >= subscriptionEndDate;
 
-            // If currentPeriodEnd has passed, treat as expired regardless of database status
             if (hasExpired && (subscription.status === 'trialing' || subscription.status === 'active')) {
-                actualStatus = 'expired'; // Override status
+                actualStatus = 'expired';
                 isSubscriptionValid = false;
             } else {
                 isSubscriptionValid = ['active', 'trialing'].includes(subscription.status);
@@ -102,7 +91,6 @@ export class CheckUserSubscriptionUseCase {
 
         const hasAccessToCourses = Boolean((subscription && isSubscriptionValid) || isInFreeTrial);
         const currentPlan = subscription ? subscription.subscriptionPlan : null;
-        // isTrialing is true for subscription-based trial OR free trial (no credit card)
         const isTrialing = (subscription?.status === 'trialing' && isSubscriptionValid) || isInFreeTrial;
 
         return {
@@ -119,7 +107,7 @@ export class CheckUserSubscriptionUseCase {
                 ? {
                     id: subscription.id,
                     plan: subscription.subscriptionPlan,
-                    status: actualStatus || 'inactive', // Ensure non-null status
+                    status: actualStatus || 'inactive',
                     currentPeriodEnd: subscription.currentPeriodEnd,
                 }
                 : null,

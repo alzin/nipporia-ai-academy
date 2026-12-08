@@ -1,4 +1,3 @@
-// frontend/src/services/paymentService.ts
 import api from './api';
 import { MembershipPlanId } from '../utils/plans';
 

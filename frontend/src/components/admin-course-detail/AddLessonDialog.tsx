@@ -58,13 +58,6 @@ export const AddLessonDialog: React.FC<IAddLessonDialogProps> = ({
 
   const lessonType = watch("lessonType");
 
-  /**
-   * IMPORTANT: We intentionally DO NOT push RHF values back into parent on every change.
-   * The previous two-way sync caused recursive updates and "Maximum update depth exceeded".
-   * Parent -> Form sync happens when the dialog opens.
-   */
-
-  // Reset form with normalized defaults when dialog opens
   useEffect(() => {
     if (lessonDialog) {
       const normalized: LessonFormState = {
@@ -111,7 +104,6 @@ export const AddLessonDialog: React.FC<IAddLessonDialogProps> = ({
         isValid = false;
       }
     } else {
-      // Logic for VIDEO and PDF URL validation
       const url = data.contentUrl?.trim() || "";
       
       if (!url) {
@@ -124,9 +116,7 @@ export const AddLessonDialog: React.FC<IAddLessonDialogProps> = ({
       } else {
         const lowerUrl = url.toLowerCase();
         
-        // Strict Validation Check
         if (data.lessonType === "VIDEO") {
-          // Checks for .mp4, .webm, .ogg, .mov, .m4v and allows query params (e.g. ?signature=...)
           const isVideo = /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(lowerUrl);
           if (!isVideo) {
             setError("contentUrl", {
@@ -135,7 +125,6 @@ export const AddLessonDialog: React.FC<IAddLessonDialogProps> = ({
             isValid = false;
           }
         } else if (data.lessonType === "PDF") {
-          // Checks for .pdf extension and allows query params
           const isPdf = /\.pdf(\?.*)?$/i.test(lowerUrl);
           if (!isPdf) {
             setError("contentUrl", {
@@ -176,7 +165,6 @@ export const AddLessonDialog: React.FC<IAddLessonDialogProps> = ({
         );
       }
 
-      // Optionally push final submitted values to parent once (non-reactive)
       setLessonForm((prev) => ({ ...prev, ...data }));
 
       handleCloseDialog();

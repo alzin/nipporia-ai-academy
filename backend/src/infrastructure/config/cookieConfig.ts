@@ -9,14 +9,12 @@ export interface CookieConfig {
 export const getAccessTokenCookieConfig = (): CookieConfig => ({
     httpOnly: true,
     secure: ENV_CONFIG.NODE_ENV === 'production',
-    // The site and the API share one origin in production, so 'lax' is enough.
     sameSite: 'lax'
 });
 
 export const getRefreshTokenCookieConfig = (): CookieConfig => ({
     httpOnly: true,
     secure: ENV_CONFIG.NODE_ENV === 'production',
-    // The site and the API share one origin in production, so 'lax' is enough.
     sameSite: 'lax'
 });
 

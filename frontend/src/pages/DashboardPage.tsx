@@ -22,7 +22,6 @@ const GRID_SIZES = {
   SIDEBAR: { xs: 12, md: 4 },
 } as const;
 
-/** Guests: welcome text and the course list, no progress. */
 const GuestDashboard: React.FC = () => {
   const navigate = useNavigate();
   const theme = useTheme();
@@ -83,8 +82,6 @@ export const DashboardPage: React.FC = () => {
     return <GuestDashboard />;
   }
 
-  // Placeholders only the first time. When there is data already (coming back to Home, or the
-  // refresh button) it stays on screen while the new data loads, so nothing blinks.
   const showSkeletons = loading && !dashboardData;
 
   if (error && !dashboardData) {
@@ -106,14 +103,12 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 2, sm: 3, md: 4 } }}>
-      {/* Welcome Section */}
       <WelcomeSection
         userName={dashboardData?.user?.name || authUser?.name || undefined}
         userEmail={dashboardData?.user?.email || authUser?.email}
         onRefresh={handleRefresh}
       />
 
-      {/* Stats Grid */}
       <StatsGrid
         stats={{
           totalLessonsCompleted:
@@ -126,7 +121,6 @@ export const DashboardPage: React.FC = () => {
         onNavigate={navigate}
       />
 
-      {/* Main Content Grid */}
       <Grid container spacing={3}>
         <Grid size={GRID_SIZES.MAIN_CONTENT}>
           <ProgressSection

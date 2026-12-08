@@ -57,7 +57,6 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
 
   return (
     <Box sx={{ flexGrow: 1, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-      {/* Header with collapse toggle */}
       <Box
         sx={{
           p: sidebarCollapsed ? 1 : 2,
@@ -75,7 +74,6 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
           setDrawerOpen={setDrawerOpen}
         />
 
-        {/* Course cover (only when the course has one) */}
         {!sidebarCollapsed && selectedCourse && (
           <CourseCover
             src={selectedCourse.coverImageUrl}
@@ -85,7 +83,6 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
           />
         )}
 
-        {/* Collapsed Progress Indicator */}
         {sidebarCollapsed &&
           selectedCourse &&
           isEnrolled(selectedCourse.id) &&
@@ -98,7 +95,6 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
             />
           )}
 
-        {/* Expanded Course Progress */}
         {selectedCourse &&
           isEnrolled(selectedCourse.id) &&
           currentProgress &&
@@ -112,7 +108,6 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
           )}
       </Box>
 
-      {/* Lessons List */}
       <Box
         ref={lessonsContainerRef}
         sx={{ flexGrow: 1, overflowY: "auto", p: sidebarCollapsed ? 0.5 : 2 }}

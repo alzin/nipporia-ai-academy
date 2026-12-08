@@ -16,7 +16,6 @@ export class GetRepliesUseCase {
 
         const replies = await this.commentRepository.findReplies(commentId);
 
-        // Enrich replies with author information
         const enrichedReplies = await Promise.all(
             replies.map(async (reply) => {
                 const user = await this.userRepository.findById(reply.userId);

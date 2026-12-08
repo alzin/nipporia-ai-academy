@@ -1,18 +1,12 @@
 import { Box, SxProps, Theme } from "@mui/material";
 
 interface IPhotoBandProps {
-  /** Photo under /public/images (decorative, so it has no alt text). */
   src: string;
-  /** Which part of the photo stays in view, e.g. "70% 30%". */
   position?: string;
   sx?: SxProps<Theme>;
   children?: React.ReactNode;
 }
 
-/**
- * A navy band with a photo behind it, as on the landing page. The navy
- * gradient is darkest on the left so white text and cards stay readable.
- */
 export const PhotoBand = ({ src, position = "center", sx, children }: IPhotoBandProps) => (
   <Box
     sx={{

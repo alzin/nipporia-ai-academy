@@ -1,4 +1,3 @@
-// frontend/src/components/video/TourVideoModal.tsx
 import React, { useState, useEffect } from 'react';
 import {
   Dialog,
@@ -29,7 +28,6 @@ interface TourVideoModalProps {
   isFirstTimeUser?: boolean;
 }
 
-// YouTube Player Component
 const YouTubePlayer: React.FC<{
   videoId: string;
   width?: string | number;
@@ -73,7 +71,6 @@ const YouTubePlayer: React.FC<{
   );
 };
 
-// S3 Video Player Component
 const S3VideoPlayer: React.FC<{ videoUrl: string }> = ({ videoUrl }) => {
   return (
     <Box
@@ -108,9 +105,8 @@ export const TourVideoModal: React.FC<TourVideoModalProps> = ({
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch<AppDispatch>();
 
-  // Mark as viewed when closing (stops future auto-shows)
   const handleClose = () => {
-    dispatch(markTourVideoViewed()); // Sets hasSeedTourVideo = true
+    dispatch(markTourVideoViewed());
     onClose();
   };
 
@@ -175,10 +171,8 @@ export const TourVideoModal: React.FC<TourVideoModalProps> = ({
 
       <DialogContent sx={{ pb: 2 }} >
         <Stack spacing={3}>
-          {/* Video Player */}
           {getVideoPlayer()}
 
-          {/* Video Info */}
           <Box>
             {isFirstTimeUser && (
               <Typography
@@ -201,12 +195,6 @@ export const TourVideoModal: React.FC<TourVideoModalProps> = ({
               {video.description}
             </Typography>
 
-            {/* Duration */}
-            {/* {video.duration && (
-              <Typography variant="caption" color="text.secondary">
-                再生時間 {Math.floor(video.duration / 60)}:{(video.duration % 60).toString().padStart(2, '0')}
-              </Typography>
-            )} */}
           </Box>
         </Stack>
       </DialogContent>

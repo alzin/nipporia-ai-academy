@@ -5,25 +5,15 @@ import api from "../../services/api";
 import { isYouTubeUrl, toYouTubeEmbedUrl } from "../../utils/youtub";
 
 type Props =
-  /** A lesson video stored on our servers: played as an encrypted HLS stream. */
   | { lessonId: string; url?: undefined }
-  /** Any other video (YouTube, external link). */
   | { url: string; lessonId?: undefined };
 
 const MAX_RELOADS = 3;
 
-/**
- * Lesson videos are never given to the browser as a file link. The player asks
- * the API for a 2-minute stream link, and the API only answers viewers who may
- * watch the lesson. The stream is split into AES-encrypted pieces whose key is
- * also only handed out through a 2-minute link, so a copied URL stops working
- * almost immediately and the pieces on their own cannot be played.
- */
 export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Casual-download deterrents (right click, drag, save shortcut).
   useEffect(() => {
     if (url && isYouTubeUrl(url)) return;
     const video = videoRef.current;
@@ -43,7 +33,6 @@ export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
     };
   }, [url, lessonId]);
 
-  // Protected stream.
   useEffect(() => {
     if (!lessonId) return;
     const video = videoRef.current;
@@ -65,7 +54,6 @@ export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
         hls = new Hls({ enableWorker: true });
         hls.on(Hls.Events.ERROR, (_event, info) => {
           if (!info.fatal) return;
-          // Links are short-lived on purpose. After a long pause, fetch fresh ones and continue.
           if (info.type === Hls.ErrorTypes.NETWORK_ERROR && reloads < MAX_RELOADS) {
             reloads += 1;
             const at = video.currentTime;
@@ -85,7 +73,6 @@ export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
         hls.loadSource(data.url);
         hls.attachMedia(video);
       } else if (data.type === "hls" && video.canPlayType("application/vnd.apple.mpegurl")) {
-        // Older iPhones: Safari plays HLS itself.
         video.src = data.url;
       } else if (data.type === "mp4") {
         video.src = data.url;

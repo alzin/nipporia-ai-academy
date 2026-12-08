@@ -1,4 +1,3 @@
-// frontend/src/pages/admin/CommunityModeration.tsx - Updated with Feedback tab
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -141,7 +140,6 @@ export const CommunityModeration: React.FC = () => {
     severity: 'success' as 'success' | 'error' | 'warning' | 'info'
   });
 
-  // Pagination states
   const [announcementsPagination, setAnnouncementsPagination] = useState<PaginationData>({
     currentPage: 1,
     totalPages: 1,
@@ -174,7 +172,6 @@ export const CommunityModeration: React.FC = () => {
     fetchData();
   }, [tabValue]);
 
-  // Reset pagination when tab changes
   useEffect(() => {
     if (tabValue === 0) {
       setAnnouncementsPagination(prev => ({ ...prev, currentPage: 1 }));
@@ -187,7 +184,6 @@ export const CommunityModeration: React.FC = () => {
     }
   }, [tabValue]);
 
-  // Fetch data when pagination changes
   useEffect(() => {
     if (tabValue === 0) {
       fetchAnnouncements(announcementsPagination.currentPage);
@@ -359,7 +355,6 @@ export const CommunityModeration: React.FC = () => {
             }
             successMessage = `${TYPE_LABELS[itemType]}を削除しました`;
             
-            // Refresh current page data
             if (tabValue === 0) {
               fetchAnnouncements(announcementsPagination.currentPage);
             } else if (tabValue === 1) {
@@ -405,7 +400,6 @@ export const CommunityModeration: React.FC = () => {
             await api.post(endpoint);
             successMessage = '通報を解除しました';
             
-            // Refresh current page data
             if (tabValue === 0) {
               fetchAnnouncements(announcementsPagination.currentPage);
             } else if (tabValue === 1) {
@@ -445,7 +439,6 @@ export const CommunityModeration: React.FC = () => {
             await api.put(`/admin/users/${userId}/status`, { isActive: false });
             successMessage = 'アカウントを停止しました';
             
-            // Refresh current page data
             if (tabValue === 0) {
               fetchAnnouncements(announcementsPagination.currentPage);
             } else if (tabValue === 1) {
@@ -522,7 +515,6 @@ export const CommunityModeration: React.FC = () => {
         feedback.author?.name.toLowerCase().includes(searchQuery.toLowerCase())
       );
     } else {
-      // Flagged content - combine all three
       const filteredPosts = posts.filter(post =>
         post.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.author?.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -545,7 +537,6 @@ export const CommunityModeration: React.FC = () => {
   const ItemCard = ({ item, itemType }: { item: any; itemType?: 'post' | 'announcement' | 'feedback' }) => {
     const [itemAnchorEl, setItemAnchorEl] = useState<null | HTMLElement>(null);
     
-    // Determine item type based on tab or explicit prop
     const type = itemType || (tabValue === 0 ? 'announcement' : tabValue === 1 ? 'post' : tabValue === 2 ? 'feedback' : item.itemType);
     
     return (
@@ -687,7 +678,6 @@ export const CommunityModeration: React.FC = () => {
             {item.content}
           </Typography>
 
-          {/* Media display for posts and feedback */}
           {(type === 'post' || type === 'feedback') && item.mediaUrls && item.mediaUrls.length > 0 && (
             <Box sx={{ mt: 2 }}>
               <Stack direction="row" spacing={1} flexWrap="wrap">
@@ -729,7 +719,6 @@ export const CommunityModeration: React.FC = () => {
             </Box>
           )}
 
-          {/* Likes and Comments Display */}
           <Box sx={{ mt: 2, pt: 1.5, borderTop: '1px solid', borderColor: 'divider' }}>
             <Stack direction="row" spacing={3} sx={{ color: 'text.secondary', alignItems: 'center' }}>
               <Stack direction="row" spacing={0.5} alignItems="center">
@@ -829,7 +818,6 @@ export const CommunityModeration: React.FC = () => {
                   />
                 ))}
 
-                {/* Pagination */}
                 {currentPagination.totalPages > 1 && (
                   <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
                     <Pagination
@@ -850,7 +838,6 @@ export const CommunityModeration: React.FC = () => {
                   </Box>
                 )}
 
-                {/* Pagination Info */}
                 {currentPagination.total > 0 && (
                   <Box sx={{ mt: 2, textAlign: 'center' }}>
                     <Typography variant="body2" color="text.secondary">
@@ -865,7 +852,6 @@ export const CommunityModeration: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Announcement Dialog */}
       <Dialog
         open={announcementDialog}
         onClose={() => setAnnouncementDialog(false)}
@@ -896,7 +882,6 @@ export const CommunityModeration: React.FC = () => {
         </DialogActions>
       </Dialog>
 
-      {/* Snackbar for notifications */}
       <Snackbar
         open={snackbar.open}
         autoHideDuration={6000}

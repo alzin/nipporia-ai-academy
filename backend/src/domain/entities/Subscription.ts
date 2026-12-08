@@ -1,13 +1,12 @@
-// backend/src/domain/entities/Subscription.ts
 export type SubscriptionPlan = 'monthly' | 'yearly' | 'one-time' | 'standard' | 'premium';
 export type SubscriptionStatus = 'active' | 'canceled' | 'past_due' | 'unpaid' | 'trialing';
 
 export interface ISubscription {
     id: string;
     userId: string;
-    email: string; // NEW FIELD
+    email: string;
     stripeCustomerId: string;
-    stripeSubscriptionId?: string; // Optional for one-time payments
+    stripeSubscriptionId?: string;
     stripePaymentIntentId?: string;
     subscriptionPlan: SubscriptionPlan;
     status: SubscriptionStatus;
@@ -21,7 +20,7 @@ export class Subscription implements ISubscription {
     constructor(
         public id: string,
         public userId: string,
-        public email: string, // NEW FIELD
+        public email: string,
         public stripeCustomerId: string,
         public stripeSubscriptionId: string | undefined,
         public stripePaymentIntentId: string | undefined,

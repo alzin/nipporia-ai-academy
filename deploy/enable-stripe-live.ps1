@@ -1,9 +1,3 @@
-# Turns on live payments for academy.nipporia.com. Run once, from this repo, in PowerShell:
-#   1. Copy the live secret key (sk_live_...) from Stripe > Developers > API keys.
-#   2. powershell -ExecutionPolicy Bypass -File deploy\enable-stripe-live.ps1
-# The key goes from your clipboard straight into Secret Manager; it is never printed.
-# Then it creates the live prices, the customer portal and the webhook (setupStripeLive.ts),
-# stores the webhook signing secret, and updates the Cloud Run service.
 $ErrorActionPreference = 'Stop'
 $Project = 'nipporia-lp-493210'
 $Region = 'asia-northeast1'

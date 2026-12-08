@@ -40,7 +40,6 @@ export class GetUsersUseCase {
             const profile = profiles.find(p => p.userId === user.id);
             const subscription = subscriptions.find(s => s.userId === user.id);
             const isTrial = user.trialEndDate && new Date(user.trialEndDate) > new Date();
-            // Never expose password hashes or verification codes
             const { password: _password, verificationCode: _code, ...safeUser } = user;
             return {
                 ...safeUser,

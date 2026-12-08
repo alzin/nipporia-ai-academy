@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/EnrollmentRepository.ts
 import { Repository } from 'typeorm';
 import { AppDataSource } from '../config/database.config';
 import { EnrollmentEntity } from '../entities/Enrollment.entity';

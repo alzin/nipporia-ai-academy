@@ -1,4 +1,3 @@
-// src/infrastructure/web/swagger/swagger.setup.ts
 import { Application } from 'express';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
@@ -9,23 +8,18 @@ import { SwaggerSpecification, SwaggerYamlContent } from './swagger.types';
 import { ENV_CONFIG } from '../../config/env.config';
 
 export function setupSwagger(app: Application): void {
-  // Cast swaggerSpec to the proper type
   const spec = swaggerSpec as SwaggerSpecification;
 
-  // Load all YAML files from definitions directory
   const definitionsPath = path.join(__dirname, 'definitions');
 
-  // Check if definitions directory exists
   if (fs.existsSync(definitionsPath)) {
     const yamlFiles = fs.readdirSync(definitionsPath).filter(file => file.endsWith('.yml'));
 
-    // Merge all YAML definitions into the main spec
     yamlFiles.forEach(file => {
       try {
         const filePath = path.join(definitionsPath, file);
         const yamlContent = YAML.load(filePath) as SwaggerYamlContent;
 
-        // Merge components
         if (yamlContent.components) {
           spec.components = {
             ...spec.components,
@@ -41,7 +35,6 @@ export function setupSwagger(app: Application): void {
           };
         }
 
-        // Merge paths
         if (yamlContent.paths) {
           spec.paths = {
             ...spec.paths,
@@ -49,7 +42,6 @@ export function setupSwagger(app: Application): void {
           };
         }
 
-        // Merge tags
         if (yamlContent.tags) {
           spec.tags = [
             ...(spec.tags || []),
@@ -64,7 +56,6 @@ export function setupSwagger(app: Application): void {
     console.warn('Swagger definitions directory not found:', definitionsPath);
   }
 
-  // Custom CSS for Swagger UI
   const customCss = `
     .swagger-ui .topbar { 
       display: none; 
@@ -94,7 +85,6 @@ export function setupSwagger(app: Application): void {
     }
   `;
 
-  // Swagger UI options
   const swaggerOptions = {
     customCss,
     customSiteTitle: 'Nipporia AI Academy API Documentation',
@@ -113,13 +103,11 @@ export function setupSwagger(app: Application): void {
     }
   };
 
-  // Serve Swagger JSON spec at /api-spec
   app.get('/api-spec', (req, res) => {
     res.setHeader('Content-Type', 'application/json');
     res.send(spec);
   });
 
-  // Serve Swagger UI at /docs
   app.use('/docs', swaggerUi.serve, swaggerUi.setup(spec, swaggerOptions));
 
   console.log('Swagger documentation available at /docs');

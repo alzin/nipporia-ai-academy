@@ -1,4 +1,3 @@
-// frontend/src/services/communityService.ts
 import api from './api';
 
 export interface Post {
@@ -55,7 +54,6 @@ export interface MediaUploadOptions {
 }
 
 export const communityService = {
-  // Media upload/delete
   async uploadMedia(
     files: File[],
     options?: MediaUploadOptions,
@@ -66,7 +64,7 @@ export const communityService = {
 
     const formData = new FormData();
     files.forEach((file, index) => {
-      formData.append('media', file, file.name); // Explicitly pass filename
+      formData.append('media', file, file.name);
     });
 
     if (options?.targetFolder) {
@@ -80,7 +78,6 @@ export const communityService = {
 
     const response = await api.post('/community/upload-media', formData, {
       headers: {
-        // Explicitly remove Content-Type to let axios set it
         'Content-Type': undefined,
       },
     });
@@ -94,7 +91,6 @@ export const communityService = {
     return response.data;
   },
 
-  // Post operations
   async getPosts(page: number = 1, limit: number = 20): Promise<PostsPaginatedResponse> {
     const response = await api.get('/community/posts', {
       params: { page, limit },
@@ -122,7 +118,6 @@ export const communityService = {
     return response.data;
   },
 
-  // Validation helpers
   validateMediaFile(file: File): { valid: boolean; error?: string } {
     const allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     const allowedVideoTypes = ['video/mp4', 'video/mpeg', 'video/quicktime', 'video/webm'];
@@ -135,8 +130,8 @@ export const communityService = {
       };
     }
 
-    const maxImageSize = 10 * 1024 * 1024; // 10MB
-    const maxVideoSize = 100 * 1024 * 1024; // 100MB
+    const maxImageSize = 10 * 1024 * 1024;
+    const maxVideoSize = 100 * 1024 * 1024;
     const maxSize = file.type.startsWith('image/') ? maxImageSize : maxVideoSize;
 
     if (file.size > maxSize) {

@@ -41,7 +41,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
     const { content } = slide;
     const [isPlaying, setIsPlaying] = useState(false);
 
-    // Get video settings or set defaults - memoized to avoid recreating on every render
     const videoSettings = useMemo(
       () => content.content?.settings || {},
       [content.content?.settings]
@@ -74,7 +73,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
 
     return (
       <Stack spacing={3}>
-        {/* Basic Video Info */}
         <TextField
           fullWidth
           label="タイトル"
@@ -92,7 +90,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
           placeholder="任意"
         />
 
-        {/* Video URL Input */}
         <Stack direction="row" spacing={2} alignItems="center">
           <TextField
             fullWidth
@@ -128,7 +125,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
           </Tooltip>
         </Stack>
 
-        {/* Video Type Info */}
         {content.content?.url && (
           <Box sx={{ mb: 2 }}>
             <Stack direction="row" spacing={1} alignItems="center">
@@ -141,7 +137,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
           </Box>
         )}
 
-        {/* Video Settings */}
         <Card variant="outlined">
           <CardContent>
             <Typography variant="h6" gutterBottom>
@@ -240,7 +235,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
           </CardContent>
         </Card>
 
-        {/* Video Description/Transcript */}
         <TextField
           fullWidth
           multiline
@@ -256,7 +250,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
           helperText="検索エンジンと、音声を聞けない人のために使います"
         />
 
-        {/* Video Preview */}
         {content.content?.url && (
           <Card sx={{ mt: 2 }}>
             <CardContent>
@@ -303,7 +296,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
                 onClick={() => setIsPlaying(!isPlaying)}
               >
                 {videoType === "youtube" || videoType === "vimeo" ? (
-                  // For YouTube/Vimeo, show embedded preview
                   <Stack alignItems="center" spacing={2}>
                     <VideoLibrary
                       sx={{ fontSize: 48, color: "primary.main" }}
@@ -326,7 +318,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
                     </Typography>
                   </Stack>
                 ) : (
-                  // For direct videos, show video player simulation
                   <Stack alignItems="center" spacing={2}>
                     <Box
                       sx={{
@@ -361,7 +352,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
                   </Stack>
                 )}
 
-                {/* Video Controls Overlay */}
                 <Box
                   sx={{
                     position: "absolute",
@@ -397,7 +387,6 @@ export const VideoSlideEditor: React.FC<VideoSlideEditorProps> = memo(
                 </Box>
               </Box>
 
-              {/* Video Settings Summary */}
               <Box sx={{ mt: 2, p: 2, bgcolor: "action.hover", borderRadius: 1 }}>
                 <Typography variant="caption" color="text.secondary">
                   設定：

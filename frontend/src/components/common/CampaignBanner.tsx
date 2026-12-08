@@ -1,8 +1,3 @@
-// frontend/src/components/common/CampaignBanner.tsx
-// The Christmas campaign, shown to visitors who are not members yet: a red strip under the
-// navbar ("strip") and a larger box on the plan page ("card"). Both count down to the end and
-// disappear by themselves after CAMPAIGN.endsAt. Snow and the gift wiggle are skipped when the
-// visitor's system asks for reduced motion.
 import React, { useEffect, useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { Box, Typography } from "@mui/material";
@@ -12,7 +7,6 @@ import { colors } from "../../theme/theme";
 
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** 「21日 05:12:33」, or 「本日まで 05:12:33」 on the last day; null once it has ended. */
 export const useCampaignCountdown = (): string | null => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -127,7 +121,6 @@ const Countdown: React.FC<{ value: string }> = ({ value }) => (
 
 interface Props {
   variant: "strip" | "card";
-  /** Where the strip leads (the plan page for members-to-be, sign-up for guests). */
   to?: string;
 }
 

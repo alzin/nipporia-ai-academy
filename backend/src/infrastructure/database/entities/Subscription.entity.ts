@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/entities/Subscription.entity.ts
 import {
     Entity,
     PrimaryColumn,
@@ -15,12 +14,12 @@ import { SubscriptionPlan, SubscriptionStatus } from '../../../domain/entities/S
 
 @Entity('subscriptions')
 @Index(['userId', 'status'])
-@Unique(['userId']) // MAKE userId UNIQUE for one-to-one relationship
+@Unique(['userId'])
 export class SubscriptionEntity {
     @PrimaryColumn()
     id!: string;
 
-    @Column({ unique: true }) // UNIQUE constraint
+    @Column({ unique: true })
     userId!: string;
 
     @OneToOne(() => UserEntity, {
@@ -30,7 +29,7 @@ export class SubscriptionEntity {
     @JoinColumn({ name: 'userId' })
     user!: UserEntity;
 
-    @Column() // NEW FIELD
+    @Column()
     email!: string;
 
     @Column()

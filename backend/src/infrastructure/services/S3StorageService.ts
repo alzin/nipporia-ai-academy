@@ -5,7 +5,6 @@ import { v4 as uuidv4 } from 'uuid';
 import { ENV_CONFIG } from '../config/env.config';
 import { MediaAccessError } from '../../domain/errors/MediaAccessError';
 
-/** Who may delete what: a member only their own community/<ownerId>/ folder, an admin any key. */
 export type MediaDeleteScope = { ownerId: string } | { anyKey: true };
 
 export class S3StorageService {
@@ -39,43 +38,37 @@ export class S3StorageService {
     private sanitizeFilename(originalName: string): string {
 
         try {
-            // First try to decode if it's URL encoded
             let decoded = originalName;
             try {
                 decoded = decodeURIComponent(originalName);
             } catch (e) {
-                // If decoding fails, use original
                 decoded = originalName;
             }
 
-            // Convert from buffer encoding issues (Arabic text)
             let sanitized = decoded;
 
-            // If we have encoding issues, create a safe filename
             if (sanitized.includes('Ø') || sanitized.includes('\\x')) {
                 const ext = path.extname(originalName).toLowerCase();
                 const timestamp = Date.now();
                 const uuid = uuidv4().substring(0, 8);
                 sanitized = `media_${timestamp}_${uuid}${ext || '.mp4'}`;
             } else {
-                // Normal sanitization for regular filenames
                 sanitized = sanitized
-                    .normalize('NFD') // Decompose accented characters
-                    .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
-                    .replace(/[^\w\s.-]/g, '') // Remove special characters
-                    .replace(/\s+/g, '_') // Replace spaces with underscores
-                    .replace(/_{2,}/g, '_') // Replace multiple underscores with single
-                    .toLowerCase() // Convert to lowercase
-                    .substring(0, 100); // Limit length
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/[^\w\s.-]/g, '')
+                    .replace(/\s+/g, '_')
+                    .replace(/_{2,}/g, '_')
+                    .toLowerCase()
+                    .substring(0, 100);
             }
 
-            // Ensure we have a valid extension
             if (!path.extname(sanitized)) {
                 const originalExt = path.extname(originalName);
                 if (originalExt) {
                     sanitized += originalExt.toLowerCase();
                 } else {
-                    sanitized += '.bin'; // Default extension
+                    sanitized += '.bin';
                 }
             }
 
@@ -83,15 +76,11 @@ export class S3StorageService {
 
         } catch (error) {
             console.error('Error sanitizing filename:', error);
-            // Fallback to timestamp-based name
             const ext = path.extname(originalName).toLowerCase() || '.bin';
             return `media_${Date.now()}_${uuidv4().substring(0, 8)}${ext}`;
         }
     }
 
-    /**
-     * Generate unique filename for S3
-     */
     private generateUniqueFilename(originalName: string, userId: string): string {
         const sanitizedName = this.sanitizeFilename(originalName);
         const ext = path.extname(sanitizedName);
@@ -102,9 +91,6 @@ export class S3StorageService {
         return `${nameWithoutExt}_${timestamp}_${uuid}${ext}`;
     }
 
-    /**
-     * Preserve user folder naming (including spaces/unicode) while blocking path traversal.
-     */
     private sanitizeFolderPath(folderPath?: string): string {
         if (!folderPath) {
             return '';
@@ -120,9 +106,6 @@ export class S3StorageService {
         return safePath;
     }
 
-    /**
-     * Preserve user filename (including spaces/unicode) and keep stable keys without random suffixes.
-     */
     private buildCustomFilename(baseName: string, originalName: string): string {
         const originalExt = path.extname(originalName).toLowerCase() || '.bin';
         const cleanedBase = baseName
@@ -144,9 +127,6 @@ export class S3StorageService {
         return `${cleanedBase}${originalExt}`;
     }
 
-    /**
-     * Validate community media file
-     */
     static validateCommunityMediaFile(file: Express.Multer.File): void {
         const allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
         const allowedVideoTypes = ['video/mp4', 'video/mpeg', 'video/quicktime', 'video/webm', 'video/x-msvideo'];
@@ -157,9 +137,9 @@ export class S3StorageService {
             throw new Error(`Invalid file type: ${file.mimetype}. Allowed types: ${allowedTypes.join(', ')}`);
         }
 
-        const maxImageSize = 10 * 1024 * 1024; // 10MB
-        const maxVideoSize = 100 * 1024 * 1024; // 100MB
-        const maxAudioSize = 20 * 1024 * 1024; // 20MB
+        const maxImageSize = 10 * 1024 * 1024;
+        const maxVideoSize = 100 * 1024 * 1024;
+        const maxAudioSize = 20 * 1024 * 1024;
         const maxSize = file.mimetype.startsWith('image/')
             ? maxImageSize
             : file.mimetype.startsWith('audio/')
@@ -176,9 +156,6 @@ export class S3StorageService {
         }
     }
 
-    /**
-     * Upload single community media file
-     */
     async uploadCommunityMedia(
         userId: string,
         fileData: { buffer: Buffer; filename: string; mimeType: string },
@@ -187,7 +164,6 @@ export class S3StorageService {
     ): Promise<{ url: string; size: number; mimeType: string }> {
         try {
 
-            // Validate inputs
             if (!userId) {
                 throw new Error('User ID is required');
             }
@@ -200,28 +176,23 @@ export class S3StorageService {
                 throw new Error('Filename is required');
             }
 
-            // Generate safe filename
             const safeFilename = customFileName
                 ? this.buildCustomFilename(customFileName, fileData.filename)
                 : this.generateUniqueFilename(fileData.filename, userId);
 
             const safeFolderPath = this.sanitizeFolderPath(targetFolder);
 
-            // For explicit folder uploads (lesson audio), use exact folder path without community/userId prefixes.
             const key = safeFolderPath
                 ? `${safeFolderPath}/${safeFilename}`
                 : `community/${userId}/${safeFilename}`;
 
-            // Prepare upload parameters
             const uploadParams: AWS.S3.PutObjectRequest = {
                 Bucket: this.bucketName,
                 Key: key,
                 Body: fileData.buffer,
                 ContentType: fileData.mimeType,
-                // ASCII fallback plus RFC 5987 UTF-8 name, so Japanese file names don't break the header.
                 ContentDisposition: `inline; filename="${safeFilename.replace(/[^\x20-\x7e]/g, '_').replace(/"/g, '')}"; filename*=UTF-8''${encodeURIComponent(safeFilename)}`,
-                CacheControl: 'public, max-age=31536000', // 1 year cache
-                // ACL: 'public-read', // Make file publicly accessible
+                CacheControl: 'public, max-age=31536000',
                 Metadata: {
                     'uploaded-by': userId,
                     'original-filename': this.sanitizeFilename(fileData.filename),
@@ -230,7 +201,6 @@ export class S3StorageService {
                 }
             };
 
-            // Perform S3 upload
             const result = await this.s3.upload(uploadParams).promise();
 
             return {
@@ -241,7 +211,6 @@ export class S3StorageService {
 
         } catch (error: any) {
 
-            // Provide specific error messages based on error codes
             let errorMessage = `Failed to upload to S3: ${error.message}`;
 
             switch (error.code) {
@@ -268,9 +237,6 @@ export class S3StorageService {
         }
     }
 
-    /**
-     * Upload multiple community media files
-     */
     async uploadMultipleCommunityMedia(
         userId: string,
         filesData: Array<{ buffer: Buffer; filename: string; mimeType: string }>,
@@ -279,7 +245,6 @@ export class S3StorageService {
     ): Promise<Array<{ url: string; size: number; mimeType: string }>> {
         try {
 
-            // Validate input
             if (!filesData || filesData.length === 0) {
                 throw new Error('No files provided for upload');
             }
@@ -303,10 +268,6 @@ export class S3StorageService {
         }
     }
 
-    /**
-     * Return the object key for a URL that points at our bucket
-     * (virtual-hosted or path-style), or null for anything else.
-     */
     static keyFromBucketUrl(mediaUrl: unknown): string | null {
         if (typeof mediaUrl !== 'string') {
             return null;
@@ -334,7 +295,6 @@ export class S3StorageService {
 
         let encodedKey = url.pathname.substring(1);
         if (bucketHosts.includes(host)) {
-            // key is the whole path
         } else if (pathStyleHosts.includes(host) && encodedKey.startsWith(`${bucket}/`)) {
             encodedKey = encodedKey.substring(bucket.length + 1);
         } else {
@@ -351,9 +311,6 @@ export class S3StorageService {
         return key || null;
     }
 
-    /**
-     * True when the key is inside the member's own upload folder: community/<userId>/...
-     */
     static isUserMediaKey(key: string, userId: string): boolean {
         if (!userId || /[\\/]/.test(userId)) {
             return false;
@@ -365,12 +322,6 @@ export class S3StorageService {
         return !key.includes('\\') && !key.split('/').some(segment => segment === '.' || segment === '..');
     }
 
-    /**
-     * Members may attach only their own uploads to a post or feedback. Without this, a member could
-     * put any bucket URL (a paid lesson video) on a post: the API would hand out a presigned link
-     * to everyone who reads the post, and deleting the post would delete that object.
-     * Admins are not limited. URLs listed in `alreadyAttached` (an unchanged post) are allowed.
-     */
     static assertMemberMediaUrls(
         mediaUrls: unknown,
         user: { userId: string; userRole?: string },
@@ -397,10 +348,6 @@ export class S3StorageService {
         }
     }
 
-    /**
-     * True when the URL may be deleted under the given scope.
-     * `{ ownerId }` allows only community/<ownerId>/...; `{ anyKey: true }` allows any key in our bucket (admins).
-     */
     canDeleteMediaUrl(mediaUrl: unknown, scope: MediaDeleteScope): boolean {
         const key = S3StorageService.keyFromBucketUrl(mediaUrl);
         if (!key) {
@@ -409,10 +356,6 @@ export class S3StorageService {
         return 'anyKey' in scope ? scope.anyKey === true : S3StorageService.isUserMediaKey(key, scope.ownerId);
     }
 
-    /**
-     * Delete community media file. Callers must check permissions first;
-     * user-facing code goes through deleteMultipleCommunityMedia with a scope.
-     */
     async deleteCommunityMedia(mediaUrl: string): Promise<void> {
         try {
             const key = S3StorageService.keyFromBucketUrl(mediaUrl);
@@ -432,9 +375,6 @@ export class S3StorageService {
         }
     }
 
-    /**
-     * Delete multiple community media files. URLs outside the scope are skipped, never deleted.
-     */
     async deleteMultipleCommunityMedia(mediaUrls: string[], scope: MediaDeleteScope): Promise<void> {
         try {
 
@@ -447,31 +387,23 @@ export class S3StorageService {
                 console.warn(`Skipped ${mediaUrls.length - allowed.length} media URL(s) outside the allowed folder`);
             }
 
-            // Delete files concurrently
             const deletePromises = allowed.map(url => this.deleteCommunityMedia(url));
             await Promise.all(deletePromises);
 
 
         } catch (error: any) {
             console.error('❌ Multiple delete error:', error);
-            // Don't throw error for delete operations - just log it
             console.warn('Some files may not have been deleted');
         }
     }
 
-    /**
-     * Test S3 connection and permissions
-     */
     async testConnection(): Promise<boolean> {
         try {
 
-            // Test 1: List buckets (credential test)
             const buckets = await this.s3.listBuckets().promise();
 
-            // Test 2: Check target bucket
             await this.s3.headBucket({ Bucket: this.bucketName }).promise();
 
-            // Test 3: Test upload/delete permissions
             const testKey = `test-connection-${Date.now()}.txt`;
             await this.s3.upload({
                 Bucket: this.bucketName,

@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/FeedbackLikeRepository.ts
 import { Repository, In } from 'typeorm';
 import { AppDataSource } from '../config/database.config';
 import { FeedbackLike } from '../../../domain/entities/FeedbackLike';

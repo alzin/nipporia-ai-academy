@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/entities/Enrollment.entity.ts
 import { Entity, PrimaryColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
 import { UserEntity } from './User.entity';
 import { CourseEntity } from './Course.entity';

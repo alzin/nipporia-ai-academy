@@ -1,6 +1,5 @@
 import { MigrationInterface, QueryRunner } from "typeorm";
 
-// Lets members set a profile photo. Additive and nullable: existing profiles keep showing their initial.
 export class AddProfileAvatar1796500000000 implements MigrationInterface {
     name = 'AddProfileAvatar1796500000000'
 

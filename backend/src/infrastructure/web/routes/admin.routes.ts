@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/routes/admin.routes.ts
 import { Router } from 'express';
 import { body } from 'express-validator';
 import { AdminController } from '../controllers/admin.controller';
@@ -11,19 +10,15 @@ import { COURSE_COVER_MAX_BYTES } from '../../../application/use-cases/admin/cou
 const adminRouter = (adminController: AdminController): Router => {
   const router = Router();
 
-  // All admin routes require authentication and admin role
   router.use(authenticate, authorize('ADMIN'));
 
-  // User management
   router.get('/users', adminController.getUsers.bind(adminController));
   router.put('/users/:userId/status', adminController.updateUserStatus.bind(adminController));
 
-  // Content management
   router.get('/posts/flagged', adminController.getFlaggedPosts.bind(adminController));
   router.delete('/posts/:postId', adminController.deletePost.bind(adminController));
   router.post('/posts/:postId/unflag', adminController.unflagPost.bind(adminController));
 
-  // Course management
   router.post(
     '/courses',
     [
@@ -50,7 +45,6 @@ const adminRouter = (adminController: AdminController): Router => {
   );
   router.delete('/courses/:courseId', adminController.deleteCourse.bind(adminController));
 
-  // Course cover image (16:9, JPG / PNG / WebP, up to 5MB)
   const coverUpload = multer({
     storage: multer.memoryStorage(),
     limits: { fileSize: COURSE_COVER_MAX_BYTES, files: 1 },
@@ -69,7 +63,6 @@ const adminRouter = (adminController: AdminController): Router => {
   );
   router.delete('/courses/:courseId/cover', adminController.removeCourseCover.bind(adminController));
 
-  // Lesson management
   const lessonTypes = Object.values(LessonType);
   router.post(
     '/courses/:courseId/lessons',
@@ -102,12 +95,10 @@ const adminRouter = (adminController: AdminController): Router => {
   router.delete('/lessons/:lessonId', adminController.deleteLesson.bind(adminController));
   router.get('/lessons/:lessonId', adminController.getLesson.bind(adminController));
 
-  // Analytics
   router.get('/analytics/overview', adminController.getAnalyticsOverview.bind(adminController));
   router.get('/analytics/revenue', adminController.getRevenueAnalytics.bind(adminController));
   router.get('/analytics/engagement', adminController.getEngagementAnalytics.bind(adminController));
 
-  // Announcements (posted as a community post by the admin)
   router.post(
     '/announcements',
     [

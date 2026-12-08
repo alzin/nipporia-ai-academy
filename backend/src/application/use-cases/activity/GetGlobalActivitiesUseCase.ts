@@ -12,7 +12,6 @@ export class GetGlobalActivitiesUseCase {
     async execute(limit: number = 50) {
         const activities = await this.activityRepository.findGlobalRecent(limit);
 
-        // Enhance activities with user information
         const enhancedActivities = await Promise.all(
             activities.map(async (activity) => {
                 const user = await this.userRepository.findById(activity.userId);
@@ -22,7 +21,7 @@ export class GetGlobalActivitiesUseCase {
                     ...activity,
                     user: {
                         id: user?.id,
-                        email: user?.email, // admin-only route
+                        email: user?.email,
                         name: profile?.name || 'メンバー',
                     },
                 };

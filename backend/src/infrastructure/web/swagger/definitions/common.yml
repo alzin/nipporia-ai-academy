@@ -1,4 +1,3 @@
-# src/infrastructure/web/swagger/definitions/common.yml
 components:
   schemas:
     Error:

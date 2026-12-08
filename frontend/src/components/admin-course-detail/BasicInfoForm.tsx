@@ -12,8 +12,6 @@ interface BasicInfoFormProps {
 
 export const BasicInfoForm: React.FC<BasicInfoFormProps> = memo(
   ({ control, errors, lessons, isEditing = false }) => {
-    // When adding a new lesson, allow order up to lessons.length + 1
-    // When editing, allow up to lessons.length (since the lesson already exists)
     const maxOrder = isEditing ? lessons.length : lessons.length + 1;
 
     return (

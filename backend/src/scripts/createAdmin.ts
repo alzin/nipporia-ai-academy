@@ -1,6 +1,3 @@
-// Creates an ADMIN account, or promotes an existing account to ADMIN.
-// Usage: npm run create-admin   (asks for email, name and password in the terminal,
-//        or reads ADMIN_EMAIL / ADMIN_NAME / ADMIN_PASSWORD from the environment)
 import 'reflect-metadata';
 import readline from 'readline';
 import bcrypt from 'bcryptjs';
@@ -20,7 +17,6 @@ function ask(question: string, hidden = false): Promise<string> {
 }
 
 async function main() {
-  // Non-interactive mode: ADMIN_EMAIL / ADMIN_NAME / ADMIN_PASSWORD environment variables.
   const email = (process.env.ADMIN_EMAIL || (await ask('Admin email: '))).trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Invalid email');
   const name = (process.env.ADMIN_NAME || (await ask('Display name: '))).trim() || 'Admin';

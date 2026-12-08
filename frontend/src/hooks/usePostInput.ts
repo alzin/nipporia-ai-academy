@@ -19,12 +19,10 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
   const dispatch = useDispatch<AppDispatch>();
   const location = useLocation();
 
-  // The dashboard data is not loaded when the community page is opened directly.
   const name = useSelector(
     (state: RootState) => state.dashboard.data?.user.name || state.auth.user?.name
   );
 
-  // Local UI state
   const [newPost, setNewPost] = useState("");
   const [selectedMedia, setSelectedMedia] = useState<SelectedMedia[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -37,14 +35,12 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
     return tab === "posts" ? 1 : tab === "feedback" ? 2 : 0;
   });
 
-  // Sync tab value with URL changes
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const tab = params.get("tab");
     setTabValue(tab === "posts" ? 1 : tab === "feedback" ? 2 : 0);
   }, [location.search]);
 
-  // Snackbar handler with fallback
   const handleShowSnackbar = useCallback(
     (
       message: string,
@@ -60,7 +56,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
     [onShowSnackbar]
   );
 
-  // Media handling
   const handleMediaChange = useCallback((mediaFiles: SelectedMedia[]) => {
     setSelectedMedia(mediaFiles);
   }, []);
@@ -80,7 +75,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
     setMediaExpanded(false);
   }, [selectedMedia, revokeBlobUrls]);
 
-  // Drag and drop handlers
   const handleDrop = useCallback(
     (event: React.DragEvent<HTMLDivElement>) => {
       event.preventDefault();
@@ -147,7 +141,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
   const hasContent =
     newPost.trim().length > 0 || selectedMedia.length > 0;
 
-  // Main post/feedback creation handler
   const handleCreatePost = useCallback(async () => {
     if (!newPost.trim() && selectedMedia.length === 0) return;
 
@@ -157,12 +150,10 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
     try {
       let mediaUrls: string[] = [];
 
-      // Upload media files if any are selected
       if (selectedMedia.length > 0) {
         setUploadProgress(25);
 
         const files = selectedMedia.map((media) => media.file);
-        // Use appropriate service based on current tab
         const uploadResponse =
           tabValue === 2
             ? await feedbackService.uploadMedia(files)
@@ -172,10 +163,8 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
         mediaUrls = uploadResponse.files.map((file) => file.url);
       }
 
-      // Create the post or feedback with uploaded media URLs
       setUploadProgress(90);
       if (tabValue === 2) {
-        // Create feedback
         await dispatch(
           createFeedback({
             content: newPost || " ",
@@ -183,7 +172,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
           })
         ).unwrap();
       } else {
-        // Create post (tabValue === 1)
         await dispatch(
           createPost({
             content: newPost || " ",
@@ -192,7 +180,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
         ).unwrap();
       }
 
-      // Clean up
       revokeBlobUrls(selectedMedia);
       setNewPost("");
       setSelectedMedia([]);
@@ -227,7 +214,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
   ]);
 
   return {
-    // State
     newPost,
     setNewPost,
     selectedMedia,
@@ -241,7 +227,6 @@ export const usePostInput = ({ onShowSnackbar }: UsePostInputOptions = {}) => {
     tabValue,
     hasContent,
     name,
-    // Handlers
     handleMediaChange,
     handleClearPost,
     handleDrop,

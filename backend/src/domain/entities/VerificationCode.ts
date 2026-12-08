@@ -1,4 +1,3 @@
-// backend/src/domain/entities/VerificationCode.ts (Optional: Domain model)
 export interface VerificationCode {
     id: string;
     email: string;

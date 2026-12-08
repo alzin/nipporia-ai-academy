@@ -1,4 +1,3 @@
-// backend/src/infrastructure/services/TokenService.ts
 import jwt, { SignOptions } from 'jsonwebtoken';
 import crypto from 'crypto';
 import { ITokenService, TokenPayload, TokenPair } from '../../domain/services/ITokenService';
@@ -63,15 +62,14 @@ export class TokenService implements ITokenService {
   }
 
   verifyCSRFToken(token: string): boolean {
-    // In a real implementation, you'd verify against stored CSRF tokens
-    return token.length === 64; // Simple validation for now
+    return token.length === 64;
   }
 
   generatePasswordResetToken(userId: string, email: string): string {
     return jwt.sign(
       { userId, email, type: 'password-reset' },
       this.accessTokenSecret,
-      { expiresIn: '1h' } as SignOptions // Shorter expiration for security
+      { expiresIn: '1h' } as SignOptions
     );
   }
 }

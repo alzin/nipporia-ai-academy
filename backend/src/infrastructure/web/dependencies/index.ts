@@ -1,9 +1,3 @@
-// backend/src/infrastructure/web/dependencies/index.ts
-
-// This file is responsible for setting up and exporting all dependencies
-// such as repositories, services, use cases, and controllers.
-
-// ========== REPOSITORIES ==========
 import { AnnouncementLikeRepository } from "../../database/repositories/AnnouncementLikeRepository";
 import { AnnouncementRepository } from "../../database/repositories/AnnouncementRepository";
 import { CommentRepository } from "../../database/repositories/CommentRepository";
@@ -21,7 +15,6 @@ import { SubscriptionRepository } from "../../database/repositories/Subscription
 import { UserRepository } from "../../database/repositories/UserRepository";
 import { VideoRepository } from "../../database/repositories/VideoRepository";
 
-// ========== SERVICES ==========
 import { ActivityService } from "../../services/ActivityService";
 import { EmailService } from "../../services/EmailService";
 import { IEmailService } from "../../../domain/services/IEmailService";
@@ -32,40 +25,31 @@ import { TokenService } from "../../services/TokenService";
 import { S3StorageService } from "../../services/S3StorageService";
 import { BrevoService } from "../../services/BrevoService";
 
-// ========== USE CASES ==========
-
-// Activity Use Cases
 import { GetUserActivitiesUseCase } from "../../../application/use-cases/activity/GetUserActivitiesUseCase";
 import { GetGlobalActivitiesUseCase } from "../../../application/use-cases/activity/GetGlobalActivitiesUseCase";
 import { GetMyRecentActivitiesUseCase } from "../../../application/use-cases/activity/GetMyRecentActivitiesUseCase";
 
-// Admin Use Cases - User Management
 import { GetUsersUseCase } from "../../../application/use-cases/admin/user-managment/GetUsersUseCase";
 import { UpdateUserStatusUseCase } from "../../../application/use-cases/admin/user-managment/UpdateUserStatusUseCase";
 
-// Admin Use Cases - Course Management
 import { CreateCourseUseCase } from "../../../application/use-cases/admin/course-managment/CreateCourseUseCase";
 import { UpdateCourseUseCase } from "../../../application/use-cases/admin/course-managment/UpdateCourseUseCase";
 import { DeleteCourseUseCase } from "../../../application/use-cases/admin/course-managment/DeleteCourseUseCase";
 import { CourseCoverUseCase } from "../../../application/use-cases/admin/course-managment/CourseCoverUseCase";
 
-// Admin Use Cases - Lesson Management
 import { CreateLessonUseCase } from "../../../application/use-cases/admin/lesson-managment/CreateLessonUseCase";
 import { UpdateLessonUseCase } from "../../../application/use-cases/admin/lesson-managment/UpdateLessonUseCase";
 import { DeleteLessonUseCase } from "../../../application/use-cases/admin/lesson-managment/DeleteLessonUseCase";
 import { GetLessonForAdminUseCase } from "../../../application/use-cases/admin/lesson-managment/GetLessonForAdminUseCase";
 
-// Admin Use Cases - Post Management
 import { GetFlaggedPostsUseCase } from "../../../application/use-cases/admin/post-managment/GetFlaggedPostsUseCase";
 import { DeletePostUseCase } from "../../../application/use-cases/admin/post-managment/DeletePostUseCase";
 import { UnflagPostUseCase } from "../../../application/use-cases/admin/post-managment/UnflagPostUseCase";
 
-// Admin Use Cases - Analytics
 import { GetAnalyticsOverviewUseCase } from "../../../application/use-cases/admin/analytics-managment/GetAnalyticsOverviewUseCase";
 import { GetRevenueAnalyticsUseCase } from "../../../application/use-cases/admin/analytics-managment/GetRevenueAnalyticsUseCase";
 import { GetEngagementAnalyticsUseCase } from "../../../application/use-cases/admin/analytics-managment/GetEngagementAnalyticsUseCase";
 
-// Announcement Use Cases
 import { CreateAnnouncementUseCase } from "../../../application/use-cases/announcement/CreateAnnouncementUseCase";
 import { ToggleAnnouncementLikeUseCase } from "../../../application/use-cases/announcement/ToggleAnnouncementLikeUseCase";
 import { GetAnnouncementsUseCase } from "../../../application/use-cases/announcement/GetAnnouncementsUseCase";
@@ -76,7 +60,6 @@ import { UpdateAnnouncementCommentUseCase } from "../../../application/use-cases
 import { GetAnnouncementCommentCountUseCase } from "../../../application/use-cases/announcement/GetAnnouncementCommentCountUseCase";
 import { DeleteAnnouncementCommentUseCase } from "../../../application/use-cases/announcement/DeleteAnnouncementCommentUseCase";
 
-// Auth Use Cases
 import { LoginUseCase } from "../../../application/use-cases/auth/LoginUseCase";
 import { GoogleLoginUseCase } from "../../../application/use-cases/auth/GoogleLoginUseCase";
 import { ENV_CONFIG } from "../../config/env.config";
@@ -92,7 +75,6 @@ import { CheckAuthUseCase } from "../../../application/use-cases/auth/CheckAuthU
 import { ValidateResetTokenUseCase } from "../../../application/use-cases/auth/ValidateResetTokenUseCase";
 import { VerifyEmailWithCodeUseCase } from "../../../application/use-cases/auth/VerifyEmailWithCodeUseCase";
 
-// Comment Use Cases 
 import { GetCommentsByPostUseCase } from "../../../application/use-cases/comment/GetCommentsByPostUseCase";
 import { GetCommentWithRepliesUseCase } from "../../../application/use-cases/comment/GetCommentWithRepliesUseCase";
 import { GetCommentByIdUseCase } from "../../../application/use-cases/comment/GetCommentByIdUseCase";
@@ -101,7 +83,6 @@ import { DeleteCommentUseCase } from "../../../application/use-cases/comment/Del
 import { GetRepliesUseCase } from "../../../application/use-cases/comment/GetRepliesUseCase";
 import { GetCommentCountUseCase } from "../../../application/use-cases/comment/GetCommentCountUseCase";
 
-// Community Use Cases
 import { CreateCommentUseCase } from "../../../application/use-cases/community/CreateCommentUseCase";
 import { CreatePostUseCase } from "../../../application/use-cases/community/CreatePostUseCase";
 import { GetCommentsUseCase } from "../../../application/use-cases/community/GetCommentsUseCase";
@@ -118,7 +99,6 @@ import { GetRepliesUseCase as CommunityGetRepliesUseCase } from "../../../applic
 import { GetCommentCountUseCase as CommunityGetCommentCountUseCase } from "../../../application/use-cases/community/GetCommentCountUseCase";
 import { CreateCommentForAllUseCase } from "../../../application/use-cases/community/CreateCommentForAllUseCase";
 
-// Course Use Cases
 import { EnrollInCourseUseCase } from "../../../application/use-cases/course/EnrollInCourseUseCase";
 import { GetAllCoursesUseCase } from "../../../application/use-cases/course/GetAllCoursesUseCase";
 import { GetCourseByIdUseCase } from "../../../application/use-cases/course/GetCourseByIdUseCase";
@@ -129,15 +109,12 @@ import { CheckEnrollmentUseCase } from "../../../application/use-cases/course/Ch
 import { GetLessonByIdUseCase } from "../../../application/use-cases/course/GetLessonByIdUseCase";
 import { CompleteLessonUseCase } from "../../../application/use-cases/course/CompleteLessonUseCase";
 
-// Lesson access (shared lock rule)
 import { LessonAccessService } from "../../../application/services/LessonAccessService";
 import { LessonMediaService } from "../../services/LessonMediaService";
 import { MediaController } from "../controllers/media.controller";
 
-// Dashboard Use Cases
 import { GetDashboardDataUseCase } from "../../../application/use-cases/dashboard/GetDashboardDataUseCase";
 
-// Feedback Use Cases
 import { CreateFeedbackUseCase } from "../../../application/use-cases/feedback/CreateFeedbackUseCase";
 import { GetFeedbackListUseCase } from "../../../application/use-cases/feedback/GetFeedbackListUseCase";
 import { ToggleFeedbackLikeUseCase } from "../../../application/use-cases/feedback/ToggleFeedbackLikeUseCase";
@@ -150,7 +127,6 @@ import { GetCommentsByFeedbackUseCase } from "../../../application/use-cases/fee
 import { CreateCommentOnFeedbackUseCase } from "../../../application/use-cases/feedback/CreateCommentOnFeedbackUseCase";
 import { GetCommentCountUseCase as FeedbackGetCommentCountUseCase } from "../../../application/use-cases/feedback/GetCommentCountUseCase";
 
-// Payment Use Cases
 import { CreatePaymentIntentUseCase } from "../../../application/use-cases/payment/CreatePaymentIntentUseCase";
 import { CreateCheckoutSessionUseCase } from "../../../application/use-cases/payment/CreateCheckoutSessionUseCase";
 import { VerifyCheckoutSessionUseCase } from "../../../application/use-cases/payment/VerifyCheckoutSessionUseCase";
@@ -158,24 +134,20 @@ import { CreateCustomerPortalUseCase } from "../../../application/use-cases/paym
 import { EndTrialUseCase } from "../../../application/use-cases/payment/EndTrialUseCase";
 import { HandleWebhookUseCase } from "../../../application/use-cases/payment/HandleWebhookUseCase";
 
-// Profile Use Cases
 import { GetMyProfileUseCase } from "../../../application/use-cases/profile/GetMyProfileUseCase";
 import { UpdateProfileUseCase } from "../../../application/use-cases/profile/UpdateProfileUseCase";
 import { UpdateAvatarUseCase } from "../../../application/use-cases/profile/UpdateAvatarUseCase";
 import { RemoveAvatarUseCase } from "../../../application/use-cases/profile/RemoveAvatarUseCase";
 
-// Subscription Use Cases
 import { CheckUserSubscriptionUseCase } from "../../../application/use-cases/subscription/CheckUserSubscriptionUseCase";
 import { HandleSubscriptionWebhookUseCase } from "../../../application/use-cases/subscription/HandleSubscriptionWebhookUseCase";
 
-// Video Use Cases
 import { CheckTourVideoStatusUseCase } from "../../../application/use-cases/video/CheckTourVideoStatusUseCase";
 import { CreateOrUpdateVideoUseCase } from "../../../application/use-cases/video/CreateOrUpdateVideoUseCase";
 import { DeleteVideoUseCase } from "../../../application/use-cases/video/DeleteVideoUseCase";
 import { GetVideoUseCase } from "../../../application/use-cases/video/GetVideosUseCase";
 import { MarkTourVideoViewedUseCase } from "../../../application/use-cases/video/MarkTourVideoViewedUseCase";
 
-// ========== CONTROLLERS ==========
 import { ActivityController } from "../controllers/activity.controller";
 import { AdminController } from "../controllers/admin.controller";
 import { AnnouncementController } from "../controllers/announcement.controller";
@@ -190,9 +162,7 @@ import { ProfileController } from "../controllers/profile.controller";
 import { SubscriptionController } from "../controllers/subscription.controller";
 import { VideoController } from "../controllers/video.controller";
 
-// Dependency Container Interface
 export interface DependencyContainer {
-    // Repositories
     repositories: {
         announcementLike: AnnouncementLikeRepository;
         announcement: AnnouncementRepository;
@@ -212,7 +182,6 @@ export interface DependencyContainer {
         video: VideoRepository;
     };
 
-    // Services
     services: {
         activity: ActivityService;
         email: IEmailService;
@@ -223,45 +192,36 @@ export interface DependencyContainer {
         brevo: BrevoService;
     };
 
-    // Shared application services
     lessonAccess: LessonAccessService;
 
-    // Use Cases
     useCases: {
 
-        // Activity
         getUserActivities: GetUserActivitiesUseCase;
         getGlobalActivities: GetGlobalActivitiesUseCase;
         getMyRecentActivities: GetMyRecentActivitiesUseCase;
 
-        // Admin - User Management
         getUsers: GetUsersUseCase;
         updateUserStatus: UpdateUserStatusUseCase;
 
-        // Admin - Course Management
         createCourse: CreateCourseUseCase;
         updateCourse: UpdateCourseUseCase;
         deleteCourse: DeleteCourseUseCase;
         courseCover: CourseCoverUseCase;
 
-        // Admin - Lesson Management
         createLesson: CreateLessonUseCase;
         updateLesson: UpdateLessonUseCase;
         deleteLesson: DeleteLessonUseCase;
         getLessonForAdmin: GetLessonForAdminUseCase;
 
-        // Admin - Post Management
         getFlaggedPosts: GetFlaggedPostsUseCase;
         deletePost: DeletePostUseCase;
         unflagPost: UnflagPostUseCase;
 
-        // Admin - Analytics
         getAnalyticsOverview: GetAnalyticsOverviewUseCase;
         getRevenueAnalytics: GetRevenueAnalyticsUseCase;
         getEngagementAnalytics: GetEngagementAnalyticsUseCase;
 
 
-        // Announcement
         createAnnouncement: CreateAnnouncementUseCase;
         toggleAnnouncementLike: ToggleAnnouncementLikeUseCase;
         getAnnouncements: GetAnnouncementsUseCase;
@@ -272,7 +232,6 @@ export interface DependencyContainer {
         getAnnouncementCommentCount: GetAnnouncementCommentCountUseCase;
         deleteAnnouncementComment: DeleteAnnouncementCommentUseCase;
 
-        // Auth
         login: LoginUseCase;
         googleLogin: GoogleLoginUseCase;
         refreshToken: RefreshTokenUseCase;
@@ -286,7 +245,6 @@ export interface DependencyContainer {
         validateResetToken: ValidateResetTokenUseCase;
         verifyEmailWithCode: VerifyEmailWithCodeUseCase;
 
-        // Comment
         getCommentsByPost: GetCommentsByPostUseCase;
         getCommentWithReplies: GetCommentWithRepliesUseCase;
         getCommentById: GetCommentByIdUseCase;
@@ -295,7 +253,6 @@ export interface DependencyContainer {
         getReplies: GetRepliesUseCase;
         getCommentCount: GetCommentCountUseCase;
 
-        // Community
         createComment: CreateCommentUseCase;
         createPost: CreatePostUseCase;
         getComments: GetCommentsUseCase;
@@ -312,7 +269,6 @@ export interface DependencyContainer {
         communityGetCommentCount: CommunityGetCommentCountUseCase;
         createCommentForAll: CreateCommentForAllUseCase;
 
-        // Course
         enrollInCourse: EnrollInCourseUseCase;
         getAllCourses: GetAllCoursesUseCase;
         getCourseById: GetCourseByIdUseCase;
@@ -322,10 +278,8 @@ export interface DependencyContainer {
         checkEnrollment: CheckEnrollmentUseCase;
         getLessonById: GetLessonByIdUseCase;
 
-        // Dashboard
         getDashboardData: GetDashboardDataUseCase;
 
-        // Feedback
         createFeedback: CreateFeedbackUseCase;
         getFeedbackList: GetFeedbackListUseCase;
         toggleFeedbackLike: ToggleFeedbackLikeUseCase;
@@ -338,10 +292,8 @@ export interface DependencyContainer {
         createCommentOnFeedback: CreateCommentOnFeedbackUseCase;
         feedbackGetCommentCount: FeedbackGetCommentCountUseCase;
 
-        // Lesson
         completeLesson: CompleteLessonUseCase;
 
-        // Payment
         createPaymentIntent: CreatePaymentIntentUseCase;
         createCheckoutSession: CreateCheckoutSessionUseCase;
         verifyCheckoutSession: VerifyCheckoutSessionUseCase;
@@ -349,17 +301,14 @@ export interface DependencyContainer {
         endTrial: EndTrialUseCase;
         handleWebhook: HandleWebhookUseCase;
 
-        // Profile
         getMyProfile: GetMyProfileUseCase;
         updateProfile: UpdateProfileUseCase;
         updateAvatar: UpdateAvatarUseCase;
         removeAvatar: RemoveAvatarUseCase;
 
-        // Subscription
         checkUserSubscription: CheckUserSubscriptionUseCase;
         handleSubscriptionWebhook: HandleSubscriptionWebhookUseCase;
 
-        // Video
         checkTourVideoStatus: CheckTourVideoStatusUseCase;
         createOrUpdateVideo: CreateOrUpdateVideoUseCase;
         deleteVideo: DeleteVideoUseCase;
@@ -367,7 +316,6 @@ export interface DependencyContainer {
         markTourVideoViewed: MarkTourVideoViewedUseCase;
     };
 
-    // Controllers
     controllers: {
         activity: ActivityController;
         admin: AdminController;
@@ -386,16 +334,13 @@ export interface DependencyContainer {
     };
 }
 
-// Singleton instance
 let dependencyContainer: DependencyContainer | null = null;
 
 export const setupDependencies = (): DependencyContainer => {
-    // Return existing container if already initialized
     if (dependencyContainer) {
         return dependencyContainer;
     }
 
-    // ========== Initialize Repositories ==========
     const repositories = {
         announcementLike: new AnnouncementLikeRepository(),
         announcement: new AnnouncementRepository(),
@@ -415,10 +360,8 @@ export const setupDependencies = (): DependencyContainer => {
         video: new VideoRepository(),
     };
 
-    // ========== Initialize Services ==========
     const services = {
         activity: new ActivityService(),
-        // SMTP when EMAIL_HOST is set (production: info@nipporia.com), otherwise Resend, otherwise console.
         email: ENV_CONFIG.EMAIL_HOST ? new EmailService() : new ResendEmailService(),
         payment: new PaymentService(),
         password: new PasswordService(),
@@ -427,7 +370,6 @@ export const setupDependencies = (): DependencyContainer => {
         brevo: new BrevoService(),
     };
 
-    // ========== Shared application services ==========
     const checkUserSubscription = new CheckUserSubscriptionUseCase(
         repositories.subscription,
         repositories.user
@@ -435,10 +377,8 @@ export const setupDependencies = (): DependencyContainer => {
     const lessonAccess = new LessonAccessService(checkUserSubscription);
     const lessonMedia = new LessonMediaService();
 
-    // ========== Initialize Use Cases ==========
     const useCases = {
 
-        // Activity Use Cases
         getUserActivities: new GetUserActivitiesUseCase(
             repositories.recentActivity
         ),
@@ -451,7 +391,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.recentActivity
         ),
 
-        // Admin - User Management
         getUsers: new GetUsersUseCase(
             repositories.user,
             repositories.profile,
@@ -461,7 +400,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.user
         ),
 
-        // Admin - Course Management
         createCourse: new CreateCourseUseCase(
             repositories.course
         ),
@@ -476,7 +414,6 @@ export const setupDependencies = (): DependencyContainer => {
             services.s3Storage
         ),
 
-        // Admin - Lesson Management
         createLesson: new CreateLessonUseCase(
             repositories.lesson
         ),
@@ -490,7 +427,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.lesson
         ),
 
-        // Admin - Post Management
         getFlaggedPosts: new GetFlaggedPostsUseCase(
             repositories.post
         ),
@@ -499,7 +435,6 @@ export const setupDependencies = (): DependencyContainer => {
         ),
         unflagPost: new UnflagPostUseCase(),
 
-        // Admin - Analytics
         getAnalyticsOverview: new GetAnalyticsOverviewUseCase(
             repositories.user,
             repositories.profile,
@@ -514,7 +449,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.user
         ),
 
-        // Announcement Use Cases
         createAnnouncement: new CreateAnnouncementUseCase(
             repositories.announcement,
             repositories.user,
@@ -550,7 +484,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.announcement
         ),
 
-        // Auth Use Cases 
         login: new LoginUseCase(
             repositories.user,
             services.password,
@@ -614,7 +547,6 @@ export const setupDependencies = (): DependencyContainer => {
             services.token
         ),
 
-        // Comment Use Cases
         getCommentsByPost: new GetCommentsByPostUseCase(
             new GetCommentsUseCase(
                 repositories.comment,
@@ -650,10 +582,9 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.comment
         ),
 
-        // Community Use Cases
         createComment: new CreateCommentUseCase(
             repositories.comment,
-            repositories.post, // Default to post repository, can be switched to announcement
+            repositories.post,
             repositories.user,
             repositories.profile,
             repositories.subscription
@@ -721,7 +652,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.comment,
         ),
 
-        // Course Use Cases
         enrollInCourse: new EnrollInCourseUseCase(
             repositories.course,
             repositories.enrollment,
@@ -756,7 +686,6 @@ export const setupDependencies = (): DependencyContainer => {
             lessonAccess
         ),
 
-        // Dashboard Use Cases
         getDashboardData: new GetDashboardDataUseCase(
             repositories.user,
             repositories.profile,
@@ -767,7 +696,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.recentActivity
         ),
 
-        // Feedback Use Cases
         createFeedback: new CreateFeedbackUseCase(
             repositories.feedback,
             repositories.user,
@@ -808,7 +736,7 @@ export const setupDependencies = (): DependencyContainer => {
         createCommentOnFeedback: new CreateCommentOnFeedbackUseCase(
             new CreateCommentUseCase(
                 repositories.comment,
-                repositories.feedback, // FeedbackRepository implements ICommentableRepository
+                repositories.feedback,
                 repositories.user,
                 repositories.profile,
                 repositories.subscription
@@ -818,7 +746,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.comment
         ),
 
-        // Lesson Use Cases
         completeLesson: new CompleteLessonUseCase(
             repositories.lesson,
             repositories.progress,
@@ -827,7 +754,6 @@ export const setupDependencies = (): DependencyContainer => {
             services.activity
         ),
 
-        // Payment Use Cases
         createPaymentIntent: new CreatePaymentIntentUseCase(
             services.payment
         ),
@@ -853,7 +779,6 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.user
         ),
 
-        // Profile Use Cases
         getMyProfile: new GetMyProfileUseCase(
             repositories.profile
         ),
@@ -869,7 +794,6 @@ export const setupDependencies = (): DependencyContainer => {
             services.s3Storage
         ),
 
-        // Subscription Use Cases
         checkUserSubscription,
         handleSubscriptionWebhook: new HandleSubscriptionWebhookUseCase(
             repositories.subscription,
@@ -877,7 +801,6 @@ export const setupDependencies = (): DependencyContainer => {
             services.payment
         ),
 
-        // Video Use Cases
         checkTourVideoStatus: new CheckTourVideoStatusUseCase(
             repositories.user
         ),
@@ -897,7 +820,6 @@ export const setupDependencies = (): DependencyContainer => {
         )
     };
 
-    // ========== Initialize Controllers ==========
     const controllers = {
         activity: new ActivityController(
             useCases.getUserActivities,
@@ -905,28 +827,22 @@ export const setupDependencies = (): DependencyContainer => {
             useCases.getMyRecentActivities
         ),
         admin: new AdminController(
-            // User Management
             useCases.getUsers,
             useCases.updateUserStatus,
-            // Course Management
             useCases.createCourse,
             useCases.updateCourse,
             useCases.deleteCourse,
             useCases.courseCover,
-            // Lesson Management
             useCases.createLesson,
             useCases.updateLesson,
             useCases.deleteLesson,
             useCases.getLessonForAdmin,
-            // Post Management
             useCases.getFlaggedPosts,
             useCases.deletePost,
             useCases.unflagPost,
-            // Analytics
             useCases.getAnalyticsOverview,
             useCases.getRevenueAnalytics,
             useCases.getEngagementAnalytics,
-            // Community
             useCases.createPost
         ),
         announcement: new AnnouncementController(
@@ -968,16 +884,13 @@ export const setupDependencies = (): DependencyContainer => {
         ),
 
         community: new CommunityController(
-            // Media operations
             useCases.uploadMedia,
             useCases.deleteMedia,
-            // Post operations
             useCases.createPost,
             useCases.getPosts,
             useCases.toggleLike,
             useCases.communityDeletePost,
             useCases.editPost,
-            // Comment operations
             useCases.getComments,
             useCases.createCommentForAll,
             useCases.communityUpdateComment,
@@ -1049,7 +962,6 @@ export const setupDependencies = (): DependencyContainer => {
         ),
     };
 
-    // Create and cache the container
     dependencyContainer = {
         repositories,
         services,
@@ -1061,7 +973,6 @@ export const setupDependencies = (): DependencyContainer => {
     return dependencyContainer;
 };
 
-// Export a function to get the initialized container
 export const getDependencies = (): DependencyContainer => {
     if (!dependencyContainer) {
         throw new Error('Dependencies not initialized. Call setupDependencies() first.');
@@ -1069,7 +980,6 @@ export const getDependencies = (): DependencyContainer => {
     return dependencyContainer;
 };
 
-// Optional: Export individual getters for convenience
 export const getRepositories = () => getDependencies().repositories;
 export const getServices = () => getDependencies().services;
 export const getUseCases = () => getDependencies().useCases;

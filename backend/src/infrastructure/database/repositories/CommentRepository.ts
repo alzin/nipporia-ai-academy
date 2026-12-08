@@ -28,10 +28,9 @@ export class CommentRepository implements ICommentRepository {
   async findByPostId(postId: string, options?: PaginationOptions): Promise<PaginatedCommentsResult> {
     const { page = 1, limit = 20, excludeReplies = false } = options || {};
 
-    // Always exclude replies for main comment listing to prevent duplicates
     const queryBuilder = this.repository.createQueryBuilder('comment')
       .where('comment.postId = :postId', { postId })
-      .andWhere('comment.parentCommentId IS NULL') // Only get top-level comments
+      .andWhere('comment.parentCommentId IS NULL')
       .orderBy('comment.createdAt', 'DESC');
 
     const [entities, total] = await queryBuilder
@@ -41,7 +40,6 @@ export class CommentRepository implements ICommentRepository {
 
     const comments = entities.map(entity => this.toDomain(entity));
 
-    // Load replies for each top-level comment if not excluding replies
     if (!excludeReplies) {
       const commentsWithReplies = await Promise.all(
         comments.map(async (comment) => {
@@ -75,7 +73,6 @@ export class CommentRepository implements ICommentRepository {
   async update(comment: Comment): Promise<Comment> {
     const entity = this.toEntity(comment);
     
-    // Use merge and save to ensure proper updates
     await this.repository.update(entity.id, {
       content: entity.content,
       updatedAt: entity.updatedAt
@@ -91,12 +88,9 @@ export class CommentRepository implements ICommentRepository {
 
   async delete(id: string): Promise<boolean> {
     try {
-      // Use a transaction to ensure consistency
       const result = await AppDataSource.transaction(async manager => {
-        // First delete all replies to this comment
         await manager.delete(CommentEntity, { parentCommentId: id });
         
-        // Then delete the comment itself
         const deleteResult = await manager.delete(CommentEntity, { id });
         return deleteResult;
       });
@@ -108,24 +102,21 @@ export class CommentRepository implements ICommentRepository {
     }
   }
 
-  // Count ALL comments for a post (including replies)
   async countByPost(postId: string): Promise<number> {
     return await this.repository.count({
       where: { postId }
     });
   }
 
-  // Count only top-level comments (excluding replies) - FIXED
   async countTopLevelByPost(postId: string): Promise<number> {
     return await this.repository.count({
       where: { 
         postId,
-        parentCommentId: IsNull() // Use IsNull() instead of null
+        parentCommentId: IsNull()
       }
     });
   }
 
-  // Get comment stats (total comments including replies, and top-level count)
   async getCommentStats(postId: string): Promise<{ total: number; topLevel: number; replies: number }> {
     const total = await this.countByPost(postId);
     const topLevel = await this.countTopLevelByPost(postId);
@@ -134,7 +125,6 @@ export class CommentRepository implements ICommentRepository {
     return { total, topLevel, replies };
   }
 
-  // Helper method to get comment with all its nested replies
   async findByIdWithReplies(id: string): Promise<Comment | null> {
     const comment = await this.findById(id);
     if (!comment) return null;
@@ -145,7 +135,6 @@ export class CommentRepository implements ICommentRepository {
     return comment;
   }
 
-  // Helper method to find all comments by user
   async findByUserId(userId: string, limit?: number, offset?: number): Promise<Comment[]> {
     const queryBuilder = this.repository.createQueryBuilder('comment')
       .where('comment.userId = :userId', { userId })
@@ -163,12 +152,11 @@ export class CommentRepository implements ICommentRepository {
     return entities.map(entity => this.toDomain(entity));
   }
 
-  // Get all top-level comments for a post - FIXED
   async findTopLevelCommentsByPost(postId: string): Promise<Comment[]> {
     const entities = await this.repository.find({
       where: { 
         postId,
-        parentCommentId: IsNull() // Use IsNull() instead of null
+        parentCommentId: IsNull()
       },
       order: { createdAt: 'DESC' }
     });
@@ -176,12 +164,9 @@ export class CommentRepository implements ICommentRepository {
     return entities.map(entity => this.toDomain(entity));
   }
 
-  // Method to soft delete (if you want to implement soft deletes in the future)
   async softDelete(id: string): Promise<boolean> {
     try {
       const result = await this.repository.update(id, { 
-        // Add a deletedAt field to your entity if you want soft deletes
-        // deletedAt: new Date()
       });
       return (result.affected ?? 0) > 0;
     } catch (error) {
@@ -204,7 +189,6 @@ export class CommentRepository implements ICommentRepository {
   }
 
   private toDomain(entity: CommentEntity): Comment {
-    // Create a basic author object - this will be enriched by the use case or controller
     const author = {
       userId: entity.userId,
       name: '',

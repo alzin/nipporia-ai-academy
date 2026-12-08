@@ -11,7 +11,6 @@ interface Props {
   selectedLesson: Lesson;
   onCompleteLesson: (quizScore?: number) => void;
   selectedCourseColors: { primary: string; secondary: string };
-  /** false for guests: hides "mark complete" */
   canComplete?: boolean;
 }
 

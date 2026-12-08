@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/routes/profile.routes.ts
 import { Router } from 'express';
 import { body } from 'express-validator';
 import multer from 'multer';
@@ -12,10 +11,8 @@ const profileRouter = (profileController: ProfileController): Router => {
 
   router.use(authenticate);
 
-  // Get current user's profile
   router.get('/me', profileController.getMyProfile.bind(profileController));
 
-  // Update current user's display name
   router.put(
     '/me',
     [
@@ -32,7 +29,6 @@ const profileRouter = (profileController: ProfileController): Router => {
     profileController.updateProfile.bind(profileController)
   );
 
-  // Profile photo: one image, checked again in UpdateAvatarUseCase.
   const avatarUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: AVATAR_MAX_BYTES, files: 1 } });
   router.post(
     '/me/avatar',

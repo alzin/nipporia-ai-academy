@@ -1,4 +1,3 @@
-// frontend/src/services/courseService.ts
 import api from './api';
 
 export interface Course {

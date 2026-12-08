@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/course/GetCourseLessonsUseCase.ts
 import { LessonRepository } from '../../../infrastructure/database/repositories/LessonRepository';
 import { ProgressRepository } from '../../../infrastructure/database/repositories/ProgressRepository';
 import { CourseRepository } from '../../../infrastructure/database/repositories/CourseRepository';

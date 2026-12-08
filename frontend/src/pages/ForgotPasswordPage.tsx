@@ -32,7 +32,6 @@ export const ForgotPasswordPage: React.FC = () => {
             await api.post('/auth/forgot-password', { email });
             setSuccess(true);
         } catch (err: any) {
-            // Check for rate limiting
             if (err.response?.status === 429) {
                 setError('短い時間に何度も申し込まれたため、いまは受け付けられません。しばらくしてからもう一度お試しください。');
             } else {

@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/routes/announcement.routes.ts
 import { Router } from 'express';
 import { body } from 'express-validator';
 import { AnnouncementController } from '../controllers/announcement.controller';
@@ -11,7 +10,6 @@ const announcementRouter = (announcementController: AnnouncementController): Rou
   const member = [authenticate, requireActiveSubscription];
   const admin = [authenticate, authorize('ADMIN')];
 
-  // Announcement CRUD routes
   router.post(
     '/',
     ...admin,
@@ -52,7 +50,6 @@ const announcementRouter = (announcementController: AnnouncementController): Rou
     ...admin,
     announcementController.deleteAnnouncement.bind(announcementController));
 
-  // Comment routes for announcements
   router.get(
     '/:announcementId/comments',
     optionalAuthenticate,
@@ -86,7 +83,6 @@ const announcementRouter = (announcementController: AnnouncementController): Rou
     ...member,
     announcementController.deleteComment.bind(announcementController));
 
-  // New route for editing a comment on an announcement
   router.put(
     '/comments/:commentId',
     ...member,

@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/payment/HandleSubscriptionWebhookUseCase.ts
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { ISubscriptionRepository } from '../../../domain/repositories/ISubscriptionRepository';
 import { Subscription, SubscriptionPlan, SubscriptionStatus } from '../../../domain/entities/Subscription';
@@ -66,28 +65,21 @@ export class HandleSubscriptionWebhookUseCase {
             return;
         }
 
-        // Verify user exists
         const user = await this.userRepository.findById(userId);
         if (!user) {
             console.error('❌ User not found:', userId);
             return;
         }
 
-        // Check if this is a trial-to-paid conversion
-        // User was in free trial if they have trialStartDate and trialEndDate set
         const wasInFreeTrial = user.trialStartDate !== null && user.trialEndDate !== null;
 
         if (wasInFreeTrial && !user.trialConvertedToPaid) {
-            // Mark trial as converted (this ensures analytics fires only once)
             user.trialConvertedToPaid = true;
             user.updatedAt = new Date();
             await this.userRepository.update(user);
             console.log(`📊 Trial converted to paid for user ${userId}, plan: ${planType}`);
-            // The frontend will fire the trial_converted_to_paid event
-            // based on the trialConvertedToPaid flag returned by VerifyCheckoutSession
         }
 
-        // Handle upgrade scenario - cancel old subscription
         if (isUpgrade && previousSubscriptionId) {
             console.log(`📍 Processing upgrade: canceling previous subscription ${previousSubscriptionId}`);
             try {
@@ -95,11 +87,9 @@ export class HandleSubscriptionWebhookUseCase {
                 console.log(`✅ Successfully canceled previous subscription`);
             } catch (error: any) {
                 console.error(`⚠️ Failed to cancel previous subscription: ${error.message}`);
-                // Continue anyway - the new subscription is more important
             }
         }
 
-        // The subscription itself is saved by customer.subscription.created/updated
     }
 
     private async handleSubscriptionCreated(stripeSubscription: Stripe.Subscription): Promise<void> {
@@ -118,17 +108,13 @@ export class HandleSubscriptionWebhookUseCase {
             return;
         }
 
-        // Check if user already has a subscription (one-to-one relationship)
         const existingSubscription = await this.subscriptionRepository.findByUserId(userId);
 
-        // Get plan details
         const plan = this.extractPlanFromSubscription(stripeSubscription);
         const status = this.mapStripeStatusToSubscriptionStatus(stripeSubscription.status);
 
         if (existingSubscription) {
-            // Update existing subscription
 
-            // Update subscription details
             existingSubscription.email = email;
             existingSubscription.stripeCustomerId = stripeSubscription.customer as string;
             existingSubscription.stripeSubscriptionId = stripeSubscription.id;
@@ -140,14 +126,13 @@ export class HandleSubscriptionWebhookUseCase {
 
             await this.subscriptionRepository.update(existingSubscription);
         } else {
-            // Create new subscription
             const subscription = new Subscription(
                 this.generateSubscriptionId(),
                 userId,
                 email,
                 stripeSubscription.customer as string,
                 stripeSubscription.id,
-                undefined, // Payment intent will be linked in invoice.payment_succeeded
+                undefined,
                 plan,
                 status,
                 new Date(stripeSubscription.items.data[0].current_period_start * 1000),
@@ -175,28 +160,23 @@ export class HandleSubscriptionWebhookUseCase {
         const subscription = await this.subscriptionRepository.findByStripeSubscriptionId(stripeSubscription.id);
         if (!subscription) {
             console.error('❌ Subscription not found:', stripeSubscription.id);
-            // Try to create it if it doesn't exist
             await this.handleSubscriptionCreated(stripeSubscription);
             return;
         }
 
-        // Get the new plan
         const newPlan = this.extractPlanFromSubscription(stripeSubscription);
         const newStatus = this.mapStripeStatusToSubscriptionStatus(stripeSubscription.status);
 
-        // Log if this is a plan change (upgrade/downgrade)
         if (newPlan !== subscription.subscriptionPlan) {
             console.log(
                 `📍 Plan change detected: ${subscription.subscriptionPlan} → ${newPlan}`
             );
         }
 
-        // Log if trial ended
         if (subscription.status === 'trialing' && newStatus === 'active') {
             console.log(`📍 Trial ended, subscription is now active`);
         }
 
-        // Update subscription details
         subscription.status = newStatus;
         subscription.subscriptionPlan = newPlan;
         subscription.currentPeriodStart = new Date(
@@ -238,14 +218,12 @@ export class HandleSubscriptionWebhookUseCase {
             return;
         }
 
-        // Update payment intent if this is the first payment
         if (!subscription.stripePaymentIntentId && invoice.payment_intent) {
             subscription.stripePaymentIntentId = invoice.payment_intent as string;
             subscription.updatedAt = new Date();
             await this.subscriptionRepository.update(subscription);
         }
 
-        // Log successful payment
     }
 
     private async handleInvoicePaymentFailed(invoice: any): Promise<void> {
@@ -260,13 +238,11 @@ export class HandleSubscriptionWebhookUseCase {
             return;
         }
 
-        // Update subscription status
         subscription.status = 'past_due';
         subscription.updatedAt = new Date();
         await this.subscriptionRepository.update(subscription);
 
 
-        // TODO: Send email notification to user about payment failure
     }
 
     private async handleTrialWillEnd(stripeSubscription: Stripe.Subscription): Promise<void> {
@@ -277,14 +253,12 @@ export class HandleSubscriptionWebhookUseCase {
             return;
         }
 
-        // TODO: Send email notification to user about trial ending
     }
 
     private extractPlanFromSubscription(stripeSubscription: Stripe.Subscription): SubscriptionPlan {
         const priceId = stripeSubscription.items.data[0]?.price.id;
         const interval = stripeSubscription.items.data[0]?.price.recurring?.interval;
 
-        // Only two plans: monthly and yearly
         if (priceId && priceId === ENV_CONFIG.STRIPE_MONTHLY_PRICE_ID) {
             return 'monthly';
         }
@@ -292,14 +266,12 @@ export class HandleSubscriptionWebhookUseCase {
             return 'yearly';
         }
 
-        // Fallback to interval-based detection
         if (interval === 'month') {
             return 'monthly';
         } else if (interval === 'year') {
             return 'yearly';
         }
 
-        // Default to monthly if unable to determine
         console.warn(`Unable to determine plan for price ID: ${priceId}`);
         return 'monthly';
     }
@@ -313,7 +285,7 @@ export class HandleSubscriptionWebhookUseCase {
             'past_due': 'past_due',
             'trialing': 'trialing',
             'unpaid': 'unpaid',
-            'paused': 'canceled', // Map paused to canceled since we don't have a paused status
+            'paused': 'canceled',
         };
 
         return statusMap[stripeStatus] || 'canceled';

@@ -1,4 +1,3 @@
-// backend/src/domain/repositories/IAnnouncementRepository.ts
 import { ICommentableRepository } from './ICommentableRepository';
 import { Announcement } from '../entities/Announcement';
 

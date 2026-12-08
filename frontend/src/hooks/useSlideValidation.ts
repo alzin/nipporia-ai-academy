@@ -8,12 +8,6 @@ export const useSlideValidation = (slides: Slide[]) => {
   const validateSlide = (index: number, slide: Slide) => {
     const errors: string[] = [];
 
-    // Basic validation
-    // if (!slide.content.title?.trim() && slide.content.type !== 'code') {
-    //   errors.push('Title is required');
-    // }
-
-    // Type-specific validation
     switch (slide.content.type) {
       case 'image':
         if (!slide.content.content?.url?.trim()) {

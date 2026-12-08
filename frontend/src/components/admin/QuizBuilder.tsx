@@ -1,4 +1,3 @@
-// frontend/src/components/admin/QuizBuilder.tsx
 import React, { useState, useCallback, memo } from "react";
 import {
   Box,
@@ -68,7 +67,6 @@ export const QuizBuilder: React.FC<QuizBuilderProps> = memo(
         setQuestions((prev) => {
           const newQuestions = [...prev];
           newQuestions[index] = { ...newQuestions[index], [field]: value };
-          // Defer onChange to avoid sync update issues
           setTimeout(() => onChange(newQuestions, settings), 0);
           return newQuestions;
         });
@@ -106,7 +104,6 @@ export const QuizBuilder: React.FC<QuizBuilderProps> = memo(
           const newQuestions = [...prev];
           newQuestions[questionIndex].options.splice(optionIndex, 1);
 
-          // Adjust correct answer if needed
           const correctAnswer = newQuestions[questionIndex].correctAnswer;
           if (newQuestions[questionIndex].type === "single") {
             if (correctAnswer === optionIndex) {
@@ -118,7 +115,6 @@ export const QuizBuilder: React.FC<QuizBuilderProps> = memo(
               newQuestions[questionIndex].correctAnswer = correctAnswer - 1;
             }
           } else {
-            // Multiple choice
             const correctAnswers = correctAnswer as number[];
             newQuestions[questionIndex].correctAnswer = correctAnswers
               .filter((ans) => ans !== optionIndex)
@@ -242,7 +238,6 @@ export const QuizBuilder: React.FC<QuizBuilderProps> = memo(
     return (
       <Box>
         <Stack spacing={3}>
-          {/* Settings */}
           <Paper sx={{ p: 3 }}>
             <Typography variant="h6" gutterBottom>
               クイズの設定
@@ -277,7 +272,6 @@ export const QuizBuilder: React.FC<QuizBuilderProps> = memo(
             </Stack>
           </Paper>
 
-          {/* Questions */}
           {questions.map((question, qIndex) => (
             <Paper key={question.id} sx={{ p: 3 }}>
               <Stack spacing={3}>
@@ -440,7 +434,6 @@ export const QuizBuilder: React.FC<QuizBuilderProps> = memo(
             問題を追加
           </Button>
 
-          {/* Summary */}
           <Alert severity="info">
             <Typography variant="subtitle2">
               問題 {questions.length} 問・配点の合計{" "}

@@ -2,9 +2,6 @@ import { Box, Container } from "@mui/material";
 import { BrandLogo, LANDING_PATH } from "../common/BrandLogo";
 import { PhotoBand } from "../common/PhotoBand";
 
-// The same navy photo band as the landing page's hero, so the step from
-// 「アカウントを作る」 to this form looks like one site. The form card sits
-// over the lower edge of the band.
 export const AuthLayout = ({ children }: { children: React.ReactNode }) => (
   <Box
     sx={{

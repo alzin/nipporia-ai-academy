@@ -33,7 +33,7 @@ export const getDefaultContent = (type: SlideContent['type']): SlideContent => {
           type: 'single-choice',
           options: ['選択肢1', '選択肢2', '選択肢3', '選択肢4'],
           correctAnswer: 0,
-          correctAnswers: [0], // For multiple choice
+          correctAnswers: [0],
           explanation: '',
         },
         title: ''
@@ -92,7 +92,6 @@ export const getDefaultInteractiveItem = (type: string, itemIndex?: number) => {
       return { id, text: '', correctOrder: 0 };
 
     case 'hotspot': {
-      // Vary positions for multiple hotspots
       const positions = [
         { x: 25, y: 25 },
         { x: 75, y: 25 },

@@ -68,7 +68,6 @@ export const CourseManagement: React.FC = () => {
   const [, setLessons] = useState<Lesson[]>([]);
   const [courseDialog, setCourseDialog] = useState(false);
   const [editingCourse, setEditingCourse] = useState<Course | null>(null);
-  // Cover image: a picked file is uploaded when the course is saved.
   const [coverFile, setCoverFile] = useState<File | null>(null);
   const [coverRemoved, setCoverRemoved] = useState(false);
   const [savingCourse, setSavingCourse] = useState(false);
@@ -76,7 +75,6 @@ export const CourseManagement: React.FC = () => {
 
 
 
-  // Drag and drop state for courses
   const [draggedCourse, setDraggedCourse] = useState<Course | null>(null);
   const [dragOverCourseIndex, setDragOverCourseIndex] = useState<number | null>(null);
 
@@ -94,7 +92,6 @@ export const CourseManagement: React.FC = () => {
     freeLessonCount: 2,
   });
 
-  // Course Drag and Drop handlers
   const handleCourseDragStart = (e: React.DragEvent<HTMLDivElement>, course: Course) => {
     setDraggedCourse(course);
     e.dataTransfer.effectAllowed = "move";
@@ -143,24 +140,20 @@ export const CourseManagement: React.FC = () => {
       return;
     }
 
-    // Create new array with reordered courses
     const newCourses = [...courses];
     const [draggedItem] = newCourses.splice(dragIndex, 1);
     newCourses.splice(dropIndex, 0, draggedItem);
 
-    // Update order numbers
     const reorderedCourses = newCourses.map((course, index) => ({
       ...course,
       order: index + 1
     }));
 
-    // Optimistically update UI
     setCourses(reorderedCourses);
     setDraggedCourse(null);
     setDragOverCourseIndex(null);
 
     try {
-      // Update all affected courses in the backend
       const updatePromises = reorderedCourses.map(course =>
         api.put(`/admin/courses/${course.id}`, {
           ...course,
@@ -171,7 +164,6 @@ export const CourseManagement: React.FC = () => {
       await Promise.all(updatePromises);
     } catch (error) {
       console.error("Failed to reorder courses:", error);
-      // Revert on error
       fetchCourses();
       alert("並び順を保存できませんでした。もう一度お試しください。");
     }
@@ -179,7 +171,6 @@ export const CourseManagement: React.FC = () => {
 
 
 
-  // Helper functions (existing code)
   const resetCourseForm = () => {
     setCourseForm({
       title: "",
@@ -210,7 +201,6 @@ export const CourseManagement: React.FC = () => {
     setCoursesLoading(true);
     try {
       const response = await api.get("/courses");
-      // Sort courses by order if they have it, otherwise by creation date
       const sortedCourses = response.data.sort((a: Course, b: Course) => {
         if (a.order !== undefined && b.order !== undefined) {
           return a.order - b.order;
@@ -270,7 +260,6 @@ export const CourseManagement: React.FC = () => {
       setSaveError(
         `講座は保存しましたが、表紙の画像を保存できませんでした。${message ? `（${message}）` : ""}もう一度お試しください。`
       );
-      // Keep the dialog open on the saved course, so another try updates it instead of creating a copy.
       if (!editingCourse && courseId) {
         setEditingCourse({ id: courseId, ...courseForm, coverImageUrl: null });
       }
@@ -309,7 +298,6 @@ export const CourseManagement: React.FC = () => {
 
 
 
-  // Course list view with drag and drop
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
       <Stack
@@ -525,7 +513,6 @@ export const CourseManagement: React.FC = () => {
         ))}
       </Grid>
 
-      {/* Course Dialog */}
       <Dialog
         open={courseDialog}
         onClose={handleCloseCourseDialog}

@@ -1,4 +1,3 @@
-// frontend/src/components/layout/Layout.tsx
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -52,7 +51,6 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-// ホーム is the member's dashboard; visitors who are not signed in go back to the landing page.
 const getNavItems = (isAuthenticated: boolean) => [
   {
     title: 'ホーム',
@@ -87,7 +85,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
 
-  // Tour video for first-time login
   useEffect(() => {
     if (user) {
       Promise.all([dispatch(fetchTourVideo()), dispatch(fetchTourVideoStatus())]).catch(
@@ -127,9 +124,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const navItems = getNavItems(isAuthenticated);
   const homePath = navItems[0].path;
 
-  // Christmas campaign strip for people who are not members yet. Not on the lesson page
-  // (its height is fixed to the window) nor on the plan page (it has its own, larger box).
-  // Members are skipped once their subscription has been checked, so it never flashes for them.
   const authChecking = useSelector((state: RootState) => state.auth.authChecking);
   const paymentChecking = useSelector((state: RootState) => state.auth.paymentChecking);
   const hasAccessToCourses = useSelector((state: RootState) => state.auth.hasAccessToCourses);
@@ -345,7 +339,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         </Toolbar>
       </AppBar>
 
-      {/* Mobile navigation */}
       <Drawer
         variant="temporary"
         open={mobileOpen}

@@ -1,4 +1,3 @@
-// frontend/src/components/classroom/SimplePDFViewer.tsx
 import React, { useEffect, useState } from 'react';
 import {
     Box,
@@ -27,7 +26,6 @@ import {
 
 import { Document, Page, pdfjs } from 'react-pdf';
 
-// Configure PDF.js worker for CRA/Webpack 5
 pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 interface PDFViewerProps {
@@ -50,19 +48,16 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
     const [scale, setScale] = useState(isMobile ? 0.6 : isTablet ? 0.8 : 1.0);
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [inputPageNumber, setInputPageNumber] = useState('1');
-    // const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
         setNumPages(numPages);
-        // setIsLoading(false);
         setError(null);
     };
 
     const onDocumentLoadError = (error: Error) => {
         console.error('Error loading PDF:', error);
         setError('PDF を読み込めませんでした。時間をおいて、もう一度お試しください。');
-        // setIsLoading(false);
     };
 
     const changePage = (offset: number) => {
@@ -99,16 +94,11 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
         setScale((prevScale) => Math.max(prevScale - 0.2, 0.4));
     };
 
-    // In frontend/src/components/classroom/SimplePDFViewer.tsx
-
-    // Add this useEffect to listen for fullscreen changes
     useEffect(() => {
         const handleFullscreenChange = () => {
-            // Update state when fullscreen mode changes (e.g., when ESC is pressed)
             setIsFullscreen(!!document.fullscreenElement);
         };
 
-        // Listen for fullscreen change events
         document.addEventListener('fullscreenchange', handleFullscreenChange);
         document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
         document.addEventListener('mozfullscreenchange', handleFullscreenChange);
@@ -122,13 +112,11 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
         };
     }, []);
 
-    // Update the toggleFullscreen function
     const toggleFullscreen = () => {
         const element = document.getElementById('pdf-viewer-container');
         if (!element) return;
 
         if (!isFullscreen) {
-            // Entering fullscreen
             if (element.requestFullscreen) {
                 element.requestFullscreen().catch((err) => {
                     console.error('Error entering fullscreen:', err);
@@ -136,10 +124,8 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
             }
             setIsFullscreen(true);
         } else {
-            // Exiting fullscreen
             if (document.exitFullscreen && document.fullscreenElement) {
                 document.exitFullscreen().catch((err) => {
-                    // Silently catch the error if document is not active
                     console.log('Exit fullscreen error (likely already exited):', err);
                 });
             }
@@ -168,7 +154,6 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                 flexDirection: 'column',
             }}
         >
-            {/* Toolbar */}
             <Box
                 sx={{
                     p: 1,
@@ -185,7 +170,6 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                     flexWrap="wrap"
                     gap={1}
                 >
-                    {/* Page Navigation */}
                     <Stack direction="row" alignItems="center" spacing={1}>
                         <Tooltip title="最初のページ">
                             <IconButton
@@ -257,7 +241,6 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                         </Tooltip>
                     </Stack>
 
-                    {/* Zoom Controls */}
                     <Stack direction="row" alignItems="center" spacing={1}>
                         <Tooltip title="縮小">
                             <IconButton onClick={handleZoomOut} aria-label="縮小" sx={{ width: 44, height: 44 }}>
@@ -276,7 +259,6 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                         </Tooltip>
                     </Stack>
 
-                    {/* Actions */}
                     <Stack direction="row" spacing={1}>
                         {allowDownload && (
                             <Tooltip title="PDF をダウンロード">
@@ -301,7 +283,6 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                 </Stack>
             </Box>
 
-            {/* PDF Content */}
             <Box
                 sx={{
                     flexGrow: 1,
@@ -345,7 +326,6 @@ export const SimplePDFViewer: React.FC<PDFViewerProps> = ({
                 )}
             </Box>
 
-            {/* Mobile-friendly floating controls */}
             {isMobile && !error && (
                 <Paper
                     variant="outlined"

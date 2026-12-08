@@ -25,7 +25,6 @@ import {
 } from "@mui/icons-material";
 import { SlideComponentProps } from "../../types/slide.types";
 
-// Enhanced utility function to shuffle array with better randomization
 const shuffleArray = <T,>(array: T[]): T[] => {
   if (!array || array.length === 0) return [];
 
@@ -37,7 +36,6 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return shuffled;
 };
 
-// Type definitions for better type safety
 interface DragDropItem {
   id: string | number;
   text: string;
@@ -75,7 +73,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
   const [localValidation, setLocalValidation] = useState<any>(null);
   const [forceUpdate, setForceUpdate] = useState(0);
 
-  // Mobile detection
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const isSmallMobile = useMediaQuery(theme.breakpoints.down('sm'));
@@ -86,14 +83,12 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
   const showSlideFeeback = showFeedback[slideId];
   const validation = validationResults[slideId];
 
-  // Validate content structure
   const items = useMemo(() => {
     if (!content.items || !Array.isArray(content.items)) {
       console.warn("Invalid or missing items in drag-drop content");
       return [];
     }
 
-    // Validate each item has required properties
     return content.items.filter(
       (item) =>
         item &&
@@ -106,11 +101,9 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     );
   }, [content.items]);
 
-  // Create a stable correct answers mapping
   const correctAnswers = useMemo<CorrectAnswers>(() => {
     const answers: CorrectAnswers = {};
     items.forEach((item) => {
-      // Normalize strings by trimming whitespace and converting to lowercase for comparison
       const normalizedText = item.text.trim();
       const normalizedTarget = item.target.trim();
       answers[normalizedText] = normalizedTarget;
@@ -118,12 +111,10 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     return answers;
   }, [items]);
 
-  // Memoized shuffled items that re-shuffle when resetTrigger changes
   const shuffledItems = useMemo(() => {
     return shuffleArray(items);
   }, [items, resetTrigger]);
 
-  // Shuffled targets for the right side
   const shuffledTargets = useMemo(() => {
     const targets = items.map((item) => ({
       id: item.id,
@@ -132,7 +123,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     return shuffleArray(targets);
   }, [items, resetTrigger]);
 
-  // Clear auto-reset timer on unmount or when validation changes
   useEffect(() => {
     return () => {
       if (autoResetTimer) {
@@ -141,39 +131,33 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     };
   }, [autoResetTimer]);
 
-  // Sync local validation with props and handle state updates
   useEffect(() => {
-    // Only use parent validation if we don't have local validation or if it's a success
     if (validation && !localValidation) {
       setLocalValidation(validation);
       setForceUpdate((prev) => prev + 1);
     }
   }, [validation, showSlideFeeback]);
 
-  // Auto-reset effect when validation shows error - RESET IMMEDIATELY on wrong answer
   useEffect(() => {
-    // Clear any existing timer
     if (autoResetTimer) {
       clearTimeout(autoResetTimer);
       setAutoResetTimer(null);
     }
 
     if (localValidation?.type === "error" && showSlideFeeback) {
-      // Reset immediately when there's an error
       const timer = setTimeout(() => {
         handleReset();
         setIsValidating(false);
         setLocalValidation(null);
-      }, 2000); // Quick reset for wrong answers
+      }, 2000);
 
       setAutoResetTimer(timer);
     } else if (localValidation?.type === "success") {
       setIsValidating(false);
 
-      // Reset with celebration animation after success
       const successTimer = setTimeout(() => {
         handleReset();
-      }, 3000); // Longer delay for success to let user see the success message
+      }, 3000);
 
       setAutoResetTimer(successTimer);
     }
@@ -181,7 +165,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
 
   const handleDragStart = useCallback(
     (e: React.DragEvent, item: DragDropItem) => {
-      // Don't allow dragging if item is already matched or during validation
       if (userAnswer[item.text] || isValidating) {
         e.preventDefault();
         return;
@@ -191,7 +174,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", JSON.stringify(item));
 
-      // Add visual feedback with proper typing
       const target = e.currentTarget as HTMLElement;
       target.style.opacity = "0.5";
     },
@@ -202,7 +184,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     setDraggedItem(null);
     setIsDragOver(null);
 
-    // Reset visual feedback with proper typing
     const target = e.currentTarget as HTMLElement;
     target.style.opacity = "1";
   }, []);
@@ -215,7 +196,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
   const handleDragEnter = useCallback(
     (e: React.DragEvent, target: string) => {
       e.preventDefault();
-      // Only show drag over effect if target isn't already matched and not validating
       if (!Object.values(userAnswer).includes(target) && !isValidating) {
         setIsDragOver(target);
       }
@@ -224,7 +204,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
   );
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
-    // Only clear drag over if we're actually leaving the drop zone
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX;
     const y = e.clientY;
@@ -239,7 +218,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
       e.preventDefault();
       setIsDragOver(null);
 
-      // Don't allow drops during validation
       if (isValidating) {
         setDraggedItem(null);
         return;
@@ -254,18 +232,14 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
           return;
         }
 
-        // Don't allow drop if target is already occupied
         if (Object.values(userAnswer).includes(target)) {
           return;
         }
 
-        // Create new answer state
         const updatedAnswer = { ...userAnswer };
 
-        // Remove any previous mapping for this dragged item
         delete updatedAnswer[item.text];
 
-        // Add new mapping - ensure we use the exact text as it appears
         updatedAnswer[item.text] = target;
 
         setInteractiveAnswers((prev) => ({
@@ -288,18 +262,15 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     }
 
     setIsValidating(true);
-    setLocalValidation(null); // Clear previous validation
+    setLocalValidation(null);
 
-    // Use the pre-computed correct answers
     const correctAnswerForValidation = { ...correctAnswers };
 
 
-    // Check if all items are answered
     const userAnswerKeys = Object.keys(userAnswer);
     const expectedKeys = Object.keys(correctAnswerForValidation);
 
 
-    // Detailed validation of each answer
     let correctCount = 0;
     const detailedResults: string[] = [];
 
@@ -318,7 +289,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     const allCorrect = correctCount === expectedKeys.length;
 
 
-    // Create our own validation result
     const localValidationResult = {
       type: allCorrect ? ("success" as const) : ("error" as const),
       message: allCorrect
@@ -327,11 +297,9 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
       isValid: allCorrect,
     };
 
-    // Set our local validation immediately
     setLocalValidation(localValidationResult);
     setIsValidating(false);
 
-    // Also try to update parent state, but don't rely on it
     try {
       checkAnswer(slideId, userAnswer, correctAnswerForValidation, "drag-drop");
     } catch (error) {
@@ -339,19 +307,16 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     }
 
 
-    // Force a state update to ensure fresh validation
     setForceUpdate((prev) => prev + 1);
   }, [items, userAnswer, slideId, checkAnswer, correctAnswers]);
 
   const handleReset = useCallback(() => {
 
-    // Clear any existing timer
     if (autoResetTimer) {
       clearTimeout(autoResetTimer);
       setAutoResetTimer(null);
     }
 
-    // Reset all state
     setInteractiveAnswers((prev) => ({ ...prev, [slideId]: {} }));
     setDraggedItem(null);
     setIsDragOver(null);
@@ -361,10 +326,9 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     setForceUpdate((prev) => prev + 1);
   }, [slideId, setInteractiveAnswers, autoResetTimer]);
 
-  // Remove specific item from answers
   const handleRemoveMatch = useCallback(
     (itemText: string) => {
-      if (isValidating) return; // Don't allow removal during validation
+      if (isValidating) return;
 
       const updatedAnswer = { ...userAnswer };
       delete updatedAnswer[itemText];
@@ -377,14 +341,12 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
     [userAnswer, slideId, setInteractiveAnswers, isValidating]
   );
 
-  // Computed values
   const matchedCount = Object.keys(userAnswer).length;
   const totalCount = items.length;
   const isComplete = matchedCount === totalCount && totalCount > 0;
   const progressPercentage =
     totalCount > 0 ? (matchedCount / totalCount) * 100 : 0;
 
-  // Handle empty or invalid content
   if (items.length === 0) {
     return (
       <Box sx={{ padding: { xs: 2, md: 4 }, maxWidth: "900px", margin: "0 auto" }}>
@@ -419,8 +381,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
         sx={{
           textAlign: "center",
           mb: { xs: 3, md: 4 },
-          // color: "text.secondary",
-          // fontSize: { xs: "1rem", md: "1.1rem" },
           px: { xs: 1, sm: 0 }
         }}
       >
@@ -428,7 +388,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
           "左の項目を、右の対応するものへドラッグしてください。"}
       </Typography>
 
-      {/* Progress indicator with visual progress bar */}
       <Box sx={{ mb: { xs: 3, md: 4 } }}>
         <Box
           sx={{
@@ -467,7 +426,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
         />
       </Box>
 
-            {/* Feedback display - Prioritize local validation */}
       {showSlideFeeback && localValidation && (
         <Fade in key={`${forceUpdate}-${localValidation.type}`}>
           <Alert
@@ -508,7 +466,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
       )}
 
       <Grid container spacing={{ xs: 2, md: 4 }} sx={{ mb: { xs: 3, md: 4 } }}>
-        {/* Left side - Items to drag */}
         <Grid size={{ xs: 6, md: 6 }}>
           <Paper sx={{
             p: { xs: 2, md: 3 },
@@ -652,7 +609,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
           </Paper>
         </Grid>
 
-        {/* Right side - Drop targets */}
         <Grid size={{ xs: 6, md: 6 }}>
           <Paper sx={{
             p: { xs: 2, md: 3 },
@@ -790,7 +746,6 @@ export const DragDropSlide: React.FC<SlideComponentProps> = ({
         </Grid>
       </Grid>
 
-      {/* Action buttons */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}

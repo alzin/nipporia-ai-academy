@@ -1,10 +1,9 @@
-// backend/src/domain/repositories/IVideoRepository.ts
 import { Video } from '../entities/Video';
 
 export interface IVideoRepository {
   create(video: Video): Promise<Video>;
-  findFirst(): Promise<Video | null>; // Get the single video
+  findFirst(): Promise<Video | null>;
   update(video: Video): Promise<Video>;
-  delete(): Promise<boolean>; // Delete the single video
-  exists(): Promise<boolean>; // Check if video exists
+  delete(): Promise<boolean>;
+  exists(): Promise<boolean>;
 }

@@ -1,4 +1,3 @@
-// frontend/src/services/subscriptionService.ts
 import api from './api';
 
 export interface SubscriptionStatus {
@@ -7,7 +6,6 @@ export interface SubscriptionStatus {
     status: string | null;
     currentPlan: string | null;
     isTrialing: boolean;
-    // Free trial state (no credit card)
     isInFreeTrial: boolean;
     freeTrialExpired: boolean;
     freeTrialEndDate: Date | null;

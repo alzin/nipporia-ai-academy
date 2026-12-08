@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/SubscriptionRepository.ts
 import { Repository, In } from 'typeorm';
 import { AppDataSource } from '../config/database.config';
 import { SubscriptionEntity } from '../entities/Subscription.entity';
@@ -32,7 +31,6 @@ export class SubscriptionRepository implements ISubscriptionRepository {
         return entities.map(e => this.toDomain(e));
     }
 
-    // Updated to return single subscription or null (one-to-one)
     async findByUserId(userId: string): Promise<Subscription | null> {
         const entity = await this.repository.findOne({
             where: { userId }
@@ -40,7 +38,6 @@ export class SubscriptionRepository implements ISubscriptionRepository {
         return entity ? this.toDomain(entity) : null;
     }
 
-    // Updated to return single subscription or empty array (one-to-one)
     async findActiveByUserId(userId: string): Promise<Subscription | null> {
         const entity = await this.repository.findOne({
             where: {
@@ -76,7 +73,6 @@ export class SubscriptionRepository implements ISubscriptionRepository {
         return entity ? this.toDomain(entity) : null;
     }
 
-    // NEW METHOD: Find by email
     async findByEmail(email: string): Promise<Subscription | null> {
         const entity = await this.repository.findOne({
             where: { email }
@@ -84,21 +80,18 @@ export class SubscriptionRepository implements ISubscriptionRepository {
         return entity ? this.toDomain(entity) : null;
     }
 
-    // NEW METHOD: Upsert - create or update based on userId
     async upsert(subscription: Subscription): Promise<Subscription> {
         const existingEntity = await this.repository.findOne({
             where: { userId: subscription.userId }
         });
 
         if (existingEntity) {
-            // Update existing subscription
             const updatedEntity = this.toEntity(subscription);
-            updatedEntity.id = existingEntity.id; // Keep the same ID
-            updatedEntity.createdAt = existingEntity.createdAt; // Keep original creation date
+            updatedEntity.id = existingEntity.id;
+            updatedEntity.createdAt = existingEntity.createdAt;
             const saved = await this.repository.save(updatedEntity);
             return this.toDomain(saved);
         } else {
-            // Create new subscription
             return this.create(subscription);
         }
     }

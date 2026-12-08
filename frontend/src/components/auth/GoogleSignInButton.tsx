@@ -51,21 +51,14 @@ function getClientId(): Promise<string | null> {
 }
 
 interface Props {
-  /** Button wording: "signin" on the login page, "signup" on the registration page. */
   mode: "signin" | "signup";
 }
 
-/**
- * "Google で続ける" button (Google Identity Services). Renders nothing when the
- * server has no Google client ID configured. Signs in existing accounts and
- * creates new ones; afterwards it continues like a normal login.
- */
 export const GoogleSignInButton: React.FC<Props> = ({ mode }) => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const buttonRef = useRef<HTMLDivElement>(null);
   const [available, setAvailable] = useState(false);
-  // The login page already shows store errors; the registration page does not.
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -88,7 +81,6 @@ export const GoogleSignInButton: React.FC<Props> = ({ mode }) => {
       dispatch(fetchDashboardData());
       const plan = getStoredPlan();
       if (plan) {
-        // Came from a plan button on the landing page: continue to payment.
         window.location.href = `/subscription?plan=${plan}`;
       } else {
         navigate("/dashboard");
@@ -111,7 +103,6 @@ export const GoogleSignInButton: React.FC<Props> = ({ mode }) => {
         auto_select: false,
         cancel_on_tap_outside: true,
       });
-      // The wrapper is hidden until the button exists, so measure the card around it.
       const outer = buttonRef.current.parentElement?.parentElement;
       const width = Math.min(400, Math.max(200, outer?.clientWidth || 320));
       window.google.accounts.id.renderButton(buttonRef.current, {

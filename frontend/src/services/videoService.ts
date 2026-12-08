@@ -1,4 +1,3 @@
-// frontend/src/services/videoService.ts
 import api from './api';
 
 export enum VideoType {
@@ -21,18 +20,16 @@ export interface Video {
 }
 
 export interface CreateOrUpdateVideoData {
-  // title: string;
   description: string;
   videoUrl: string;
   videoType: VideoType;
   thumbnailUrl?: string;
-  // duration?: number;
   isActive?: boolean;
 }
 
 export interface TourVideoStatus {
   hasSeenTour: boolean;
-  shouldShowTour: boolean; // 🎯 TRUE = AUTO-SHOW MODAL
+  shouldShowTour: boolean;
 }
 
 export interface ApiResponse<T> {
@@ -42,7 +39,6 @@ export interface ApiResponse<T> {
 }
 
 export const videoService = {
-  // Admin video management
   async createOrUpdateVideo(data: CreateOrUpdateVideoData): Promise<ApiResponse<Video>> {
     const response = await api.post('/videos', data);
     return response.data;
@@ -63,7 +59,6 @@ export const videoService = {
     return response.data;
   },
 
-  // 🎯 FIRST-TIME LOGIN METHODS
   async getTourVideo(): Promise<ApiResponse<Video | null>> {
     const response = await api.get('/videos/tour');
     return response.data;
@@ -79,7 +74,6 @@ export const videoService = {
     return response.data;
   },
 
-  // Utility methods
   extractYouTubeVideoId(url: string): string | null {
     const regex = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
     const match = url.match(regex);

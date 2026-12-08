@@ -1,7 +1,3 @@
-// backend/src/application/services/LessonAccessService.ts
-// Single place that decides whether a lesson is free / locked for a viewer
-// and shapes the lesson payload accordingly. Used by GetCourseLessonsUseCase,
-// GetLessonByIdUseCase and CompleteLessonUseCase.
 import { Lesson } from '../../domain/entities/Lesson';
 import { Course } from '../../domain/entities/Course';
 import { Progress } from '../../domain/entities/Progress';
@@ -36,7 +32,6 @@ export interface UnlockedLessonView {
     isFree: boolean;
     isLocked: false;
     contentUrl?: string;
-    /** The video is in our bucket: play it through /api/media/lessons/:id/stream. */
     hasProtectedVideo?: boolean;
     contentData?: any;
     audioFiles: string[];
@@ -49,25 +44,17 @@ export interface UnlockedLessonView {
 
 export type LessonView = LockedLessonView | UnlockedLessonView;
 
-/** A lesson is free when it is flagged isFree or falls within the course's free lesson count. */
 export function isLessonFree(lesson: Lesson, course: Course | null): boolean {
     if (lesson.isFree) return true;
     const freeLessonCount = course?.freeLessonCount ?? 0;
     return lesson.order <= freeLessonCount;
 }
 
-/** Locked unless the lesson is free or the viewer has full access (active subscriber / ADMIN). */
 export function isLessonLocked(lesson: Lesson, course: Course | null, hasFullAccess: boolean): boolean {
     if (hasFullAccess) return false;
     return !isLessonFree(lesson, course);
 }
 
-/**
- * Shape a lesson for the API. Locked lessons never include contentUrl,
- * contentData, audioFiles or resources. Videos stored in our bucket never expose
- * their file URL either (only ADMIN gets it, for the edit form); the player asks
- * /api/media for an encrypted stream instead.
- */
 export function toLessonView(
     lesson: Lesson,
     course: Course | null,
@@ -120,7 +107,6 @@ export function toLessonView(
 export class LessonAccessService {
     constructor(private checkUserSubscriptionUseCase: CheckUserSubscriptionUseCase) { }
 
-    /** Guests: false. ADMIN: true. Otherwise: the existing subscription check (active / trialing). */
     async hasFullAccess(viewer: Viewer): Promise<boolean> {
         if (!viewer.userId) return false;
         if (viewer.role === 'ADMIN') return true;

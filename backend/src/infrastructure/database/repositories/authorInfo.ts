@@ -11,7 +11,6 @@ const toAuthor = (userId: string, profile?: ProfileEntity | null): IAuthor => ({
   avatar: profile?.avatarUrl || '',
 });
 
-/** One author: a single profile lookup (the users row was read before but never used). */
 export async function loadAuthor(profiles: Repository<ProfileEntity>, userId: string): Promise<IAuthor> {
   try {
     return toAuthor(userId, await profiles.findOne({ where: { userId } }));
@@ -21,11 +20,6 @@ export async function loadAuthor(profiles: Repository<ProfileEntity>, userId: st
   }
 }
 
-/**
- * Authors for a whole page of items in one query. Loading them one by one took two queries per
- * item (40 for a page of 20 posts), and with the database a network hop away that was most of
- * the time a community page took.
- */
 export async function loadAuthors(profiles: Repository<ProfileEntity>, userIds: string[]): Promise<Map<string, IAuthor>> {
   const ids = Array.from(new Set(userIds.filter(Boolean)));
   const map = new Map<string, IAuthor>();

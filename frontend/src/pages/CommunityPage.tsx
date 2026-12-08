@@ -19,10 +19,8 @@ const itemLabel = (tab: number) =>
   tab === 0 ? "お知らせ" : tab === 1 ? "投稿" : "フィードバック";
 
 export const CommunityPage: React.FC = () => {
-  // Custom hooks
   const { tabValue: requestedTab, handleTabChange } = useCommunityTabs();
   const { canWrite, isGuest } = useCommunityAccess();
-  // Feedback needs login to read; guests see announcements and posts only
   const tabValue = isGuest && requestedTab === 2 ? 1 : requestedTab;
   const { postsData, announcementsData, feedbackData, loadMore, resetData } =
     useCommunityData();
@@ -31,16 +29,13 @@ export const CommunityPage: React.FC = () => {
   const { snackbar, showSnackbar, closeSnackbar, handleErrorEffect } =
     useSnackbar();
 
-  // Get current user info
   const currentUserId = useSelector((state: RootState) => state.auth.user?.id);
   const userRole = useSelector((state: RootState) => state.auth.user?.role);
 
-  // Highlighted item state for URL sharing
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(
     null
   );
 
-  // Determine current state based on active tab
   const currentData =
     tabValue === 0
       ? announcementsData
@@ -49,19 +44,14 @@ export const CommunityPage: React.FC = () => {
       : feedbackData;
   const { loading, loadingMore, hasMore, error, items } = currentData;
 
-  // Handle infinite scroll
   const handleLoadMore = () => {
     loadMore(tabValue);
   };
 
-  // Reset data when changing tabs
   useEffect(() => {
     resetData(tabValue);
   }, [tabValue, resetData]);
 
-  // Shared link (?highlight=<id>): go to the item as soon as its card is on the page.
-  // (This used to wait a fixed 1 s after every list change and then scroll smoothly, so a
-  // shared link took 1–2 s longer than the load itself, and an older post was never found.)
   const pendingHighlight = useRef(
     new URLSearchParams(window.location.search).get("highlight")
   );
@@ -80,7 +70,6 @@ export const CommunityPage: React.FC = () => {
     if (itemElement) {
       pendingHighlight.current = null;
       setHighlightedItemId(id);
-      // Jump straight there, like an anchor link; the highlighted border shows where it is.
       itemElement.scrollIntoView({ behavior: "auto", block: "center" });
 
       clearHighlightTimer.current = setTimeout(() => {
@@ -95,7 +84,6 @@ export const CommunityPage: React.FC = () => {
       return;
     }
 
-    // Not on the pages loaded so far: load a few more, then give up quietly.
     if (items.length > 0 && hasMore && !loadingMore && extraPagesLoaded.current < 5) {
       extraPagesLoaded.current += 1;
       loadMore(tabValue);
@@ -106,12 +94,10 @@ export const CommunityPage: React.FC = () => {
 
   useEffect(() => () => clearTimeout(clearHighlightTimer.current), []);
 
-  // Handle errors with snackbar
   useEffect(() => {
     handleErrorEffect(error);
   }, [error, handleErrorEffect]);
 
-  // Handle edit item with snackbar feedback
   const handleEdit = async (
     itemId: string,
     newContent: string,
@@ -130,7 +116,6 @@ export const CommunityPage: React.FC = () => {
     }
   };
 
-  // Handle delete item with snackbar feedback
   const handleDelete = async (itemId: string) => {
     try {
       await handleDeleteItem(itemId, tabValue);
@@ -145,7 +130,6 @@ export const CommunityPage: React.FC = () => {
     }
   };
 
-  // Handle report item
   const handleReport = async (itemId: string, reason: string) => {
     try {
       showSnackbar("報告を受け付けました。ありがとうございます。", "info");
@@ -160,7 +144,6 @@ export const CommunityPage: React.FC = () => {
       maxWidth="md"
       sx={{ py: { xs: 2, sm: 3, md: 4 }, px: { xs: 1.5, sm: 3 } }}
     >
-      {/* The navbar already says コミュニティ, so the title is for screen readers and search only. */}
       <Typography
         component="h1"
         sx={{ position: "absolute", width: "1px", height: "1px", p: 0, m: "-1px", overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 }}
@@ -168,14 +151,11 @@ export const CommunityPage: React.FC = () => {
         コミュニティ
       </Typography>
 
-      {/* Error Alert */}
       <ErrorHandler snackbar={snackbar} onClose={closeSnackbar} error={error} />
 
-      {/* Create Post Card (shows for posts and feedback tabs) */}
       {(tabValue === 1 || tabValue === 2) &&
         (canWrite ? <PostInput onShowSnackbar={showSnackbar} /> : !isGuest && <JoinPrompt />)}
 
-      {/* Tabs */}
       <CommunityTabs
         value={tabValue}
         onChange={handleTabChange}
@@ -183,7 +163,6 @@ export const CommunityPage: React.FC = () => {
         showAnnouncements={tabValue === 0}
       />
 
-      {/* Render appropriate tab content */}
       {tabValue === 0 && (
         <AnnouncementsTab
           announcements={items}
@@ -236,7 +215,6 @@ export const CommunityPage: React.FC = () => {
         />
       )}
 
-      {/* Snackbar for feedback */}
       <ErrorHandler snackbar={snackbar} onClose={closeSnackbar} />
     </Container>
   );

@@ -1,4 +1,3 @@
-// frontend/src/components/video/VideoButton.tsx
 import React from 'react';
 import { IconButton, Tooltip, Badge, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { PlayCircleOutline } from '@mui/icons-material';
@@ -7,8 +6,8 @@ import { RootState, AppDispatch } from '../../store/store';
 import { setShowTourModal } from '../../store/slices/videoSlice';
 
 interface VideoButtonProps {
-  collapsed?: boolean; // Whether sidebar is collapsed
-  inSidebar?: boolean; // Whether this is in the sidebar or standalone
+  collapsed?: boolean;
+  inSidebar?: boolean;
 }
 
 const LABEL = 'サイトの使い方（動画）';
@@ -18,13 +17,12 @@ export const VideoButton: React.FC<VideoButtonProps> = ({ collapsed = false, inS
   const { video, tourVideoStatus } = useSelector((state: RootState) => state.videos);
 
   const handleOpenTourVideo = () => {
-    dispatch(setShowTourModal(true)); // Open modal manually
+    dispatch(setShowTourModal(true));
   };
 
   const hasUnviewedTour = tourVideoStatus && !tourVideoStatus.hasSeenTour;
   const hasActiveVideo = video && video.isActive;
 
-  // Don't show button if no active video
   if (!hasActiveVideo) {
     return null;
   }
@@ -61,7 +59,6 @@ export const VideoButton: React.FC<VideoButtonProps> = ({ collapsed = false, inS
     );
   }
 
-  // Standalone version (for header)
   return (
     <Tooltip title={LABEL}>
       <IconButton

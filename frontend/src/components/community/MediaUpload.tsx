@@ -56,8 +56,8 @@ const SUPPORTED_FORMATS = {
 };
 
 const MAX_SIZES = {
-  image: 10 * 1024 * 1024, // 10MB
-  video: 100 * 1024 * 1024, // 100MB
+  image: 10 * 1024 * 1024,
+  video: 100 * 1024 * 1024,
 };
 
 export const MediaUpload: React.FC<MediaUploadProps> = ({
@@ -226,7 +226,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
   const canAddMore = selectedMedia.length < maxFiles && !disabled;
   const hasFiles = selectedMedia.length > 0;
 
-  // Cleanup URLs on unmount
   useEffect(() => {
     return () => {
       selectedMedia.forEach(item => {
@@ -237,7 +236,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
     };
   }, []);
 
-  // Compact version for inline usage
   if (compact) {
     return (
       <Box>
@@ -292,7 +290,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
           )}
         </Stack>
 
-        {/* Error messages */}
         <AnimatePresence>
           {Object.keys(errors).length > 0 && (
             <motion.div
@@ -314,7 +311,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
     );
   }
 
-  // Full version
   const getUploadAreaContent = () => {
     if (!canAddMore && selectedMedia.length >= maxFiles) {
       return (
@@ -379,7 +375,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
         disabled={disabled || !canAddMore}
       />
 
-      {/* Upload area */}
       <Paper
         role="button"
         tabIndex={canAddMore ? 0 : -1}
@@ -447,7 +442,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
         </Collapse>
       </Paper>
 
-      {/* Error messages */}
       <AnimatePresence>
         {Object.keys(errors).length > 0 && (
           <motion.div
@@ -481,7 +475,6 @@ export const MediaUpload: React.FC<MediaUploadProps> = ({
         )}
       </AnimatePresence>
 
-      {/* Media grid */}
       {showPreview && hasFiles && (
         <Box
           sx={{

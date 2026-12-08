@@ -1,4 +1,3 @@
-// frontend/src/store/slices/profileSlice.ts
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { profileService, Profile, UpdateProfileData } from '../../services/profileService';
 

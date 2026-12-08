@@ -21,14 +21,12 @@ export class HandleWebhookUseCase {
         const event = this.paymentService.constructWebhookEvent(rawBody, signature);
         console.log(`📍 Webhook received: ${event.type}`);
 
-        // Initialize the subscription webhook handler
         const subscriptionWebhookHandler = new HandleSubscriptionWebhookUseCase(
             this.subscriptionRepository,
             this.userRepository,
             this.paymentService
         );
 
-        // Handle subscription-related events with the use case
         const subscriptionEvents = [
             'checkout.session.completed',
             'customer.subscription.created',

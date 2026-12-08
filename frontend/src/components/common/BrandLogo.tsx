@@ -2,17 +2,13 @@ import { Box } from "@mui/material";
 import { Link } from "react-router-dom";
 import { brandFontFamily, colors } from "../../theme/theme";
 
-/** The landing page (served by Express, not by the React router). */
 export const LANDING_PATH = "/claude-code";
 
 interface IBrandLogoProps {
-  /** Where the logo links to. Leave empty for a plain (non-link) logo. */
   to?: string;
-  /** Hide " AI Academy" on very narrow screens, as the landing page does. */
   compact?: boolean;
 }
 
-/** The landing page's logo: a navy square with a yellow graduation cap, then the name. */
 export const BrandLogo = ({ to, compact = false }: IBrandLogoProps) => {
   const content = (
     <>
@@ -30,7 +26,6 @@ export const BrandLogo = ({ to, compact = false }: IBrandLogoProps) => {
           flexShrink: 0,
         }}
       >
-        {/* Lucide "graduation-cap" (ISC licence), the same icon as on the landing page. */}
         <svg
           width="20"
           height="20"
@@ -72,7 +67,6 @@ export const BrandLogo = ({ to, compact = false }: IBrandLogoProps) => {
     borderRadius: 1,
   } as const;
 
-  // The landing page is a static page outside the React app, so it needs a full page load.
   if (to && to.startsWith(LANDING_PATH)) {
     return (
       <Box component="a" href={to} aria-label="Nipporia AI Academy" sx={sx}>

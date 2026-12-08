@@ -47,7 +47,6 @@ export class Feedback implements IFeedback {
     this.isLiked = !this.isLiked;
   }
 
-  // Add methods for comments count
   incrementCommentsCount(): void {
     this.commentsCount++;
   }

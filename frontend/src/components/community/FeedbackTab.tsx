@@ -58,7 +58,6 @@ export const FeedbackTab: React.FC<FeedbackTabProps> = ({
 }) => {
   useInfiniteScroll(onLoadMore, hasMore, loadingMore);
 
-  // Show loading only on initial load
   if (loading && feedback.length === 0) {
     return (
       <PostSkeletons />
@@ -67,8 +66,6 @@ export const FeedbackTab: React.FC<FeedbackTabProps> = ({
 
   return (
     <>
-      {/* Items */}
-      {/* initial={false}: the first page appears in place of the skeletons without sliding in. */}
       <AnimatePresence initial={false}>
         {feedback.map((feedbackItem) => (
           <PostCard
@@ -102,7 +99,6 @@ export const FeedbackTab: React.FC<FeedbackTabProps> = ({
         </Box>
       )}
 
-      {/* Loading More Indicator */}
       {loadingMore && (
         <Fade in={loadingMore}>
           <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
@@ -116,7 +112,6 @@ export const FeedbackTab: React.FC<FeedbackTabProps> = ({
         </Fade>
       )}
 
-      {/* End of Items Indicator */}
       {!hasMore && feedback.length > 0 && !loading && (
         <Fade in={true}>
           <Box sx={{ textAlign: "center", py: 4 }}>

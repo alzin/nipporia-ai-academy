@@ -1,4 +1,3 @@
-// frontend/src/components/slides/MatchingSlide.tsx
 import React, { useState, useEffect, useRef } from "react";
 import {
   Box,
@@ -25,7 +24,6 @@ import {
 } from "@mui/icons-material";
 import { SlideComponentProps } from "../../types/slide.types";
 
-// Utility function to shuffle array
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -66,11 +64,9 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
   const showSlideFeeback = showFeedback[slideId];
   const validation = validationResults[slideId];
 
-  // Canvas ref for drawing lines
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Initialize shuffled arrays
   useEffect(() => {
     if (content.items && content.items.length > 0) {
       const leftItems = content.items.map((item: any, index: number) => ({
@@ -90,7 +86,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
     }
   }, [content.items, resetTrigger]);
 
-  // Cleanup audio on unmount
   useEffect(() => {
     return () => {
       if (currentAudio) {
@@ -100,16 +95,13 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
     };
   }, [currentAudio]);
 
-  // Play audio function
   const playAudio = (audioUrl: string, index: number) => {
-    // Stop any currently playing audio
     if (currentAudio) {
       currentAudio.pause();
       currentAudio.src = '';
     }
 
     if (playingAudio === index) {
-      // Stop if clicking the same audio
       setPlayingAudio(null);
       setCurrentAudio(null);
       return;
@@ -136,7 +128,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
     });
   };
 
-  // Handle selection
   const handleLeftClick = (index: number) => {
 
     if (selectedLeft === index) {
@@ -165,19 +156,16 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
     const leftItem = shuffledLeft[leftIdx];
     const rightItem = shuffledRight[rightIdx];
 
-    // Check if either item is already connected
     const existingConnection = connections.find(
       conn => conn.leftIndex === leftIdx || conn.rightIndex === rightIdx
     );
 
     if (existingConnection) {
-      // Remove existing connection
       setConnections(prev => prev.filter(
         conn => conn.leftIndex !== leftIdx && conn.rightIndex !== rightIdx
       ));
     }
 
-    // Add new connection
     const newConnection: Connection = {
       leftIndex: leftIdx,
       rightIndex: rightIdx,
@@ -228,7 +216,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
     setCurrentAudio(null);
   };
 
-  // Draw connection lines (desktop only)
   useEffect(() => {
     if (!isMobile && canvasRef.current && containerRef.current) {
       const canvas = canvasRef.current;
@@ -237,14 +224,11 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
 
       if (!ctx) return;
 
-      // Set canvas size
       canvas.width = container.offsetWidth;
       canvas.height = container.offsetHeight;
 
-      // Clear canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Draw connections
       connections.forEach(conn => {
         const leftEl = document.getElementById(`left-${conn.leftIndex}`);
         const rightEl = document.getElementById(`right-${conn.rightIndex}`);
@@ -266,7 +250,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
           ctx.lineWidth = 3;
           ctx.stroke();
 
-          // Draw endpoints
           ctx.beginPath();
           ctx.arc(startX, startY, 5, 0, 2 * Math.PI);
           ctx.fillStyle = theme.palette.primary.main;
@@ -280,7 +263,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
     }
   }, [connections, isMobile, theme]);
 
-  // Check if an item is connected
   const isLeftConnected = (index: number) =>
     connections.some(conn => conn.leftIndex === index);
 
@@ -308,61 +290,17 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
         sx={{
           textAlign: "center",
           mb: 4,
-          // color: "text.secondary",
-          // fontSize: { xs: "1rem", sm: "1.1rem" },
         }}
       >
         {content.instruction || "左と右から、対応するものを選んで組み合わせてください"}
       </Typography>
 
-      {/* Instructions Alert */}
       <Alert severity="info" sx={{ mb: 3, borderRadius: 2 }}>
         <Typography variant="body2">
           左右から1つずつクリックすると、組み合わせができます。
         </Typography>
       </Alert>
 
-      {/* Progress indicator */}
-      {/* <Paper sx={{
-        p: 2,
-        mb: 3,
-        bgcolor: "primary.50",
-        borderRadius: 2
-      }}>
-        <Stack
-          direction={isSmallMobile ? "column" : "row"}
-          justifyContent="space-between"
-          alignItems="center"
-          spacing={1}
-        >
-          <Typography variant="body2" fontWeight={500}>
-            Connections: {connections.length} of {content.items?.length || 0}
-          </Typography>
-          {connections.length > 0 && (
-            <Stack direction="row" spacing={1} flexWrap="wrap">
-              {connections.map((conn, idx) => (
-                <Chip
-                  key={idx}
-                  label={`${conn.leftText} ↔️ 🔊`}
-                  size="small"
-                  onDelete={() => removeConnection(conn)}
-                  sx={{
-                    m: 0.5,
-                    maxWidth: isSmallMobile ? '150px' : 'auto',
-                    '& .MuiChip-label': {
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap'
-                    }
-                  }}
-                />
-              ))}
-            </Stack>
-          )}
-        </Stack>
-      </Paper> */}
-
-      {/* Matching Area */}
       <Box ref={containerRef} sx={{ position: 'relative', mb: 4 }}>
         {!isMobile && (
           <canvas
@@ -378,7 +316,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
         )}
 
         <Grid container spacing={isMobile ? 2 : 4}>
-          {/* Left side - Characters */}
           <Grid size={{ xs: 6 }}>
             <Paper sx={{
               p: { xs: 1.5, sm: 2, md: 3 },
@@ -462,7 +399,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
             </Paper>
           </Grid>
 
-          {/* Right side - Sounds */}
           <Grid size={{ xs: 6 }}>
             <Paper sx={{
               p: { xs: 1.5, sm: 2, md: 3 },
@@ -531,7 +467,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
                       alignItems="center"
                       justifyContent="center"
                     >
-                      {/* Play Audio Button (only when audio is set) */}
                       {item.audioUrl && (
                       <IconButton
                         size={isSmallMobile ? "medium" : "large"}
@@ -566,7 +501,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
                       </IconButton>
                       )}
 
-                      {/* Sound Label (if provided) */}
                       {item.text && (
                         <Typography
                           variant={isSmallMobile ? "body2" : "body1"}
@@ -612,7 +546,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
         </Grid>
       </Box>
 
-      {/* Action Buttons */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}
@@ -649,7 +582,6 @@ export const MatchingSlide: React.FC<SlideComponentProps> = ({
         </Button>
       </Stack>
 
-      {/* Feedback */}
       {showSlideFeeback && validation && (
         <Fade in>
           <Alert

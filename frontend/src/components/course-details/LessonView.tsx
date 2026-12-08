@@ -11,7 +11,6 @@ interface LessonViewProps {
   selectedLesson: Lesson | null;
   selectedCourse: Course | null;
   onComplete: (score?: number) => void;
-  /** false for guests: progress can't be saved */
   canComplete: boolean;
   isLoadingNextLesson?: boolean;
 }
@@ -24,7 +23,6 @@ export const LessonView: React.FC<LessonViewProps> = ({
 }) => {
   const selectedCourseColors = getCourseColors();
 
-  // Loading state when completing lesson and fetching next
   if (isLoadingNextLesson) {
     return (
       <Paper

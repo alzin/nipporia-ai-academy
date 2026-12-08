@@ -59,7 +59,6 @@ export const PostsTab: React.FC<PostsTabProps> = ({
 }) => {
   useInfiniteScroll(onLoadMore, hasMore, loadingMore);
 
-  // Show loading only on initial load
   if (loading && posts.length === 0) {
     return (
       <PostSkeletons />
@@ -68,8 +67,6 @@ export const PostsTab: React.FC<PostsTabProps> = ({
 
   return (
     <>
-      {/* Items */}
-      {/* initial={false}: the first page appears in place of the skeletons without sliding in. */}
       <AnimatePresence initial={false}>
         {posts.map((post) => (
           <PostCard
@@ -103,7 +100,6 @@ export const PostsTab: React.FC<PostsTabProps> = ({
         </Box>
       )}
 
-      {/* Loading More Indicator */}
       {loadingMore && (
         <Fade in={loadingMore}>
           <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
@@ -117,7 +113,6 @@ export const PostsTab: React.FC<PostsTabProps> = ({
         </Fade>
       )}
 
-      {/* End of Items Indicator */}
       {!hasMore && posts.length > 0 && !loading && (
         <Fade in={true}>
           <Box sx={{ textAlign: "center", py: 4 }}>

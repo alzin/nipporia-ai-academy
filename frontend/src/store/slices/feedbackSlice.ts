@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk, PayloadAction, createAction } from '@red
 import { feedbackService, Feedback } from '../../services/feedbackService';
 import api from '../../services/api';
 import { Comment, CreateCommentData, UpdateCommentData } from '../../services/commentService';
-import { RootState } from '../store'; // Import RootState to type getState
+import { RootState } from '../store';
 
 interface FeedbackState {
   feedback: Feedback[];
@@ -30,7 +30,6 @@ const initialState: FeedbackState = {
   commentError: null,
 };
 
-// Async thunks for feedback operations
 export const fetchFeedback = createAsyncThunk(
   'feedback/fetchFeedback',
   async ({ page = 1, limit = 20, append = false }: {
@@ -46,7 +45,7 @@ export const fetchFeedback = createAsyncThunk(
 export const loadMoreFeedback = createAsyncThunk(
   'feedback/loadMoreFeedback',
   async (_, { getState }) => {
-    const state = getState() as RootState; // Use RootState
+    const state = getState() as RootState;
     const nextPage = state.feedback.currentPage + 1;
 
     const response = await feedbackService.getFeedback(nextPage, 20);
@@ -105,7 +104,6 @@ export const deleteFeedback = createAsyncThunk(
   }
 );
 
-// Comment actions for feedback
 export const fetchFeedbackComments = createAsyncThunk(
   'feedback/fetchComments',
   async ({ feedbackId, page = 1, limit = 20, includeReplies = true }: {
@@ -202,12 +200,10 @@ export const fetchFeedbackCommentCount = createAsyncThunk(
   }
 );
 
-// New Reducer actions for optimistic UI updates
 export const startEditFeedbackComment = createAction<{ feedbackId: string; commentId: string }>('feedback/startEditComment');
 export const startDeleteFeedbackComment = createAction<{ feedbackId: string; commentId: string }>('feedback/startDeleteComment');
 
 
-// Helper functions for nested comment operations (reusing from community slice)
 const findAndUpdateComment = (comments: Comment[], commentId: string, updatedComment: Comment): Comment[] => {
   return comments.map(comment => {
     if (comment.id === commentId) {
@@ -359,7 +355,6 @@ const feedbackSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Fetch feedback
       .addCase(fetchFeedback.pending, (state, action) => {
         const page = action.meta.arg.page ?? 1;
         const append = action.meta.arg.append ?? false;
@@ -399,7 +394,6 @@ const feedbackSlice = createSlice({
         state.error = 'フィードバックを読み込めませんでした。もう一度お試しください。';
       })
 
-      // Load more feedback
       .addCase(loadMoreFeedback.pending, (state) => {
         state.loadingMore = true;
         state.error = null;
@@ -423,13 +417,11 @@ const feedbackSlice = createSlice({
         state.error = '続きを読み込めませんでした。もう一度お試しください。';
       })
 
-      // Create feedback
       .addCase(createFeedback.fulfilled, (state, action) => {
         state.feedback.unshift(action.payload);
         state.totalFeedback++;
       })
 
-      // Toggle like
       .addCase(toggleFeedbackLike.fulfilled, (state, action) => {
         const feedbackIndex = state.feedback.findIndex(f => f.id === action.payload.feedbackId);
         if (feedbackIndex !== -1) {
@@ -438,7 +430,6 @@ const feedbackSlice = createSlice({
         }
       })
 
-      // Edit feedback
       .addCase(editFeedback.pending, (state, action) => {
         const feedbackIndex = state.feedback.findIndex(f => f.id === action.meta.arg.feedbackId);
         if (feedbackIndex !== -1) {
@@ -472,7 +463,6 @@ const feedbackSlice = createSlice({
         state.editError = action.payload as string;
       })
 
-      // Delete feedback
       .addCase(deleteFeedback.pending, (state, action) => {
         const feedbackIndex = state.feedback.findIndex(f => f.id === action.meta.arg);
         if (feedbackIndex !== -1) {
@@ -493,7 +483,6 @@ const feedbackSlice = createSlice({
         state.deleteError = action.payload as string;
       })
       
-      // Comments (similar to community slice)
       .addCase(fetchFeedbackComments.pending, (state, action) => {
         const feedbackIndex = state.feedback.findIndex(f => f.id === action.meta.arg.feedbackId);
         if (feedbackIndex !== -1) {
@@ -537,7 +526,6 @@ const feedbackSlice = createSlice({
         state.commentError = action.payload as string;
       })
 
-      // Create comment
       .addCase(createFeedbackComment.fulfilled, (state, action) => {
         const feedbackIndex = state.feedback.findIndex(f => f.id === action.payload.feedbackId);
         if (feedbackIndex !== -1) {
@@ -567,7 +555,6 @@ const feedbackSlice = createSlice({
         state.commentError = action.payload as string;
       })
 
-      // Update comment
       .addCase(updateFeedbackComment.pending, (state, action) => {
         for (const feedbackItem of state.feedback) {
           if (feedbackItem.comments) {
@@ -593,7 +580,6 @@ const feedbackSlice = createSlice({
         state.commentError = action.payload as string;
       })
 
-      // Delete comment
       .addCase(deleteFeedbackComment.pending, (state, action) => {
         const { feedbackId, commentId } = action.meta.arg;
         const feedbackIndex = state.feedback.findIndex(f => f.id === feedbackId);
@@ -638,7 +624,6 @@ const feedbackSlice = createSlice({
         state.commentError = action.payload as string;
       })
       
-      // Comment count
       .addCase(fetchFeedbackCommentCount.fulfilled, (state, action) => {
         const feedbackIndex = state.feedback.findIndex(f => f.id === action.payload.feedbackId);
         if (feedbackIndex !== -1) {
@@ -646,9 +631,7 @@ const feedbackSlice = createSlice({
         }
       })
       .addCase(fetchFeedbackCommentCount.rejected, (state, action) => {
-        // Error silently handled
       })
-      // Add extra reducers to handle optimistic updates for comments
       .addCase(startEditFeedbackComment, (state, action) => {
         const { feedbackId, commentId } = action.payload;
         const feedbackItem = state.feedback.find(f => f.id === feedbackId);

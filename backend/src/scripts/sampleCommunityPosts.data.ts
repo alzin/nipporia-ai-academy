@@ -1,30 +1,20 @@
-// Content of the example threads in the community.
-// Every author is a made-up sample account. No real learners,
-// no real names, no results or testimonials. Facts were checked against
-// https://code.claude.com/docs/ja/ (and docs.github.com/ja for GitHub Pages).
-// Times are Japan time (JST); the seed script stores them as UTC like the app does.
-
 export interface SampleAuthor {
   key: string;
   name: string;
-  /** Profile photo in src/scripts/sample-media/ (AI-made faces of people who do not exist, or drawings). None: the first letter is shown. */
   avatar?: string;
 }
 
 export interface SampleComment {
-  author: string; // SampleAuthor.key
-  at: string; // JST, 'YYYY-MM-DD HH:MM'
-  text: string;
-}
-
-// In each thread, comments[0] is the teacher's answer; the comments after it are shown
-// as replies under that answer (the UI lists top-level comments newest first).
-export interface SampleThread {
-  key: string; // stable id suffix, e.g. '01'
   author: string;
   at: string;
   text: string;
-  /** File names in src/scripts/sample-media/ */
+}
+
+export interface SampleThread {
+  key: string;
+  author: string;
+  at: string;
+  text: string;
   media?: string[];
   likedBy: string[];
   comments: SampleComment[];

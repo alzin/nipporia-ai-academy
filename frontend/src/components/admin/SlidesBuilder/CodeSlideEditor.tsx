@@ -150,7 +150,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
 
     const handleRunCode = () => {
       setIsRunning(true);
-      // Simulate code execution
       setTimeout(() => {
         setIsRunning(false);
       }, 2000);
@@ -158,7 +157,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
 
     return (
       <Stack spacing={3}>
-        {/* Basic Code Info */}
         <TextField
           fullWidth
           label="タイトル"
@@ -177,7 +175,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
           rows={2}
         />
 
-        {/* Language Selection */}
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, sm: 6 }}>
             <FormControl fullWidth>
@@ -188,7 +185,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
                 onChange={(e) =>
                   updateCodeContent({
                     language: e.target.value,
-                    // Set example code if current code is empty or default
                     ...((!codeContent.code ||
                       codeContent.code.includes("Enter your code here") ||
                       codeContent.code.includes("ここにコードを入力します")) && {
@@ -241,7 +237,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
           </Grid>
         </Grid>
 
-        {/* Code Editor Tabs */}
         <Card variant="outlined">
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <Tabs
@@ -256,7 +251,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
 
           <TabPanel value={tabValue} index={0}>
             <Stack spacing={2}>
-              {/* Code Editor Header */}
               <Stack
                 direction="row"
                 justifyContent="space-between"
@@ -300,7 +294,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
                 </Stack>
               </Stack>
 
-              {/* Code Input */}
               <TextField
                 fullWidth
                 multiline
@@ -338,7 +331,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
 
           <TabPanel value={tabValue} index={1}>
             <Stack spacing={2}>
-              {/* Preview Header */}
               <Stack
                 direction="row"
                 justifyContent="space-between"
@@ -368,7 +360,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
                 </Stack>
               </Stack>
 
-              {/* Code Preview */}
               <Box
                 sx={{
                   bgcolor: selectedTheme?.color || "#1e1e1e",
@@ -392,7 +383,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
                 </pre>
               </Box>
 
-              {/* Output Preview */}
               {isRunning ? (
                 <Alert severity="info">
                   <Typography variant="body2">実行中…</Typography>
@@ -571,7 +561,6 @@ export const CodeSlideEditor: React.FC<CodeSlideEditorProps> = memo(
           </TabPanel>
         </Card>
 
-        {/* Code Comments/Notes */}
         <TextField
           fullWidth
           multiline

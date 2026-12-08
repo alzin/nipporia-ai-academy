@@ -1,4 +1,3 @@
-// backend/src/infrastructure/web/controllers/comment.controller.ts
 import { NextFunction, Response } from "express";
 import { AuthRequest } from "../middleware/auth.middleware";
 import { GetCommentsByPostUseCase } from "../../../application/use-cases/comment/GetCommentsByPostUseCase";

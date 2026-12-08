@@ -13,7 +13,6 @@ export const errorHandler = (
   res: Response,
   next: NextFunction
 ): void => {
-  // Log the error details for debugging
   console.error('Error:', {
     message: err.message,
     stack: err.stack,
@@ -22,7 +21,6 @@ export const errorHandler = (
     body: req.body
   });
 
-  // Determine the status code
   let statusCode = 500;
   if (err instanceof AuthenticationError) {
     statusCode = err.statusCode;
@@ -36,11 +34,6 @@ export const errorHandler = (
     statusCode = 401;
   }
 
-  // else if (err.message.includes('Invalid') || err.message.includes('Unauthorized')) {
-  //   statusCode = 401;
-  // }
-
-  // Send the error response
   res.status(statusCode).json({
     error: {
       message: err.message,

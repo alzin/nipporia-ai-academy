@@ -1,4 +1,3 @@
-// frontend/src/services/feedbackService.ts
 import api from './api';
 
 export interface Feedback {
@@ -18,7 +17,6 @@ export interface Feedback {
   updatedAt: string;
   isEditing?: boolean;
   isDeleting?: boolean;
-  // UI state properties for comments (similar to Post interface)
   comments?: any[];
   commentsLoading?: boolean;
   commentsPage?: number;
@@ -61,7 +59,6 @@ export interface MediaUploadResponse {
 }
 
 export const feedbackService = {
-  // Media upload/delete (reusing community endpoints as they're generic)
   async uploadMedia(files: File[]): Promise<MediaUploadResponse> {
     if (!files || files.length === 0) {
       throw new Error('No files provided for upload');
@@ -87,7 +84,6 @@ export const feedbackService = {
     return response.data;
   },
 
-  // Feedback CRUD operations
   async getFeedback(page: number = 1, limit: number = 20): Promise<FeedbackPaginatedResponse> {
     try {
       const response = await api.get('/feedback', {
@@ -180,7 +176,6 @@ export const feedbackService = {
     }
   },
 
-  // Comments operations (using feedback endpoints)
   async getCommentsByFeedback(
     feedbackId: string,
     page: number = 1,
@@ -233,7 +228,6 @@ export const feedbackService = {
     }
   },
 
-  // Validation helpers (similar to communityService)
   validateMediaFile(file: File): { valid: boolean; error?: string } {
     const allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     const allowedVideoTypes = ['video/mp4', 'video/mpeg', 'video/quicktime', 'video/webm'];
@@ -246,8 +240,8 @@ export const feedbackService = {
       };
     }
 
-    const maxImageSize = 10 * 1024 * 1024; // 10MB
-    const maxVideoSize = 100 * 1024 * 1024; // 100MB
+    const maxImageSize = 10 * 1024 * 1024;
+    const maxVideoSize = 100 * 1024 * 1024;
     const maxSize = file.type.startsWith('image/') ? maxImageSize : maxVideoSize;
 
     if (file.size > maxSize) {

@@ -1,4 +1,3 @@
-// backend/src/infrastructure/database/repositories/FeedbackRepository.ts
 import { Repository } from 'typeorm';
 import { loadAuthor, loadAuthors } from './authorInfo';
 import { AppDataSource } from '../config/database.config';
@@ -30,9 +29,8 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
     const entity = this.toEntity(feedback);
     const saved = await this.repository.save(entity);
 
-    // Fetch author info for the created feedback
     const author = await this.getAuthorInfo(saved.userId);
-    return this.toDomain(saved, author, false, 0); // New feedback has 0 comments
+    return this.toDomain(saved, author, false, 0);
   }
 
   async findById(id: string, currentUserId?: string): Promise<Feedback | null> {
@@ -53,7 +51,6 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
     });
 
     const feedbackIds = entities.map(e => e.id);
-    // Likes, comment counts and authors don't depend on each other: one round trip, not three.
     const [likedFeedbackIds, commentsCountMap, authors] = await Promise.all([
       currentUserId ? this.feedbackLikeRepository.findLikedFeedbackByUser(currentUserId, feedbackIds) : Promise.resolve([] as string[]),
       this.getCommentsCountForFeedback(feedbackIds),
@@ -79,10 +76,8 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
 
   async delete(id: string): Promise<boolean> {
     try {
-      // First delete all comments for this feedback
-      await this.commentRepository.delete({ postId: id }); // Assuming comments use postId field for both posts and feedback
+      await this.commentRepository.delete({ postId: id });
 
-      // Then delete the feedback itself
       const result = await this.repository.delete(id);
       return result.affected !== 0;
     } catch (error) {
@@ -101,13 +96,11 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
     return this.findById(id);
   }
 
-  // Comments count methods
   async getCommentsCount(feedbackId: string): Promise<number> {
     const count = await this.commentRepository.count({
-      where: { postId: feedbackId } // Assuming comments use postId field for both posts and feedback
+      where: { postId: feedbackId }
     });
 
-    // Ensure it's a number
     return typeof count === 'string' ? parseInt(count, 10) : count;
   }
 
@@ -124,10 +117,8 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
 
     const countMap = new Map<string, number>();
 
-    // Initialize all feedback with 0 comments
     feedbackIds.forEach(id => countMap.set(id, 0));
 
-    // Set actual counts
     counts.forEach(({ postId, count }) => {
       countMap.set(postId, parseInt(count, 10));
     });

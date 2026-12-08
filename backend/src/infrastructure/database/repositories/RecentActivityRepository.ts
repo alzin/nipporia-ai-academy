@@ -44,7 +44,6 @@ export class RecentActivityRepository implements IRecentActivityRepository {
     ): Promise<PaginatedActivities> {
         const queryBuilder = this.repository.createQueryBuilder('activity');
 
-        // Apply filters
         if (filters.userId) {
             queryBuilder.andWhere('activity.userId = :userId', { userId: filters.userId });
         }
@@ -62,7 +61,6 @@ export class RecentActivityRepository implements IRecentActivityRepository {
             });
         }
 
-        // Order and pagination
         queryBuilder
             .orderBy('activity.createdAt', 'DESC')
             .skip((page - 1) * limit)

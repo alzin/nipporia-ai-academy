@@ -69,7 +69,6 @@ const activitySlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            // My Activities
             .addCase(fetchMyActivities.pending, (state) => {
                 state.loading = true;
                 state.error = null;
@@ -82,7 +81,6 @@ const activitySlice = createSlice({
                 state.loading = false;
                 state.error = action.error.message || 'Failed to fetch activities';
             })
-            // User Activities
             .addCase(fetchUserActivities.fulfilled, (state, action) => {
                 state.userActivities = action.payload.activities;
                 state.pagination = {
@@ -91,7 +89,6 @@ const activitySlice = createSlice({
                     totalPages: action.payload.totalPages,
                 };
             })
-            // Global Activities
             .addCase(fetchGlobalActivities.fulfilled, (state, action) => {
                 state.globalActivities = action.payload;
             });

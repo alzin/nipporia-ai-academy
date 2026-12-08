@@ -30,16 +30,14 @@ interface ValidationResult {
   message: string;
 }
 
-// Each *instance* of a word (including duplicates) is a token
 interface WordToken {
-  id: string;          // unique instance id
-  text: string;        // the visible word
-  isCorrect: boolean;  // whether it belongs to the correct pool (not a distractor)
+  id: string;
+  text: string;
+  isCorrect: boolean;
   kind: 'correct' | 'distractor';
-  srcIndex: number;    // original index within its source array (for stable ids)
+  srcIndex: number;
 }
 
-// Fisher-Yates shuffle
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -60,9 +58,9 @@ const buildCorrectSentence = (words: string[] = [], correctOrder: number[] = [])
 };
 
 interface SentenceState {
-  selectedTokenIds: string[]; // order user selected
+  selectedTokenIds: string[];
   isCompleted: boolean;
-  shuffledTokens: WordToken[]; // all options, shuffled
+  shuffledTokens: WordToken[];
   resetTrigger: number;
 }
 
@@ -86,7 +84,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
       distractors: [],
     };
 
-  // Memoized normalized data
   const validWords = useMemo(
     () => getValidWords(currentItem?.words),
     [currentItem?.words]
@@ -102,10 +99,9 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
     [currentItem?.words, currentItem?.correctOrder]
   );
 
-  // Build tokens for *each instance* so duplicates are independent
   const allTokens = useMemo<WordToken[]>(() => {
     const correctTokens: WordToken[] = validWords.map((text, i) => ({
-      id: `c-${i}`, // stable per instance
+      id: `c-${i}`,
       text,
       isCorrect: true,
       kind: 'correct',
@@ -121,14 +117,13 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
     return [...correctTokens, ...distractorTokens];
   }, [validWords, validDistractors]);
 
-  // For quick lookup
   const tokenById = useMemo(() => {
     const map = new Map<string, WordToken>();
     allTokens.forEach(t => map.set(t.id, t));
     return map;
   }, [allTokens]);
 
-  const totalCorrectWords = correctSentence.length; // exact number required
+  const totalCorrectWords = correctSentence.length;
   const totalAvailableWords = allTokens.length;
 
   const [sentenceState, setSentenceState] = useState<SentenceState>({
@@ -138,7 +133,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
     resetTrigger: 0,
   });
 
-  // Recreate/shuffle when tokens change
   useEffect(() => {
     if (allTokens.length > 0) {
       setSentenceState({
@@ -160,7 +154,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
   const progressCount = sentenceState.selectedTokenIds.length;
   const isComplete = progressCount === totalCorrectWords && totalCorrectWords > 0;
 
-  // Compute validation (compare by *text sequence*, so any duplicate instance is fine)
   const displayValidation: ValidationResult | null = useMemo(() => {
     if (!currentItem || totalCorrectWords === 0) return null;
 
@@ -200,7 +193,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
 
   const showSlideFeeback = showFeedback[slideId];
 
-  // Auto-reset wrong answers; mark success
   useEffect(() => {
     if (displayValidation?.type === "error" && showSlideFeeback) {
       const resetTimer = setTimeout(() => {
@@ -212,20 +204,17 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
     }
   }, [displayValidation?.type, showSlideFeeback]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Click a token (by id). Each instance is independent.
   const handleWordClick = useCallback((tokenId: string) => {
     setSentenceState((prev) => {
       const isSelected = prev.selectedTokenIds.includes(tokenId);
 
       if (isSelected) {
-        // remove just this instance
         return {
           ...prev,
           selectedTokenIds: prev.selectedTokenIds.filter((id) => id !== tokenId),
         };
       }
 
-      // add if capacity
       if (prev.selectedTokenIds.length < totalCorrectWords) {
         return {
           ...prev,
@@ -260,7 +249,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
     }));
   }, [allTokens]);
 
-  // Word status for button rendering (instance-aware)
   const getWordStatus = useCallback((tokenId: string) => {
     const isSelected = sentenceState.selectedTokenIds.includes(tokenId);
     const token = tokenById.get(tokenId);
@@ -276,7 +264,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
     };
   }, [sentenceState.selectedTokenIds, totalCorrectWords, tokenById]);
 
-  // Early empty state
   if (totalCorrectWords === 0) {
     return (
       <Box sx={{ textAlign: "center", p: 4 }}>
@@ -298,7 +285,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         minHeight: { xs: "auto", md: "100vh" },
       }}
     >
-      {/* Title */}
       <Typography
         variant={isMobile ? "h5" : "h4"}
         gutterBottom
@@ -309,7 +295,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         {slide.content.title}
       </Typography>
 
-      {/* Instructions */}
       <Typography
         variant="h3"
         sx={{
@@ -321,7 +306,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         {content.instruction}
       </Typography>
 
-      {/* Feedback */}
       {showSlideFeeback && displayValidation && (
         <Fade in>
           <Alert
@@ -350,7 +334,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         </Fade>
       )}
 
-      {/* Translation */}
       {currentItem.translation && (
         <Paper
           sx={{
@@ -376,7 +359,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         </Paper>
       )}
 
-      {/* Sentence Building Area */}
       <Paper
         sx={{
           minHeight: { xs: "120px", md: "140px" },
@@ -429,7 +411,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
                 clickable
               />
             ))}
-            {/* Current sentence preview */}
             <Box
               sx={{
                 position: "absolute",
@@ -454,7 +435,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         )}
       </Paper>
 
-      {/* Available Words */}
       <Paper
         sx={{
           p: { xs: 2, md: 3 },
@@ -564,7 +544,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         </Typography>
       </Paper>
 
-      {/* Progress */}
       <Box sx={{ textAlign: "center", mb: 3 }}>
         <Typography
           variant={isMobile ? "subtitle1" : "h6"}
@@ -591,7 +570,6 @@ export const SentenceBuilderSlide: React.FC<SlideComponentProps> = ({
         />
       </Box>
 
-      {/* Actions */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         spacing={2}

@@ -5,10 +5,6 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 
-/**
- * Shown instead of the content of a locked lesson.
- * Guests are asked to register or log in; logged-in non-members to become members.
- */
 export const LessonLockNotices: React.FC = () => {
   const navigate = useNavigate();
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);

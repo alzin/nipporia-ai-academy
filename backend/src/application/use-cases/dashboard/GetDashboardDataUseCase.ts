@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/dashboard/GetDashboardDataUseCase.ts
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { IProfileRepository } from '../../../domain/repositories/IProfileRepository';
 import { IProgressRepository } from '../../../domain/repositories/IProgressRepository';
@@ -23,7 +22,6 @@ export interface DashboardCourse {
     freeLessonCount: number;
     order: number;
     lessonCount: number;
-    /** Lessons anyone can watch (isFree or within freeLessonCount). */
     freeLessonTotal: number;
 }
 
@@ -48,7 +46,6 @@ export interface DashboardStats {
 }
 
 export interface DashboardData {
-    /** null for guests */
     user: {
         id: string;
         email: string;
@@ -77,9 +74,6 @@ export class GetDashboardDataUseCase {
         const onlyActive = dto.userRole === 'ADMIN' ? undefined : true;
         const userId = dto.userId;
 
-        // Everything at once. This used to run about 14 queries one after another (two per
-        // course, then every post the user wrote with its likes and comments, ...), and with the
-        // database a network hop away the Home page waited well over a second for them.
         const [courseRows, user, profile, completedByCourse, communityPostsCount, recentActivity] = await Promise.all([
             this.courseRepository.findAllWithLessonCounts(onlyActive),
             userId ? this.userRepository.findById(userId) : Promise.resolve(null),
@@ -104,7 +98,6 @@ export class GetDashboardDataUseCase {
 
         const totalLessonsAvailable = courses.reduce((sum, c) => sum + c.lessonCount, 0);
 
-        // Guest: course list + empty progress
         if (!userId || !user) {
             return {
                 user: null,
@@ -120,7 +113,6 @@ export class GetDashboardDataUseCase {
             };
         }
 
-        // Progress for every visible course
         let totalLessonsCompleted = 0;
         const courseProgress: CourseProgress[] = courses.map((course) => {
             const completedLessons = completedByCourse.get(course.id) || 0;

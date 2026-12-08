@@ -20,7 +20,6 @@ interface PostCardHeaderProps {
   onMenuClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
   isDeleting: boolean;
   isOwnItem?: boolean;
-  /** Seeded example thread: one quiet note after the date, the same size as the date. */
   isSample?: boolean;
 }
 
@@ -76,7 +75,6 @@ export const PostCardHeader: React.FC<PostCardHeaderProps> = ({
         </Stack>
         <Typography variant="body2" color="text.secondary" component="p">
           <time dateTime={createdAt} style={{ whiteSpace: "nowrap" }}>{formatJaDateTime(createdAt)}</time>
-          {/* On a narrow phone the note moves to its own line as a whole, never 「サンプ／ル投稿」. */}
           {isSample && <> <span style={{ whiteSpace: "nowrap" }}>· サンプル投稿</span></>}
         </Typography>
       </Stack>

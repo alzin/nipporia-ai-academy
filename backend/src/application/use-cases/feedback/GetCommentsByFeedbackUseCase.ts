@@ -32,14 +32,13 @@ export class GetCommentsByFeedbackUseCase {
         const { feedbackId, currentUserId, page, limit, includeReplies } = request;
 
         const result = await this.getCommentsUseCase.execute({
-            postId: feedbackId, // Using postId field for both posts and feedback
+            postId: feedbackId,
             currentUserId,
             page,
             limit,
             includeReplies
         });
 
-        // Get the total count of ALL comments (including replies) for accurate count
         const totalCommentsIncludingReplies = await this.commentRepository.countByPost(feedbackId);
 
         return {

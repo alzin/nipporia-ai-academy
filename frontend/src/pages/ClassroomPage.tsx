@@ -13,8 +13,6 @@ interface ClassroomData {
   progress: CourseProgress[];
 }
 
-// The last list shown, kept for this tab's session. Coming back to 講座 shows it right away
-// and refreshes it quietly, instead of showing grey boxes again for data we already have.
 let lastLoaded: { userId: string | null; data: ClassroomData } | null = null;
 
 export const ClassroomPage: React.FC = () => {
@@ -34,12 +32,10 @@ export const ClassroomPage: React.FC = () => {
 
     const load = async () => {
       try {
-        // Courses and progress side by side. This used to be courses, then enrollments, then
-        // every course's full lesson list: three trips one after another.
         const [courses, progress] = await Promise.all([
           ClassroomService.getCourses(),
           isAuthenticated
-            ? ClassroomService.getMyProgress().catch(() => [] as CourseProgress[]) // progress is optional
+            ? ClassroomService.getMyProgress().catch(() => [] as CourseProgress[])
             : Promise.resolve([] as CourseProgress[]),
         ]);
         if (cancelled) return;

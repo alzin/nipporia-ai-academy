@@ -4,7 +4,6 @@ import { colors } from "../../theme/theme";
 
 interface CollapsedProgressCardProps {
   selectedCourse?: any;
-  /** Kept for compatibility; colors come from the theme. */
   selectedCourseColors: { primary: string; secondary: string };
   currentProgress: any;
   setSidebarCollapsed: (v: boolean) => void;

@@ -77,12 +77,10 @@ export class LessonRepository implements ILessonRepository {
     entity.contentUrl = lesson.contentUrl || null;
     entity.contentData = lesson.contentData || null;
     
-    // Handle audioFiles - ensure it's an array before joining
     entity.audioFiles = Array.isArray(lesson.audioFiles) 
       ? lesson.audioFiles.join(',') 
       : '';
       
-    // Handle resources - ensure it's an array before joining  
     entity.resources = Array.isArray(lesson.resources) 
       ? lesson.resources.join(',') 
       : '';

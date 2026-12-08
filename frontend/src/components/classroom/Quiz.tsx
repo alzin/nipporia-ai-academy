@@ -1,4 +1,3 @@
-// frontend/src/components/classroom/Quiz.tsx
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Box,
@@ -34,7 +33,7 @@ interface QuizQuestion {
   id: string;
   question: string;
   options: string[];
-  correctAnswer: number | number[]; // Single or multiple correct answers
+  correctAnswer: number | number[];
   type: 'single' | 'multiple';
   explanation?: string;
   points?: number;
@@ -43,14 +42,13 @@ interface QuizQuestion {
 interface QuizProps {
   questions: QuizQuestion[];
   passingScore?: number;
-  timeLimit?: number; // in minutes
+  timeLimit?: number;
   onComplete: (score: number, passed: boolean, answers: any[]) => void;
   isLessonCompleted?: boolean;
 }
 
 const MotionCard = motion(Card);
 
-// Fisher-Yates shuffle algorithm
 const shuffleArray = <T,>(array: T[]): T[] => {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -80,31 +78,25 @@ export const Quiz: React.FC<QuizProps> = ({
   const [flaggedQuestions, setFlaggedQuestions] = useState<Set<number>>(new Set());
   const [hasCompletedLesson, setHasCompletedLesson] = useState(false);
 
-  // Randomize options for each question and create mapping
   const randomizedQuestions = useMemo(() => {
     return questions.map((question) => {
-      // Create array of option indices with their original values
       const optionIndices = question.options.map((option, index) => ({
         option,
         originalIndex: index,
       }));
 
-      // Shuffle the options
       const shuffledOptions = shuffleArray(optionIndices);
 
-      // Create mapping from new index to original index
       const indexMapping = new Map();
       shuffledOptions.forEach((item, newIndex) => {
         indexMapping.set(newIndex, item.originalIndex);
       });
 
-      // Create reverse mapping from original index to new index
       const reverseIndexMapping = new Map();
       shuffledOptions.forEach((item, newIndex) => {
         reverseIndexMapping.set(item.originalIndex, newIndex);
       });
 
-      // Update correct answer indices to match new order
       let newCorrectAnswer;
       if (Array.isArray(question.correctAnswer)) {
         newCorrectAnswer = question.correctAnswer.map(originalIndex =>
@@ -122,7 +114,7 @@ export const Quiz: React.FC<QuizProps> = ({
         newToOriginalMapping: indexMapping,
       };
     });
-  }, [questions]); // Only regenerate when questions change
+  }, [questions]);
 
   const question = randomizedQuestions[currentQuestion];
   const progress = ((currentQuestion + 1) / questions.length) * 100;
@@ -171,16 +163,6 @@ export const Quiz: React.FC<QuizProps> = ({
     }
   };
 
-  // const handleFlagQuestion = () => {
-  //   const newFlags = new Set(flaggedQuestions);
-  //   if (newFlags.has(currentQuestion)) {
-  //     newFlags.delete(currentQuestion);
-  //   } else {
-  //     newFlags.add(currentQuestion);
-  //   }
-  //   setFlaggedQuestions(newFlags);
-  // };
-
   const calculateScore = () => {
     let totalScore = 0;
     let totalPoints = 0;
@@ -195,7 +177,6 @@ export const Quiz: React.FC<QuizProps> = ({
           totalScore += points;
         }
       } else {
-        // Multiple choice
         const correct = Array.isArray(q.correctAnswer) ? q.correctAnswer : [q.correctAnswer];
         const selected = answer || [];
 
@@ -229,19 +210,16 @@ export const Quiz: React.FC<QuizProps> = ({
     const passed = score >= passingScore;
     setHasCompletedLesson(true);
 
-    // Convert answers back to original indices before passing to onComplete
     const originalAnswers = selectedAnswers.map((answer, index) => {
       if (answer === null) return null;
 
       const randomizedQuestion = randomizedQuestions[index];
 
       if (Array.isArray(answer)) {
-        // Multiple choice - convert array of new indices to original indices
         return answer.map((newIndex: number) =>
           randomizedQuestion.newToOriginalMapping.get(newIndex)
         );
       } else {
-        // Single choice - convert new index to original index
         return randomizedQuestion.newToOriginalMapping.get(answer);
       }
     });
@@ -331,7 +309,6 @@ export const Quiz: React.FC<QuizProps> = ({
                           <Typography variant="caption" color="text.secondary">
                             {q.question}
                           </Typography>
-                          {/* Show correct answer for wrong answers */}
                           {!isCorrect && (
                             <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>
                               正解：{
@@ -380,7 +357,6 @@ export const Quiz: React.FC<QuizProps> = ({
   return (
     <Box sx={{ maxWidth: 800, mx: 'auto', p: 0 }}>
       <Stack spacing={3}>
-        {/* Header */}
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography variant="h5" fontWeight={600}>
             <QuizIcon sx={{ mr: 1, verticalAlign: 'middle' }} />
@@ -403,7 +379,6 @@ export const Quiz: React.FC<QuizProps> = ({
 
         <LinearProgress variant="determinate" value={progress} sx={{ height: 8, borderRadius: 1 }} />
 
-        {/* Question Card */}
         <AnimatePresence mode="wait">
           <MotionCard
             key={currentQuestion}
@@ -482,7 +457,6 @@ export const Quiz: React.FC<QuizProps> = ({
           </MotionCard>
         </AnimatePresence>
 
-        {/* Navigation */}
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Button
             startIcon={<NavigateBefore />}

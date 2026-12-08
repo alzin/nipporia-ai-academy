@@ -1,5 +1,3 @@
-// frontend/src/components/community/Comments.tsx
-
 import React, { useEffect, useState, useMemo } from "react";
 import {
   Box,
@@ -37,12 +35,12 @@ import {
   Reply,
   ExpandMore,
   ExpandLess,
-  Lock, // Added Lock icon
+  Lock,
 } from "@mui/icons-material";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCommunityAccess } from "../../hooks/useCommunityAccess";
-import { useNavigate } from "react-router-dom"; // Added navigation
+import { useNavigate } from "react-router-dom";
 import { AppDispatch, RootState } from "../../store/store";
 import {
   fetchComments,
@@ -71,7 +69,6 @@ import { formatDistanceToNow } from "date-fns";
 import { ja } from "date-fns/locale";
 import { formatJaDate } from "../../utils/formatDateAndTime";
 
-// Interfaces
 interface Comment {
   id: string;
   userId: string;
@@ -104,7 +101,6 @@ interface CommentsProps {
   isFeedback?: boolean;
 }
 
-// Helpers
 const formatCommentDate = (dateString: string): string => {
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "";
@@ -302,7 +298,6 @@ const CommentItem: React.FC<CommentItemProps> = ({
                   </Typography>
                 </Box>
 
-                {/* Visitors can't edit or report (reporting needs an account), so no menu. */}
                 {!isGuest && (
                   <IconButton
                     onClick={handleMenuClick}
@@ -316,7 +311,6 @@ const CommentItem: React.FC<CommentItemProps> = ({
                 )}
               </Stack>
 
-              {/* On phones the text runs under the avatar too (32px avatar + 12px gap = 5.5). */}
               <Box sx={{ ml: { xs: -5.5, sm: 0 } }}>
               {isEditing ? (
                 <Box sx={{ mb: 2 }}>
@@ -551,7 +545,7 @@ export const Comments: React.FC<CommentsProps> = ({
   isFeedback,
 }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const navigate = useNavigate(); // Added navigation hook
+  const navigate = useNavigate();
 
   const [newComment, setNewComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -560,9 +554,7 @@ export const Comments: React.FC<CommentsProps> = ({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  // Get Subscription Status
   const { user } = useSelector((state: RootState) => state.auth);
-  // Guests and non-members can read comments but not write
   const { canWrite, disabledReason, isGuest } = useCommunityAccess();
   const isCanceled = !canWrite;
 
@@ -633,7 +625,7 @@ export const Comments: React.FC<CommentsProps> = ({
   ]);
 
   const handleSubmitComment = async () => {
-    if (!newComment.trim() || isCanceled) return; // Prevent submission if canceled
+    if (!newComment.trim() || isCanceled) return;
 
     setIsSubmitting(true);
     try {
@@ -709,7 +701,7 @@ export const Comments: React.FC<CommentsProps> = ({
   };
 
   const handleReply = (parentCommentId: string) => {
-    if (isCanceled) return; // read-only visitors can't reply
+    if (isCanceled) return;
     setReplyToCommentId(parentCommentId);
     const commentInput = document.getElementById("comment-input");
     if (commentInput) commentInput.focus();
@@ -803,7 +795,7 @@ export const Comments: React.FC<CommentsProps> = ({
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 variant="outlined"
-                disabled={isSubmitting || isCanceled} // DISABLE INPUT
+                disabled={isSubmitting || isCanceled}
                 sx={{
                   mb: 1,
                   "& .MuiOutlinedInput-root": {
@@ -815,7 +807,7 @@ export const Comments: React.FC<CommentsProps> = ({
                 <Button
                   variant="contained"
                   onClick={handleSubmitComment}
-                  disabled={!newComment.trim() || isSubmitting || isCanceled} // DISABLE BUTTON
+                  disabled={!newComment.trim() || isSubmitting || isCanceled}
                   startIcon={
                     isSubmitting ? (
                       <CircularProgress size={16} color="inherit" />

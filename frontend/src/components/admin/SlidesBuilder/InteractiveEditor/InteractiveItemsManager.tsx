@@ -47,22 +47,19 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
   const currentTypeConfig = interactiveTypes.find(t => t.value === interactiveContent.type);
   const isSentenceBuilder = interactiveContent.type === 'sentence-builder';
 
-  // For sentence builder, ensure we have exactly one item
   React.useEffect(() => {
     if (isSentenceBuilder) {
       if (!interactiveContent.items || interactiveContent.items.length === 0) {
-        // Initialize with one default item
         const defaultItem = getDefaultInteractiveItem(interactiveContent.type);
         onUpdateContent({ items: [defaultItem] });
       } else if (interactiveContent.items.length > 1) {
-        // Keep only the first item
         onUpdateContent({ items: [interactiveContent.items[0]] });
       }
     }
   }, [isSentenceBuilder, interactiveContent.items, interactiveContent.type, onUpdateContent]);
 
   const addInteractiveItem = () => {
-    if (isSentenceBuilder) return; // Don't allow adding items for sentence builder
+    if (isSentenceBuilder) return;
     
     const currentItems = interactiveContent.items || [];
     const newItem = getDefaultInteractiveItem(interactiveContent.type, currentItems.length);
@@ -78,14 +75,14 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
   };
 
   const removeInteractiveItem = (itemIndex: number) => {
-    if (isSentenceBuilder) return; // Don't allow removing items for sentence builder
+    if (isSentenceBuilder) return;
     
     const newItems = (interactiveContent.items || []).filter((_, i) => i !== itemIndex);
     onUpdateContent({ items: newItems });
   };
 
   const duplicateInteractiveItem = (itemIndex: number) => {
-    if (isSentenceBuilder) return; // Don't allow duplicating items for sentence builder
+    if (isSentenceBuilder) return;
     
     const item = interactiveContent.items[itemIndex];
     const duplicatedItem = { ...item, id: Date.now() + Math.random() };
@@ -95,7 +92,7 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
   };
 
   const moveItem = (itemIndex: number, direction: 'up' | 'down') => {
-    if (isSentenceBuilder) return; // Don't allow moving items for sentence builder
+    if (isSentenceBuilder) return;
     
     const newItems = [...interactiveContent.items];
     const targetIndex = direction === 'up' ? itemIndex - 1 : itemIndex + 1;
@@ -121,13 +118,11 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
     }
   };
 
-  // Get current items
   const items = interactiveContent.items || [];
   const hasItems = items.length > 0;
 
   return (
     <Card variant="outlined" sx={{ p: 3 }}>
-      {/* Header */}
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={3}>
         <Box>
           <Typography variant="h6" fontWeight={600} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -180,7 +175,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
         </Stack>
       </Stack>
 
-      {/* Special notice for sentence builder */}
       {isSentenceBuilder && (
         <Alert severity="info" sx={{ mb: 3 }}>
           <Typography variant="body2">
@@ -189,7 +183,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
         </Alert>
       )}
 
-      {/* Empty State */}
       {!hasItems ? (
         <Paper variant="outlined" sx={{ p: 4, textAlign: 'center', bgcolor: 'background.default' }}>
           <Box sx={{ mb: 2 }}>
@@ -247,7 +240,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
                     </Typography>
                   </Stack>
                   
-                  {/* Action buttons - different for sentence builder */}
                   <Stack direction="row" spacing={1}>
                     {!isSentenceBuilder && (
                       <>
@@ -331,7 +323,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
                       }
                     </Typography>
                     
-                    {/* Mini preview for sentence builder */}
                     {isSentenceBuilder && item.words && item.words.length > 0 && (
                       <Box sx={{ mt: 2 }}>
                         <Typography variant="caption" color="text.secondary" gutterBottom>
@@ -358,7 +349,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
         </Stack>
       )}
 
-      {/* Quick Actions - Different for sentence builder vs other types */}
       {hasItems && (
         <Card variant="outlined" sx={{ p: 2, bgcolor: 'background.default', mt: 3 }}>
           <Typography variant="subtitle2" gutterBottom>まとめて操作</Typography>
@@ -373,7 +363,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
                 >
                   文をリセット
                 </Button>
-                {/* Quick Stats for sentence builder */}
                 <Box sx={{ ml: 2, display: 'flex', alignItems: 'center', gap: 2 }}>
                   <Typography variant="caption" color="text.secondary">
                     言葉の数：<strong>{items[0]?.words?.length || 0}</strong>
@@ -389,7 +378,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
                   size="small"
                   variant="outlined"
                   onClick={() => {
-                    // Add 3 more default items with proper indices
                     const newItems = [];
                     for (let i = 0; i < 3; i++) {
                       newItems.push(getDefaultInteractiveItem(interactiveContent.type, items.length + i));
@@ -415,7 +403,6 @@ export const InteractiveItemsManager: React.FC<InteractiveItemsManagerProps> = (
         </Card>
       )}
 
-      {/* Tips section */}
       {isSentenceBuilder && hasItems && (
         <Card variant="outlined" sx={{ p: 2, mt: 2 }}>
           <Typography variant="subtitle2" gutterBottom fontWeight={600}>

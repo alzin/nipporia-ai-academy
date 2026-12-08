@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/profile/RemoveAvatarUseCase.ts
 import { ProfileRepository } from '../../../infrastructure/database/repositories/ProfileRepository';
 import { S3StorageService } from '../../../infrastructure/services/S3StorageService';
 import { deleteOwnAvatar } from './UpdateAvatarUseCase';

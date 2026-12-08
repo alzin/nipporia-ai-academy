@@ -1,4 +1,3 @@
-// frontend/src/pages/ManageSubscriptionPage.tsx
 import React from "react";
 import {
   Box,
@@ -20,7 +19,6 @@ export const ManageSubscriptionPage: React.FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const navigate = useNavigate();
 
-  // Admin-specific state — show a clear message instead of silent redirect
   if (user?.role === "ADMIN") {
     return (
       <Box sx={{ bgcolor: "background.default", py: 3 }}>

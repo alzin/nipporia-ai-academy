@@ -1,5 +1,3 @@
-// types/interactive-items.ts
-
 export interface BaseItem {
   id?: string;
   type: string;
@@ -20,7 +18,7 @@ export interface FillBlanksItem extends BaseItem {
 export interface MatchingItem extends BaseItem {
   left: string;
   right: string;
-  audioUrl?: string; // Audio file URL for the sound
+  audioUrl?: string;
   pair?: string | number;
 }
 

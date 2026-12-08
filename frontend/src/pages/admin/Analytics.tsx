@@ -1,4 +1,3 @@
-// frontend/src/pages/admin/Analytics.tsx
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -63,7 +62,6 @@ const currencyFormatter = (value: any) => {
   return formatYen(value);
 };
 
-// The API returns English month / weekday abbreviations.
 const MONTH_LABELS: Record<string, string> = {
   Jan: '1月', Feb: '2月', Mar: '3月', Apr: '4月', May: '5月', Jun: '6月',
   Jul: '7月', Aug: '8月', Sep: '9月', Oct: '10月', Nov: '11月', Dec: '12月',
@@ -73,7 +71,6 @@ const DAY_LABELS: Record<string, string> = {
   Mon: '月', Tue: '火', Wed: '水', Thu: '木', Fri: '金', Sat: '土', Sun: '日',
 };
 
-// Validate and clean data
 const validateRevenueData = (data: any[]): Array<{ month: string; revenue: number }> => {
   if (!Array.isArray(data)) return [];
 
@@ -119,7 +116,6 @@ export const Analytics: React.FC = () => {
       setLoading(true);
       setError(null);
 
-      // Fetch overview data and detailed analytics
       const [
         overviewResponse,
         revenueResponse,
@@ -130,10 +126,8 @@ export const Analytics: React.FC = () => {
         api.get('/admin/analytics/engagement'),
       ]);
 
-      // Set overview data
       setOverview(overviewResponse.data);
 
-      // Validate and clean the data
       const revenueData = validateRevenueData(revenueResponse.data);
       const engagementData = validateEngagementData(engagementResponse.data);
 
@@ -194,7 +188,6 @@ export const Analytics: React.FC = () => {
         </FormControl>
       </Stack>
 
-      {/* Key Metrics */}
       <Grid container spacing={3} mb={4}>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
@@ -285,9 +278,7 @@ export const Analytics: React.FC = () => {
         </Grid>
       </Grid>
 
-      {/* Charts */}
       <Grid container spacing={3}>
-        {/* Revenue Chart */}
         <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>
@@ -325,7 +316,6 @@ export const Analytics: React.FC = () => {
           </Card>
         </Grid>
 
-        {/* Engagement Chart */}
         <Grid size={{ xs: 12, md: 6 }}>
           <Card>
             <CardContent>

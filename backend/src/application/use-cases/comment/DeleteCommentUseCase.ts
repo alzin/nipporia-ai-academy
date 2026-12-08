@@ -17,7 +17,6 @@ export class DeleteCommentUseCase {
             throw new Error('Comment not found');
         }
 
-        // Check if user owns the comment
         if (existingComment.userId !== userId) {
             throw new Error('You can only delete your own comments');
         }

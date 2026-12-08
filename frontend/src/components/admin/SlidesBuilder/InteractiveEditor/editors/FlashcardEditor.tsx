@@ -75,7 +75,6 @@ export const FlashcardEditor: React.FC<FlashcardEditorProps> = memo(
           placeholder="例：コマンド、ショートカット"
         />
 
-        {/* Flashcard Preview */}
         <Box sx={{ mt: 2 }}>
           <Typography variant="body2" gutterBottom>
             カードのプレビュー

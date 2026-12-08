@@ -1,10 +1,6 @@
 import React from "react";
 import { Card, CardContent, Skeleton, Stack, Box } from "@mui/material";
 
-/**
- * Grey stand-ins shaped like post cards, shown while the first page loads. They sit where the
- * posts will appear, so nothing jumps when the posts arrive (a lone spinner near the top did).
- */
 export const PostSkeletons: React.FC<{ count?: number }> = ({ count = 2 }) => (
   <Box role="status" aria-label="読み込み中…">
     {Array.from({ length: count }).map((_, i) => (

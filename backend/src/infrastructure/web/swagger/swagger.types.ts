@@ -1,5 +1,3 @@
-// src/infrastructure/web/swagger/swagger.types.ts
-
 export interface SwaggerComponents {
     schemas?: Record<string, any>;
     securitySchemes?: Record<string, any>;

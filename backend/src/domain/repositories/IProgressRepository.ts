@@ -7,6 +7,5 @@ export interface IProgressRepository {
   findByUserAndCourse(userId: string, courseId: string): Promise<Progress[]>;
   update(progress: Progress): Promise<Progress>;
   getCompletedLessonCount(userId: string, courseId: string): Promise<number>;
-  /** Completed lessons per course for one user, in one query. */
   getCompletedLessonCountsByCourse(userId: string): Promise<Map<string, number>>;
 }

@@ -1,4 +1,3 @@
-// frontend/src/components/community/PostMedia.tsx
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   Box,
@@ -21,8 +20,6 @@ import {
 } from "@mui/icons-material";
 import { motion, AnimatePresence } from "framer-motion";
 
-// --- Types & Helpers ---
-
 interface PostMediaProps {
   mediaUrls: string[];
   maxDisplay?: number;
@@ -43,13 +40,8 @@ const formatFileName = (url: string): string => {
   }
 };
 
-/** The file path of a media URL without its query (S3 signatures change on every fetch). */
 const mediaPath = (url: string) => url.split("?")[0];
 
-/**
- * Keeps the URL the browser already loaded when only the signature changes, so a refetch
- * doesn't make every image download again (and the card collapse while it does).
- */
 const useStableUrls = (urls: string[] = []): string[] => {
   const known = useRef(new Map<string, string>());
   return urls.map((url) => {
@@ -60,8 +52,6 @@ const useStableUrls = (urls: string[] = []): string[] => {
     return url;
   });
 };
-
-// --- Main Component ---
 
 export const PostMedia: React.FC<PostMediaProps> = ({
   mediaUrls: incomingUrls,
@@ -76,8 +66,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
   const [previewOpen, setPreviewOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
-
-  // --- Logic for Lightbox (moved before early return) ---
 
   const handlePreview = (index: number) => {
     setCurrentIndex(index);
@@ -127,15 +115,11 @@ export const PostMedia: React.FC<PostMediaProps> = ({
 
   if (!mediaUrls || mediaUrls.length === 0) return null;
 
-  // --- Logic for Dynamic Grid Layout ---
-
   const displayCount = Math.min(mediaUrls.length, maxDisplay);
   const displayUrls = mediaUrls.slice(0, displayCount);
   const remainingCount = mediaUrls.length - maxDisplay;
 
-  // Determines CSS Grid properties based on index and total count
   const getGridStyle = (index: number, total: number) => {
-    // Single Item: Full width, dynamic height handled by img tag
     if (total === 1)
       return {
         gridColumn: "span 2",
@@ -144,31 +128,26 @@ export const PostMedia: React.FC<PostMediaProps> = ({
         maxHeight: "600px",
       };
 
-    // Two Items: Split vertically
     if (total === 2)
       return { gridColumn: "span 1", gridRow: "span 2", height: "300px" };
 
-    // Three Items: First item big (left), others stacked (right)
     if (total === 3) {
       if (index === 0)
         return { gridColumn: "span 1", gridRow: "span 2", height: "400px" };
-      return { gridColumn: "span 1", gridRow: "span 1", height: "196px" }; // 196 + 196 + gap(8) = 400
+      return { gridColumn: "span 1", gridRow: "span 1", height: "196px" };
     }
 
-    // Four+ Items: 2x2 Grid
     return { gridColumn: "span 1", gridRow: "span 1", height: "200px" };
   };
 
   return (
     <Box sx={{ mt: 2, width: "100%", overflow: "hidden" }}>
-      {/* --- DYNAMIC GRID CONTAINER --- */}
       <Box
         sx={{
           display: "grid",
           gridTemplateColumns: "repeat(2, 1fr)",
           gap: 1,
           width: "100%",
-          // Force single column on very small screens if multiple images
           ...(isMobile &&
             mediaUrls.length > 1 && {
               gridTemplateColumns: "1fr",
@@ -181,7 +160,7 @@ export const PostMedia: React.FC<PostMediaProps> = ({
           const showMoreOverlay = isLastItem && remainingCount > 0;
           const gridStyle =
             isMobile && mediaUrls.length > 1
-              ? { height: "250px" } // Mobile fallback height
+              ? { height: "250px" }
               : getGridStyle(index, displayCount);
 
           return (
@@ -191,8 +170,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
                 position: "relative",
                 width: "100%",
                 ...gridStyle,
-                // A single image gets a fixed 16:10 frame (the picture is fitted inside), so the
-                // card is the same height before and after the image loads
                 ...(displayCount === 1 && mediaType === "image" && { aspectRatio: "16 / 10", height: "auto" }),
               }}
             >
@@ -244,7 +221,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
                       transition: "opacity .25s ease",
                       width: "100%",
                       height: "100%",
-                      // For single images, use contain to show full image, otherwise cover to fill grid
                       objectFit: displayCount === 1 ? "contain" : "cover",
                       maxHeight: displayCount === 1 ? "600px" : "none",
                       bgcolor: "#EEE9E1",
@@ -283,7 +259,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
                   </Box>
                 )}
 
-                {/* +X More Overlay */}
                 {showMoreOverlay && (
                   <Box
                     sx={{
@@ -304,7 +279,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
                   </Box>
                 )}
 
-                {/* Hover Expand Icon (only if not "More" overlay) */}
                 {!showMoreOverlay && (
                   <Box
                     sx={{
@@ -335,7 +309,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
         })}
       </Box>
 
-      {/* --- FULLSCREEN LIGHTBOX --- */}
       <Dialog
         fullScreen
         open={previewOpen}
@@ -347,7 +320,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
           },
         }}
       >
-        {/* Floating Controls Overlay */}
         <Box
           sx={{
             position: "absolute",
@@ -359,7 +331,7 @@ export const PostMedia: React.FC<PostMediaProps> = ({
             display: "flex",
             justifyContent: "space-between",
             bgcolor: "rgba(0,0,0,0.6)",
-            pointerEvents: "none", // Allow clicking through empty space
+            pointerEvents: "none",
           }}
         >
           <Box
@@ -415,7 +387,6 @@ export const PostMedia: React.FC<PostMediaProps> = ({
           </Stack>
         </Box>
 
-        {/* Slider Area */}
         <Box
           sx={{
             height: "100%",

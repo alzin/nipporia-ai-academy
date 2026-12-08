@@ -1,6 +1,3 @@
-# Deploys academy.nipporia.com to Cloud Run on every push (or merged PR) to main.
-# No keys are stored in GitHub: the job signs in to Google Cloud with Workload Identity
-# Federation, which only trusts this repository's main branch (alzin/nipporia-ai-academy).
 name: Deploy to Cloud Run
 
 on:
@@ -10,7 +7,6 @@ on:
       - '**.md'
   workflow_dispatch:
 
-# One deploy at a time; a newer push waits for the running one instead of cancelling it.
 concurrency:
   group: production-deploy
   cancel-in-progress: false

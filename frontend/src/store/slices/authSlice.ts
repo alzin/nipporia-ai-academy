@@ -1,4 +1,3 @@
-// frontend/src/store/slices/authSlice.ts
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { authService } from '../../services/authService';
 import { subscriptionService } from '../../services/subscriptionService';
@@ -21,7 +20,6 @@ interface AuthState {
   status: string | null;
   currentPlan: string | null;
   isTrialing: boolean;
-  // Free trial state (no credit card)
   isInFreeTrial: boolean;
   freeTrialExpired: boolean;
   freeTrialEndDate: Date | null;
@@ -42,7 +40,6 @@ const initialState: AuthState = {
   status: null,
   currentPlan: null,
   isTrialing: false,
-  // Free trial state (no credit card)
   isInFreeTrial: false,
   freeTrialExpired: false,
   freeTrialEndDate: null,
@@ -106,13 +103,11 @@ const authSlice = createSlice({
     setCSRFToken: (state, action) => {
       state.csrfToken = action.payload;
     },
-    // After the member changes their profile photo or name on the profile page.
     setUserProfile: (state, action: { payload: { name?: string; avatarUrl?: string | null } }) => {
       if (!state.user) return;
       if (action.payload.name !== undefined) state.user.name = action.payload.name;
       if (action.payload.avatarUrl !== undefined) state.user.avatarUrl = action.payload.avatarUrl;
     },
-    // Clears auth state locally (no API call). Used when the session can't be refreshed.
     clearAuth: (state) => {
       state.user = null;
       state.csrfToken = null;
@@ -126,7 +121,6 @@ const authSlice = createSlice({
     setAuthChecking: (state, action) => {
       state.authChecking = action.payload;
     },
-    // Add this to update subscription status after upgrade/pay now
     updateSubscriptionStatus: (state, action) => {
       state.currentPlan = action.payload.currentPlan;
       state.isTrialing = action.payload.isTrialing;
@@ -135,7 +129,6 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Login
       .addCase(login.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -150,7 +143,6 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = (action.payload as { error: string })?.error || 'ログインできませんでした。もう一度お試しください。';
       })
-      // Google sign-in (same result shape as login)
       .addCase(loginWithGoogle.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -165,7 +157,6 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = (action.payload as { error: string })?.error || 'Google でログインできませんでした。もう一度お試しください。';
       })
-      // Logout
       .addCase(logout.pending, (state) => {
         state.authChecking = true;
       })
@@ -185,7 +176,6 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.user = null;
       })
-      // Check Auth
       .addCase(checkAuth.pending, (state) => {
         state.authChecking = true;
       })
@@ -205,12 +195,10 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.user = null;
       })
-      // Refresh Token
       .addCase(refreshToken.fulfilled, (state, action) => {
         state.csrfToken = action.payload.csrfToken;
         state.user = action.payload.user;
       })
-      // Check Subscription
       .addCase(checkPayment.pending, (state) => {
         state.paymentChecking = true;
         state.loading = true;
@@ -223,7 +211,6 @@ const authSlice = createSlice({
         state.hasSubscription = action.payload.hasSubscription;
         state.currentPlan = action.payload.currentPlan;
         state.isTrialing = action.payload.isTrialing;
-        // Free trial state (no credit card)
         state.isInFreeTrial = action.payload.isInFreeTrial || false;
         state.freeTrialExpired = action.payload.freeTrialExpired || false;
         state.freeTrialEndDate = action.payload.freeTrialEndDate || null;
@@ -248,7 +235,6 @@ export const { clearError, setCSRFToken, setAuthChecking, updateSubscriptionStat
 
 type AuthLike = Pick<AuthState, 'isAuthenticated' | 'user' | 'status' | 'hasAccessToCourses' | 'isInFreeTrial' | 'freeTrialExpired'>;
 
-/** Active subscriber (active / trialing / valid free trial) or ADMIN. */
 export const isMemberState = (auth: AuthLike): boolean => {
   if (!auth.isAuthenticated || !auth.user) return false;
   if (auth.user.role === 'ADMIN') return true;

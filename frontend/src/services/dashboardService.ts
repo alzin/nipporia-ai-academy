@@ -1,4 +1,3 @@
-// frontend/src/services/dashboardService.ts
 import api from './api';
 
 export interface DashboardStats {

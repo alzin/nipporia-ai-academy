@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/course/GetAllCoursesUseCase.ts
 import { CourseRepository } from '../../../infrastructure/database/repositories/CourseRepository';
 
 export interface GetAllCoursesRequest {

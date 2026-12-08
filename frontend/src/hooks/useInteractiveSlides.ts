@@ -1,5 +1,3 @@
-// Enhanced useInteractiveSlides.ts with auto-progression for quiz types only and no timer
-
 import { useEffect, useRef, useState } from "react";
 import { Slide, ValidationResult } from "../types/slide.types";
 import confetti from 'canvas-confetti';
@@ -13,10 +11,8 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
   const [showFeedback, setShowFeedback] = useState<Record<string, boolean>>({});
   const [validationResults, setValidationResults] = useState<Record<string, ValidationResult>>({});
 
-  // Enhanced: Track completion status for quiz slide types only
   const [quizCompletionStatus, setQuizCompletionStatus] = useState<Record<string, boolean>>({});
 
-  // Track auto-progression timers to clean them up if needed
   const progressionTimers = useRef<Record<string, NodeJS.Timeout>>({});
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -25,7 +21,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
   const progress = ((currentSlide + 1) / slides.length) * 100;
   const isLastSlide = currentSlide === slides.length - 1;
 
-  // Clean up timers on unmount
   useEffect(() => {
     return () => {
       Object.values(progressionTimers.current).forEach(timer => clearTimeout(timer));
@@ -34,7 +29,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
 
   useEffect(() => {
     if (slide) {
-      // Mark slide as progressed if it's not a quiz or if quiz is completed
       const shouldMarkProgressed = !isQuizSlide(slide) || isQuizCompleted(currentSlide);
 
       if (shouldMarkProgressed) {
@@ -43,21 +37,18 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     }
   }, [currentSlide, slide, quizCompletionStatus]);
 
-  // Helper function to check if a slide is a quiz (ONLY quiz type)
   const isQuizSlide = (slide: Slide) => {
     return slide.content.type === 'quiz';
   };
 
-  // Helper function to check if a quiz slide is completed
   const isQuizCompleted = (slideIndex: number) => {
     const slideAtIndex = slides[slideIndex];
-    if (!isQuizSlide(slideAtIndex)) return true; // Non-quiz slides are always "completed"
+    if (!isQuizSlide(slideAtIndex)) return true;
 
     const slideId = getSlideId(slideAtIndex);
     return quizCompletionStatus[slideId] === true;
   };
 
-  // Helper function to get consistent slide ID
   const getSlideId = (slide: Slide) => {
     if (slide.content.type === 'quiz') {
       return `quiz-${slide.id}`;
@@ -68,20 +59,16 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     return slide.id;
   };
 
-  // Helper function to check if navigation to next slide is allowed
   const canNavigateToNext = () => {
     if (isQuizSlide(slide)) {
       return isQuizCompleted(currentSlide);
     }
-    return true; // All non-quiz slides allow navigation
+    return true;
   };
 
-  // Enhanced handleNext with quiz validation only
   const handleNext = () => {
     if (!isLastSlide) {
-      // Check if current slide is a quiz and if it's completed
       if (!canNavigateToNext()) {
-        // Show warning message for quiz only
         const slideId = getSlideId(slide);
         setValidationResults(prev => ({
           ...prev,
@@ -96,7 +83,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
           [slideId]: true
         }));
 
-        // Hide warning after 3 seconds
         setTimeout(() => {
           setShowFeedback(prev => ({
             ...prev,
@@ -117,9 +103,7 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     }
   };
 
-  // FIXED: Remove slideProgress.size check to fix completion issue
   const handleComplete = () => {
-    // Check if all quiz slides are completed
     let allQuizzesCompleted = true;
 
     for (let i = 0; i < slides.length; i++) {
@@ -129,7 +113,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
       }
     }
 
-    // Only check if all quizzes are completed (removed slideProgress.size check)
     if (allQuizzesCompleted) {
       confetti({
         particleCount: 100,
@@ -142,15 +125,12 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     }
   };
 
-  // Enhanced checkAnswer with completion tracking and auto-progression (no timer)
   const checkAnswer = (slideId: string, userAnswer: any, correctAnswer: any, interactiveType?: string): boolean => {
-    // Clear any existing progression timer for this slide
     if (progressionTimers.current[slideId]) {
       clearTimeout(progressionTimers.current[slideId]);
       delete progressionTimers.current[slideId];
     }
 
-    // First validate the answer
     const validation = validateAnswer(slideId, userAnswer, interactiveType || 'generic', slide);
     setValidationResults(prev => ({
       ...prev,
@@ -171,27 +151,19 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
       return false;
     }
 
-    // Enhanced object comparison for different data types
     let isCorrect = false;
 
-    // SPECIAL CASE: For slides where validation passing means success
     if (interactiveType === 'flashcard') {
-      // For these slide types, if validation passed with success type, it's correct
-      // isCorrect = validation.type === 'success';
       isCorrect = deepEqual(userAnswer, correctAnswer);
 
     } else if (interactiveType === 'drag-drop') {
-      // For drag-drop, compare object properties regardless of key order
       isCorrect = deepEqual(userAnswer, correctAnswer);
     } else if (Array.isArray(userAnswer) && Array.isArray(correctAnswer)) {
-      // For arrays, compare elements
       isCorrect = userAnswer.length === correctAnswer.length &&
         userAnswer.every((val, index) => val === correctAnswer[index]);
     } else if (typeof userAnswer === 'object' && typeof correctAnswer === 'object') {
-      // For other objects, use deep comparison
       isCorrect = deepEqual(userAnswer, correctAnswer);
     } else {
-      // For primitive values, direct comparison
       isCorrect = userAnswer === correctAnswer;
     }
 
@@ -207,23 +179,17 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
         origin: { y: 0.7 }
       });
 
-      // Mark quiz as completed (only for quiz types)
       if (interactiveType === 'quiz' || slide.content.type === 'quiz') {
         setQuizCompletionStatus(prev => ({
           ...prev,
           [slideId]: true
         }));
 
-        // Mark slide as progressed since quiz is completed
         setSlideProgress(prev => new Set(prev).add(currentSlide));
       } else {
-        // For non-quiz interactive types, mark slide as progressed immediately
         setSlideProgress(prev => new Set(prev).add(currentSlide));
       }
 
-      // For slides that already have success validation, keep that message
-      // Otherwise, set success validation message
-      // Only set a new success message if it's not already success
       if (validation.type !== 'success') {
         setValidationResults(prev => ({
           ...prev,
@@ -235,21 +201,18 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
         }));
       }
 
-      // AUTO-PROGRESSION: Move to next slide after success message (no timer for quiz types)
       const autoProgressionDelay = getAutoProgressionDelay(interactiveType);
 
       progressionTimers.current[slideId] = setTimeout(() => {
-        // Hide feedback first
         setShowFeedback(prev => ({
           ...prev,
           [slideId]: false
         }));
 
-        // Then progress to next slide if not on last slide
         if (!isLastSlide) {
           setTimeout(() => {
             setCurrentSlide(prev => prev + 1);
-          }, 500); // Small delay for smooth transition
+          }, 500);
         }
 
         delete progressionTimers.current[slideId];
@@ -265,7 +228,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
         }
       }));
 
-      // Mark quiz as not completed (only for quiz types)
       if (interactiveType === 'quiz' || slide.content.type === 'quiz') {
         setQuizCompletionStatus(prev => ({
           ...prev,
@@ -273,7 +235,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
         }));
       }
 
-      // Hide error feedback after shorter delay
       setTimeout(() => {
         setShowFeedback(prev => ({
           ...prev,
@@ -285,7 +246,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     return isCorrect;
   };
 
-  // Deep equality comparison function
   const deepEqual = (obj1: any, obj2: any): boolean => {
     if (obj1 === obj2) return true;
 
@@ -308,7 +268,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     return true;
   };
 
-  // Helper function to get success message based on interactive type
   const getSuccessMessage = (interactiveType?: string): string => {
     const messages = {
       'quiz': '正解です。次のスライドに進みます。',
@@ -326,7 +285,6 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     return messages[interactiveType as keyof typeof messages] || messages.generic;
   };
 
-  // Helper function to get error message based on interactive type
   const getErrorMessage = (interactiveType?: string): string => {
     const messages = {
       'quiz': '不正解です。もう一度やってみましょう。',
@@ -344,11 +302,10 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     return messages[interactiveType as keyof typeof messages] || messages.generic;
   };
 
-  // Helper function to get auto-progression delay based on interactive type
   const getAutoProgressionDelay = (interactiveType?: string): number => {
     const delays = {
-      'quiz': 2500,           // Quick auto-progression for quizzes
-      'drag-drop': 0,         // No auto-progression for other interactive types
+      'quiz': 2500,
+      'drag-drop': 0,
       'fill-blanks': 0,
       'sentence-builder': 0,
       'matching': 0,
@@ -362,40 +319,31 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     return delays[interactiveType as keyof typeof delays] || delays.generic;
   };
 
-  // In frontend/src/hooks/useInteractiveSlides.ts
-
   const toggleFullscreen = () => {
     if (!isFullscreen) {
-      // Entering fullscreen
       setIsFullscreen(true);
       if (containerRef.current) {
         containerRef.current.requestFullscreen?.();
       }
     } else {
-      // Exiting fullscreen
       exitFullscreen();
     }
   };
 
   const exitFullscreen = () => {
     setIsFullscreen(false);
-    // Only call exitFullscreen if the document is actually in fullscreen mode
     if (document.fullscreenElement) {
       document.exitFullscreen?.().catch((err) => {
-        // Silently catch the error if document is not active
         console.log('Exit fullscreen error (likely already exited):', err);
       });
     }
   };
 
-  // Add an effect to listen for fullscreen changes
   useEffect(() => {
     const handleFullscreenChange = () => {
-      // Update state when fullscreen mode changes (e.g., when ESC is pressed)
       setIsFullscreen(!!document.fullscreenElement);
     };
 
-    // Listen for fullscreen change events
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
     document.addEventListener('mozfullscreenchange', handleFullscreenChange);
@@ -438,8 +386,7 @@ export const useInteractiveSlides = (slides: Slide[], onComplete: () => void) =>
     handleComplete,
     setCurrentSlide,
     canNavigateToNext,
-    quizCompletionStatus, // Export for debugging/UI (renamed from interactiveCompletionStatus)
-    // NEW: Export validation state for auto-progression feedback
+    quizCompletionStatus,
     validationResults,
     showFeedback,
   };

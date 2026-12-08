@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/announcement/CreateAnnouncementUseCase.ts
 import { IAnnouncementRepository } from '../../../domain/repositories/IAnnouncementRepository';
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { IProfileRepository } from '../../../domain/repositories/IProfileRepository';
@@ -25,12 +24,10 @@ export class CreateAnnouncementUseCase {
       throw new Error('User not found');
     }
 
-    // Only admins can create announcements
     if (user.role !== UserRole.ADMIN) {
       throw new Error('Only admins can create announcements');
     }
 
-    // Get user profile for author info
     const profile = await this.profileRepository.findByUserId(dto.userId);
 
     const author: IAuthor = {
@@ -50,8 +47,7 @@ export class CreateAnnouncementUseCase {
       new Date()
     );
 
-    // Log activity
-    await this.activityService.logPostCreated(dto.userId, announcement.id); // Reuse post activity logging
+    await this.activityService.logPostCreated(dto.userId, announcement.id);
 
     return await this.announcementRepository.create(announcement);
   }

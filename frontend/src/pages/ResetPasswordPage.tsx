@@ -45,13 +45,11 @@ export const ResetPasswordPage: React.FC = () => {
         hasMinLength: false,
     });
 
-    // Get token from URL
     const getTokenFromUrl = () => {
         const params = new URLSearchParams(window.location.search);
         return params.get('token');
     };
 
-    // Validate token on mount
     useEffect(() => {
         const validateToken = async () => {
             const token = getTokenFromUrl();
@@ -85,7 +83,6 @@ export const ResetPasswordPage: React.FC = () => {
         validateToken();
     }, []);
 
-    // Check password strength
     useEffect(() => {
         setPasswordStrength({
             hasUpperCase: /[A-Z]/.test(password),
@@ -127,7 +124,6 @@ export const ResetPasswordPage: React.FC = () => {
         }
     };
 
-    // Loading state
     if (validating) {
         return (
             <AuthLayout>
@@ -143,7 +139,6 @@ export const ResetPasswordPage: React.FC = () => {
         );
     }
 
-    // Error state
     if (!tokenValid && !validating) {
         return (
             <AuthLayout>
@@ -171,7 +166,6 @@ export const ResetPasswordPage: React.FC = () => {
         );
     }
 
-    // Success state
     if (success) {
         return (
             <AuthLayout>
@@ -207,7 +201,6 @@ export const ResetPasswordPage: React.FC = () => {
         { check: passwordStrength.hasSpecialChar, text: '記号（@$!%*?&#）を1つ以上' },
     ];
 
-    // Reset form
     return (
         <AuthLayout>
             <Card>

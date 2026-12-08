@@ -21,17 +21,14 @@ export class ToggleLikeUseCase {
   async execute(dto: ToggleLikeDTO): Promise<ToggleLikeResponse> {
     const { userId, postId } = dto;
 
-    // Check if post exists (pass currentUserId to get isLiked status)
     const post = await this.postRepository.findById(postId, userId);
     if (!post) {
       throw new Error('Post not found');
     }
 
-    // Check if user already liked the post
     const existingLike = await this.postLikeRepository.findByUserAndPost(userId, postId);
 
     if (existingLike) {
-      // Unlike the post
       await this.postLikeRepository.delete(userId, postId);
       await this.postRepository.decrementLikes(postId);
       
@@ -40,7 +37,6 @@ export class ToggleLikeUseCase {
         likesCount: Math.max(0, post.likesCount - 1)
       };
     } else {
-      // Like the post
       const newLike = new PostLike(
         `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
         userId,

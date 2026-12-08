@@ -1,4 +1,3 @@
-// backend/src/application/use-cases/auth/RefreshTokenUseCase.ts
 import { IUserRepository } from '../../../domain/repositories/IUserRepository';
 import { ITokenService } from '../../../domain/services/ITokenService';
 import { AuthenticationError } from '../../../domain/errors/AuthenticationError';
@@ -23,13 +22,11 @@ export class RefreshTokenUseCase {
     ) { }
 
     async execute(dto: RefreshTokenDTO): Promise<{ response: RefreshTokenResponse; tokens: { accessToken: string; refreshToken: string } }> {
-        // Verify refresh token
         const userId = this.tokenService.verifyRefreshToken(dto.refreshToken);
         if (!userId) {
             throw new AuthenticationError('Invalid refresh token', 403);
         }
 
-        // Get user
         const user = await this.userRepository.findById(userId);
         if (!user || !user.isActive) {
             throw new AuthenticationError('User not found or inactive', 403);

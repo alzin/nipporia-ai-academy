@@ -10,7 +10,6 @@ interface LessonsListProps {
   lessons: any[];
   sidebarCollapsed: boolean;
   selectedCourse?: any;
-  /** Kept for compatibility; colors come from the theme. */
   selectedCourseColors: { primary: string; secondary: string };
   selectedLesson?: any;
   setSelectedLesson: (lesson: any) => void;
@@ -42,7 +41,6 @@ export const LessonsList: React.FC<LessonsListProps> = ({
   setDrawerOpen,
   activeItemRef,
 }) => {
-  // Members can open every lesson, so the "無料" tag means nothing to them.
   const isMember = useSelector(selectIsMember);
 
   if (lessonLoading) {
@@ -74,7 +72,6 @@ export const LessonsList: React.FC<LessonsListProps> = ({
       }}
     >
       {lessons.map((lesson, index) => {
-        // Locked lessons stay clickable: opening one shows the lock notice.
         const isSelected = selectedLesson?.id === lesson.id;
         const status = lesson.isCompleted ? "完了" : lesson.isLocked ? "メンバー限定" : "";
         const typeLabel = lessonTypeLabel(lesson.lessonType);

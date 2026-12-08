@@ -25,18 +25,16 @@ export const SortingSlide: React.FC<SlideComponentProps> = ({
 }) => {
   const [sortedItems, setSortedItems] = useState<string[]>([]);
   const [shuffleSeed, setShuffleSeed] = useState(0);
-  const [resetTrigger, setResetTrigger] = useState(0); // New state variable
+  const [resetTrigger, setResetTrigger] = useState(0);
 
   const content = slide.content.content;
   const slideId = `sorting-${slide.id}`;
   const showSlideFeeback = showFeedback[slideId];
   const validation = validationResults[slideId];
 
-  // Mobile detection
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  // --- helpers ---
   function shuffleArray<T>(array: T[]): T[] {
     const result = [...array];
     for (let i = result.length - 1; i > 0; i--) {
@@ -56,45 +54,38 @@ export const SortingSlide: React.FC<SlideComponentProps> = ({
         .sort((a: any, b: any) => a.correctOrder - b.correctOrder)
         .map((item: any) => item.text) || [];
 
-    // The checkAnswer function is now async to handle state updates properly
     await checkAnswer(slideId, sortedItems, correctOrder, "sorting");
     
-    // Check the new validation result immediately after the update
     const isCorrect = JSON.stringify(sortedItems) === JSON.stringify(correctOrder);
 
     if (!isCorrect) {
-      setResetTrigger(prev => prev + 1); // Trigger a reset
+      setResetTrigger(prev => prev + 1);
     }
   };
 
   const shuffleAndReset = () => {
     setSortedItems([]);
-    setShuffleSeed((s) => s + 1); // triggers a new master shuffle
+    setShuffleSeed((s) => s + 1);
   };
 
-  // --- data derivations ---
   const allItems: any[] = useMemo(() => content.items ?? [], [content.items]);
 
-  // Shuffles only when content changes or when seed changes (button / error)
   const masterShuffled: any[] = useMemo(
     () => shuffleArray(allItems),
     [allItems, shuffleSeed]
   );
 
-  // Available items follow the master shuffled order, filtered by chosen ones
   const availableItems: any[] = useMemo(
     () => masterShuffled.filter((item: any) => !sortedItems.includes(item.text)),
     [masterShuffled, sortedItems]
   );
 
-  // Reset automatically on incorrect submissions
   useEffect(() => {
     if (validation?.type === "error") {
       shuffleAndReset();
     }
-  }, [resetTrigger]); // Now depends on resetTrigger
+  }, [resetTrigger]);
 
-  // --- subcomponents ---
   const AvailableItemsSection = () => (
     <Paper
       sx={{
@@ -292,7 +283,6 @@ export const SortingSlide: React.FC<SlideComponentProps> = ({
         {content.instruction}
       </Typography>
 
-      {/* Conditional Layout */}
       {isMobile ? (
         <>
           <AvailableItemsSection />

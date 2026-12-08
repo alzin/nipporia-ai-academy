@@ -1,8 +1,6 @@
-// backend/src/infrastructure/web/controllers/payment.controller.ts - Updated with Dependency Injection
 import { Request, Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 
-// Use Cases
 import { CreatePaymentIntentUseCase } from '../../../application/use-cases/payment/CreatePaymentIntentUseCase';
 import { CreateCheckoutSessionUseCase } from '../../../application/use-cases/payment/CreateCheckoutSessionUseCase';
 import { VerifyCheckoutSessionUseCase } from '../../../application/use-cases/payment/VerifyCheckoutSessionUseCase';

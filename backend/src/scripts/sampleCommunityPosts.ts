@@ -1,16 +1,3 @@
-// Adds (or removes) the labeled example threads in the community 「投稿」 tab.
-// Sample flags identify seeded rows for maintenance.
-//
-// Usage (from backend/):
-//   npm run sample-posts -- seed     add or update the samples (safe to re-run)
-//   npm run sample-posts -- status   show what is there
-//   npm run sample-posts -- remove   delete only the sample rows and their images
-//
-// The database is DATABASE_URL (backend/.env points at the Neon dev branch; set it in
-// the environment to target production). Run the AddSampleFlags and AddProfileAvatar migrations first.
-//
-// Sample accounts can't be used: inactive, not verified, a password field that is not a
-// bcrypt hash (so no password matches), and @example.com addresses (reserved, no mail).
 import 'reflect-metadata';
 import fs from 'fs';
 import path from 'path';
@@ -31,7 +18,6 @@ const ACCOUNTS_CREATED_JST = '2026-10-20 10:00';
 const userId = (key: string) => `${USER_PREFIX}${key}`;
 const emailOf = (key: string) => `sample-${key}@example.com`;
 
-/** 'YYYY-MM-DD HH:MM' in Japan time → UTC 'YYYY-MM-DD HH:MM:SS' (columns are timestamp without time zone, read as UTC). */
 function jstToUtc(jst: string): string {
   const d = new Date(`${jst.replace(' ', 'T')}:00+09:00`);
   if (Number.isNaN(d.getTime())) throw new Error(`Bad time: ${jst}`);
@@ -52,7 +38,6 @@ async function uploadMedia(files: string[]): Promise<void> {
   if (!bucket) throw new Error('AWS_S3_BUCKET_NAME is not set');
   for (const file of files) {
     const body = fs.readFileSync(path.join(MEDIA_DIR, file));
-    // Same settings as community uploads; overwriting keeps the file in line with the repo.
     await s3.putObject({
       Bucket: bucket,
       Key: `${MEDIA_KEY_PREFIX}${file}`,
@@ -86,7 +71,6 @@ function checkData(): void {
 }
 
 async function refuseCollisions(): Promise<void> {
-  // Never take over a real row: the fixed sample ids/emails must be free or already sample rows.
   const emails = SAMPLE_AUTHORS.map((a) => emailOf(a.key));
   const ids = SAMPLE_AUTHORS.map((a) => userId(a.key));
   const clash = await AppDataSource.query(
@@ -101,7 +85,6 @@ async function refuseCollisions(): Promise<void> {
   if (realPosts.length || realComments.length) throw new Error('Refusing: a non-sample row uses a sample id');
 }
 
-/** Post images and profile photos, all under community/sample-posts/. */
 const allMedia = () => Array.from(new Set([
   ...SAMPLE_THREADS.flatMap((t) => t.media || []),
   ...SAMPLE_AUTHORS.flatMap((a) => (a.avatar ? [a.avatar] : [])),
@@ -148,7 +131,6 @@ async function seed(): Promise<void> {
       for (let i = 0; i < t.comments.length; i++) {
         const c = t.comments[i];
         const id = `${COMMENT_PREFIX}${t.key}-${i + 1}`;
-        // Everything after the answer is a reply to it, so the thread reads top to bottom.
         const parent = i === 0 ? null : `${COMMENT_PREFIX}${t.key}-1`;
         commentIds.push(id);
         await m.query(
@@ -171,10 +153,8 @@ async function seed(): Promise<void> {
       }
     }
 
-    // Rows from an older version of the data that are gone now (sample rows only).
     await m.query(`DELETE FROM comment WHERE "isSample" = true AND id LIKE $1 AND id <> ALL($2)`, [`${COMMENT_PREFIX}%`, commentIds]);
     await m.query(`DELETE FROM post_likes WHERE id LIKE $1 AND id <> ALL($2)`, [`${LIKE_PREFIX}%`, likeIds]);
-    // Count = sample likes + any likes real members added.
     await m.query(
       `UPDATE posts p SET "likesCount" = (SELECT COUNT(*) FROM post_likes l WHERE l."postId" = p.id) WHERE p.id = ANY($1)`,
       [postIds],
@@ -189,8 +169,6 @@ async function remove(): Promise<void> {
   await AppDataSource.transaction(async (m) => {
     const posts: { id: string }[] = await m.query(`SELECT id FROM posts WHERE "isSample" = true`);
     const postIds = posts.map((p) => p.id);
-    // Comments have no foreign key to posts, so remove every comment on a sample post
-    // (including any a real member wrote there), then the sample comments themselves.
     const c = await m.query(`DELETE FROM comment WHERE "postId" = ANY($1) OR "isSample" = true`, [postIds]);
     const l = await m.query(`DELETE FROM post_likes WHERE "postId" = ANY($1) OR id LIKE $2`, [postIds, `${LIKE_PREFIX}%`]);
     const p = await m.query(`DELETE FROM posts WHERE "isSample" = true`);

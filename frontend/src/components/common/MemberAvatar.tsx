@@ -8,7 +8,6 @@ interface MemberAvatarProps {
   sx?: SxProps<Theme>;
 }
 
-/** A member's profile photo, or the first letter of their name when there is no photo. */
 export const MemberAvatar: React.FC<MemberAvatarProps> = ({ name, src, size = 40, sx }) => (
   <Avatar
     src={src || undefined}

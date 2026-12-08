@@ -13,53 +13,36 @@ export const useRegistration = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  // UI State
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
 
-  // --- STRICT PLAN SYNC LOGIC ---
-
-  // 1. Derived State (Source of Truth)
   const effectivePlan = useMemo(() => {
     const urlPlan = searchParams.get("plan");
 
-    // Case A: User specifically requested a plan in URL
     if (urlPlan !== null) {
       if (isValidPlanType(urlPlan)) {
-        return urlPlan; // URL is valid -> Use it
+        return urlPlan;
       }
-      // URL is invalid (e.g. ?plan=sta) -> Treat as Default (Free Trial)
-      // CRITICAL FIX: Do NOT fallback to getStoredPlan() here. 
-      // The URL overrides the session.
       return null; 
     }
 
-    // Case B: No plan in URL -> Check if we have a saved one from before
     return getStoredPlan();
   }, [searchParams]);
 
-  // 2. Storage Synchronization (Side Effect)
   useEffect(() => {
     const urlPlan = searchParams.get("plan");
 
     if (urlPlan !== null) {
       if (isValidPlanType(urlPlan)) {
-        // Valid plan in URL -> Save to storage
         setStoredPlan(urlPlan);
       } else {
-        // Invalid plan in URL -> Explicitly CLEAR storage to match UI
         clearStoredPlan();
       }
     }
-    // If urlPlan is null (missing), we change nothing in storage 
-    // to allow persistence across refreshes.
   }, [searchParams]);
 
-  // --- END PLAN LOGIC ---
-
-  // Password Logic State
   const [passwordStrength, setPasswordStrength] = useState<PasswordStrength>({
     score: 0,
     feedback: [],

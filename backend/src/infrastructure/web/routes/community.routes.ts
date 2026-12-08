@@ -9,15 +9,13 @@ const communityRouter = (communityController: CommunityController): Router => {
   const router = Router();
 
 
-  // Configure multer for media uploads
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
-      fileSize: 100 * 1024 * 1024, // 100MB max file size
-      files: 10, // Maximum 10 files at once
+      fileSize: 100 * 1024 * 1024,
+      files: 10,
     },
     fileFilter: (req, file, cb) => {
-      // Allowed file types
       const allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
       const allowedVideoTypes = ['video/mp4', 'video/mpeg', 'video/quicktime', 'video/webm', 'video/x-msvideo'];
       const allowedAudioTypes = ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/webm', 'audio/mp4', 'audio/x-m4a'];
@@ -33,11 +31,10 @@ const communityRouter = (communityController: CommunityController): Router => {
 
   const member = [authenticate, requireActiveSubscription];
 
-  // Media upload routes
   router.post(
     '/upload-media',
     ...member,
-    upload.array('media', 10), // Accept up to 10 files with field name 'media'
+    upload.array('media', 10),
     communityController.uploadMedia.bind(communityController)
   );
 
@@ -55,7 +52,6 @@ const communityRouter = (communityController: CommunityController): Router => {
     communityController.deleteMedia.bind(communityController)
   );
 
-  // Post routes
   router.post(
     '/posts',
     ...member,
@@ -95,7 +91,6 @@ const communityRouter = (communityController: CommunityController): Router => {
     ...member,
     communityController.deletePost.bind(communityController));
 
-  // Comment routes - All moved to community controller
   router.get(
     '/posts/:postId/comments',
     optionalAuthenticate,

@@ -79,7 +79,6 @@ export const PostInputHeader = ({
             }}
           />
 
-          {/* Until the member has a photo: where to set one. */}
           {!avatarUrl && !hasContent && (
             <Link
               component={RouterLink}

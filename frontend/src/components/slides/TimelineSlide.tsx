@@ -72,14 +72,11 @@ export const TimelineSlide: React.FC<SlideComponentProps> = ({
         sx={{
           textAlign: "center",
           mb: 4,
-          // color: "text.secondary",
-          // fontSize: "1.1rem",
         }}
       >
         {content.instruction}
       </Typography>
 
-      {/* Timeline Area */}
       <Paper sx={{ p: 3, mb: 4, borderRadius: 3, bgcolor: "background.default", border: "1px solid", borderColor: "divider", boxShadow: "none" }}>
         <Typography
           variant="h6"
@@ -102,7 +99,6 @@ export const TimelineSlide: React.FC<SlideComponentProps> = ({
           </Typography>
         ) : (
           <Box sx={{ position: "relative" }}>
-            {/* Timeline Line */}
             <Box
               sx={{
                 position: "absolute",
@@ -131,7 +127,6 @@ export const TimelineSlide: React.FC<SlideComponentProps> = ({
               {timelineOrder.map((item, index) => (
                 <Reorder.Item key={item.id} value={item}>
                   <Box sx={{ display: "flex", alignItems: "center", mb: 3 }}>
-                    {/* Timeline Dot */}
                     <Avatar
                       sx={{
                         bgcolor: "primary.main",
@@ -146,7 +141,6 @@ export const TimelineSlide: React.FC<SlideComponentProps> = ({
                       {index + 1}
                     </Avatar>
 
-                    {/* Event Card */}
                     <Paper
                       sx={{
                         p: 3,
@@ -199,7 +193,6 @@ export const TimelineSlide: React.FC<SlideComponentProps> = ({
         )}
       </Paper>
 
-      {/* Available Events */}
       <Paper sx={{ p: 3, mb: 4, borderRadius: 3, bgcolor: "background.default", border: "1px solid", borderColor: "divider", boxShadow: "none" }}>
         <Typography
           variant="h6"

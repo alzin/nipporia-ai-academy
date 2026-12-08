@@ -5,7 +5,6 @@ import { CourseProgress } from "../../services/dashboardService";
 
 interface QuickActionsProps {
   courseProgress: CourseProgress[];
-  /** While loading, the course-dependent line is a placeholder instead of a guess. */
   loading?: boolean;
   onNavigate: (path: string) => void;
 }

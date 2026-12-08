@@ -12,29 +12,21 @@ interface CourseGridProps {
   progressData: CourseProgress[];
   onCourseClick: (course: Course) => void;
   isMobile: boolean;
-  /** Logged-in users usually see a progress bar on each card, so the placeholder has one too. */
   showProgressPlaceholder?: boolean;
 }
 
 const COUNT_KEY = "classroom:courseCount";
 
-/** As many placeholders as there were courses last time (3 the first time), so nothing moves. */
 const skeletonCount = (isMobile: boolean) => {
   let count = 3;
   try {
     const saved = Number(window.localStorage.getItem(COUNT_KEY));
     if (saved > 0 && saved <= 12) count = saved;
   } catch {
-    // storage blocked: use the default
   }
   return isMobile ? Math.min(count, 2) : count;
 };
 
-/**
- * A grey copy of CourseCard: same top border, same 16:9 cover box (in the cover's own
- * background colour), the same text lines and the same button, so when the courses arrive
- * the cards take its place without anything changing size or moving.
- */
 const CourseCardSkeleton = ({ showProgress }: { showProgress?: boolean }) => (
   <Card
     aria-hidden
@@ -98,7 +90,6 @@ export const CourseGrid = ({
     try {
       window.localStorage.setItem(COUNT_KEY, String(courses.length));
     } catch {
-      // storage blocked: nothing to remember
     }
   }, [loading, courses.length]);
 

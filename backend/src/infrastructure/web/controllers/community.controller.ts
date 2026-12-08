@@ -2,7 +2,6 @@ import { Response, NextFunction } from 'express';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { AnnouncementRepository } from '../../database/repositories/AnnouncementRepository';
 
-// Use Cases
 import { UploadMediaUseCase } from '../../../application/use-cases/community/UploadMediaUseCase';
 import { DeleteMediaUseCase } from '../../../application/use-cases/community/DeleteMediaUseCase';
 import { CreatePostUseCase } from '../../../application/use-cases/community/CreatePostUseCase';
@@ -20,18 +19,15 @@ import { GetCommentCountUseCase } from '../../../application/use-cases/community
 
 export class CommunityController {
   constructor(
-    // Media use cases
     private uploadMediaUseCase: UploadMediaUseCase,
     private deleteMediaUseCase: DeleteMediaUseCase,
 
-    // Post use cases
     private createPostUseCase: CreatePostUseCase,
     private getPostsUseCase: GetPostsUseCase,
     private toggleLikeUseCase: ToggleLikeUseCase,
     private deletePostUseCase: DeletePostUseCase,
     private editPostUseCase: EditPostUseCase,
 
-    // Comment use cases
     private getCommentsUseCase: GetCommentsUseCase,
     private createCommentForAllUseCase: CreateCommentForAllUseCase,
     private updateCommentUseCase: UpdateCommentUseCase,
@@ -208,20 +204,19 @@ export class CommunityController {
 
   async getCommentsByPost(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const { postId } = req.params; // This can be either a post ID or announcement ID
+      const { postId } = req.params;
       const { page = 1, limit = 20, includeReplies = true } = req.query;
 
       console.log('Getting comments for content:', postId, { page, limit, includeReplies });
 
       const result = await this.getCommentsUseCase.execute({
-        postId, // Generic - works for both posts and announcements
+        postId,
         currentUserId: req.user?.userId,
         page: Number(page),
         limit: Number(limit),
         includeReplies: String(includeReplies).toLowerCase() === 'true'
       });
 
-      // Backend enhancement: Add metadata to help frontend handle editing states
       const enhancedComments = result.comments.map(comment => ({
         ...comment,
         canEdit: comment.author?.userId === req.user?.userId,
@@ -257,7 +252,7 @@ export class CommunityController {
 
   async createComment(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const { postId } = req.params; // Can be post ID or announcement ID
+      const { postId } = req.params;
       const { content, parentCommentId } = req.body;
       const userId = req.user?.userId;
 
@@ -277,10 +272,9 @@ export class CommunityController {
         });
       }
 
-      // NOTE: The use case will handle determining whether postId is for a post or announcement
       const comment = await this.createCommentForAllUseCase.execute({
         userId,
-        postId, // Generic - works for both posts and announcements
+        postId,
         content: content.trim(),
         parentCommentId
       });
@@ -438,7 +432,7 @@ export class CommunityController {
 
   async getCommentCount(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const { postId } = req.params; // Can be post ID or announcement ID
+      const { postId } = req.params;
 
       const result = await this.getCommentCountUseCase.execute({ postId });
 

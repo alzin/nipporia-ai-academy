@@ -7,7 +7,7 @@ export class CommentEntity {
   id!: string;
 
   @Column()
-  postId!: string; // This now correctly holds either a post ID or an announcement ID
+  postId!: string;
 
   @Column()
   userId!: string
@@ -25,8 +25,6 @@ export class CommentEntity {
   @Column({ nullable: true })
   parentCommentId?: string;
 
-  // True only for the labeled example threads made by src/scripts/sampleCommunityPosts.ts.
-  // Real comments never set it; the UI shows a 「サンプル投稿」 badge when it is true.
   @Column({ default: false })
   isSample!: boolean;
 

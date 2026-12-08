@@ -1,19 +1,15 @@
-// frontend/src/store/slices/videoSlice.ts
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { videoService, Video, CreateOrUpdateVideoData, TourVideoStatus } from '../../services/videoService';
 
 interface VideoState {
-  // Single video management
   video: Video | null;
   videoExists: boolean;
   loading: boolean;
   error: string | null;
   
-  // 🎯 FIRST-TIME LOGIN TOUR STATE
   tourVideoStatus: TourVideoStatus | null;
-  showTourModal: boolean; // Controls modal visibility
+  showTourModal: boolean;
   
-  // UI states
   isCreatingOrUpdating: boolean;
   isDeleting: boolean;
 }
@@ -31,7 +27,6 @@ const initialState: VideoState = {
   isDeleting: false,
 };
 
-// Admin video management thunks
 export const fetchVideo = createAsyncThunk(
   'videos/fetchVideo',
   async () => {
@@ -76,7 +71,6 @@ export const deleteVideo = createAsyncThunk(
   }
 );
 
-// 🎯 FIRST-TIME LOGIN TOUR THUNKS
 export const fetchTourVideo = createAsyncThunk(
   'videos/fetchTourVideo',
   async () => {
@@ -129,7 +123,6 @@ const videoSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Fetch video
       .addCase(fetchVideo.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -144,12 +137,10 @@ const videoSlice = createSlice({
         state.error = action.error.message || 'Failed to fetch video';
       })
 
-      // Check video exists
       .addCase(checkVideoExists.fulfilled, (state, action) => {
         state.videoExists = action.payload;
       })
 
-      // Create or update video
       .addCase(createOrUpdateVideo.pending, (state) => {
         state.isCreatingOrUpdating = true;
         state.error = null;
@@ -164,7 +155,6 @@ const videoSlice = createSlice({
         state.error = action.error.message || 'Failed to save video';
       })
 
-      // Delete video
       .addCase(deleteVideo.pending, (state) => {
         state.isDeleting = true;
         state.error = null;
@@ -179,25 +169,21 @@ const videoSlice = createSlice({
         state.error = action.error.message || 'Failed to delete video';
       })
 
-      // 🎯 FIRST-TIME LOGIN TOUR CASES
       .addCase(fetchTourVideo.fulfilled, (state, action) => {
         state.video = action.payload;
       })
 
-      // 🎯 KEY: Auto-show modal when user should see tour
       .addCase(fetchTourVideoStatus.fulfilled, (state, action) => {
         state.tourVideoStatus = action.payload;
-        // AUTO-SHOW MODAL if user should see it and video exists
         if (action.payload.shouldShowTour && state.video && state.video.isActive) {
-          state.showTourModal = true; // 🎯 TRIGGERS AUTO-SHOW!
+          state.showTourModal = true;
         }
       })
 
-      // 🎯 Mark as viewed - stops future auto-shows
       .addCase(markTourVideoViewed.fulfilled, (state) => {
         if (state.tourVideoStatus) {
           state.tourVideoStatus.hasSeenTour = true;
-          state.tourVideoStatus.shouldShowTour = false; // 🎯 STOPS AUTO-SHOW!
+          state.tourVideoStatus.shouldShowTour = false;
         }
         state.showTourModal = false;
       });

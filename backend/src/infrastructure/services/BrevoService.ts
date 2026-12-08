@@ -9,9 +9,9 @@ export class BrevoService implements IBrevoService {
       return;
     }
 
-    const listIds = [ENV_CONFIG.BREVO_TRANSACTIONAL_LIST_ID]; // Always add to Transactional
+    const listIds = [ENV_CONFIG.BREVO_TRANSACTIONAL_LIST_ID];
     if (marketingOptIn) {
-      listIds.push(ENV_CONFIG.BREVO_MARKETING_LIST_ID); // Add to Marketing if opted in
+      listIds.push(ENV_CONFIG.BREVO_MARKETING_LIST_ID);
     }
 
     try {
@@ -33,7 +33,6 @@ export class BrevoService implements IBrevoService {
       console.log(`Synced ${email} to Brevo lists: ${listIds}`);
     } catch (error: any) {
       console.error('Brevo Sync Failed:', error?.response?.data || error.message);
-      // We do NOT throw error here to avoid blocking registration if Brevo is down
     }
   }
 }

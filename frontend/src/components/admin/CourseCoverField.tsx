@@ -6,7 +6,6 @@ import { colors } from "../../theme/theme";
 export const COVER_ACCEPT = ["image/jpeg", "image/png", "image/webp"];
 export const COVER_MAX_BYTES = 5 * 1024 * 1024;
 
-/** Returns an error message for a file the server would refuse, or null. */
 export function coverFileError(file: File): string | null {
   if (!COVER_ACCEPT.includes(file.type)) return "JPG・PNG・WebP の画像を選んでください。";
   if (file.size > COVER_MAX_BYTES) return "画像は5MBまでにしてください。";
@@ -14,18 +13,14 @@ export function coverFileError(file: File): string | null {
 }
 
 interface Props {
-  /** The cover saved on the server (null when there is none). */
   currentUrl?: string | null;
-  /** A file picked but not uploaded yet. */
   file: File | null;
-  /** True when the admin chose to remove the saved cover. */
   removed: boolean;
   onFileChange: (file: File | null) => void;
   onRemove: () => void;
   disabled?: boolean;
 }
 
-/** 16:9 cover picker with a preview. The upload itself happens when the course is saved. */
 export const CourseCoverField: React.FC<Props> = ({ currentUrl, file, removed, onFileChange, onRemove, disabled }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +40,7 @@ export const CourseCoverField: React.FC<Props> = ({ currentUrl, file, removed, o
 
   const handlePick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const picked = e.target.files?.[0];
-    e.target.value = ""; // allow picking the same file again
+    e.target.value = "";
     if (!picked) return;
     const problem = coverFileError(picked);
     if (problem) {

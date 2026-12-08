@@ -1,4 +1,3 @@
-// src/pages/CourseDetailPage.tsx
 import React, { useState, useEffect, useRef } from "react";
 import {
   Box,
@@ -11,11 +10,9 @@ import {
 } from "@mui/material";
 import { ArrowBack } from "@mui/icons-material";
 
-// Hooks & Utils
 import { getCourseColors, getLessonIcon } from "../utils/course-details";
 import { useCourseDetails } from "../hooks/useCourseDetails";
 
-// Components
 import { LessonSidebar } from "../components/course-details";
 import { MobileTopBar } from "../components/course-details/MobileTopBar";
 import { LessonView } from "../components/course-details/LessonView";
@@ -25,14 +22,12 @@ export const CourseDetailPage: React.FC = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-  // UI State
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     return localStorage.getItem("sidebarCollapsed") === "true";
   });
   const [progressExpanded, setProgressExpanded] = useState(true);
 
-  // Business Logic from Hook
   const {
     selectedCourse,
     lessons,
@@ -49,28 +44,23 @@ export const CourseDetailPage: React.FC = () => {
     lessonsContainerRef,
   } = useCourseDetails();
 
-  // Lesson position, for the phone lesson-list button and 前の回 / 次の回
   const currentIndex = selectedLesson ? lessons.findIndex((l) => l.id === selectedLesson.id) : -1;
   const prevLesson = currentIndex > 0 ? lessons[currentIndex - 1] : undefined;
   const nextLesson = currentIndex >= 0 ? lessons[currentIndex + 1] : undefined;
 
-  // A new lesson starts at the top (the main area scrolls, not the window)
   const mainRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
   }, [selectedLesson?.id]);
 
-  // Persist sidebar state
   useEffect(() => {
     localStorage.setItem("sidebarCollapsed", String(sidebarCollapsed));
   }, [sidebarCollapsed]);
 
-  // Derived Values
   const selectedCourseColors = getCourseColors();
   const isEnrolled = enrollments.some(
     (e: any) => e.courseId === selectedCourse?.id,
   );
-  // Progress is shown only to logged-in users
   const showProgress = isAuthenticated && isEnrolled;
   const currentProgress = courseProgress.find(
     (p) => p.courseId === selectedCourse?.id,
@@ -80,7 +70,6 @@ export const CourseDetailPage: React.FC = () => {
     completionPercentage: 0,
   };
 
-  // Complete the current lesson (logged-in users only) and move to the next one
   const onCompleteInstant = (score?: number) => {
     if (!selectedLesson) return;
 
@@ -144,7 +133,6 @@ export const CourseDetailPage: React.FC = () => {
         bgcolor: "background.default",
       }}
     >
-      {/* Desktop Sidebar */}
       {!isMobile && (
         <Paper
           component="nav"
@@ -165,7 +153,6 @@ export const CourseDetailPage: React.FC = () => {
         </Paper>
       )}
 
-      {/* Mobile Drawer */}
       <Drawer
         anchor="left"
         open={drawerOpen}
@@ -178,7 +165,6 @@ export const CourseDetailPage: React.FC = () => {
         <Box sx={{ pt: "70px" }}>{SidebarContent}</Box>
       </Drawer>
 
-      {/* Main Content */}
       <Box component="main" ref={mainRef} sx={{ flexGrow: 1, minWidth: 0, overflowY: "auto" }}>
         <Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
           {isMobile && (

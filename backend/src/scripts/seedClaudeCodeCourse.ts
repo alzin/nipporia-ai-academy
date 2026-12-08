@@ -1,10 +1,3 @@
-// Loads the courses: uploads the lesson videos to S3 and creates the courses and
-// lessons through the admin API (server must be running). Courses that already exist
-// (same title) are not created again; only their lessons' free flags are brought in
-// line with `freeLessons` (nothing else is changed). Afterwards run `npm run video:hls`.
-// Usage: npm run seed:claude-code -- <videos root>
-//        (folder containing lesson-01/out/video.mp4 ..., c2-01/... and c3-01/...)
-// Admin login is read from ADMIN_EMAIL / ADMIN_PASSWORD; SEED_API_URL picks the server.
 import 'reflect-metadata';
 import fs from 'fs';
 import path from 'path';
@@ -15,11 +8,8 @@ interface CourseSeed {
   title: string;
   description: string;
   icon: string;
-  /** S3 folder: courses/<slug>/lesson-NN.mp4 */
   slug: string;
-  /** Local render folders: <root>/<folderPrefix>NN/out/video.mp4 */
   folderPrefix: string;
-  /** Lesson numbers anyone can watch (about 30% of the course, spread out, never the final review). */
   freeLessons: number[];
   lessons: Array<[string, string]>;
 }
@@ -134,10 +124,7 @@ async function api(method: string, p: string, cookie: string, body?: unknown) {
   return { json, res };
 }
 
-/** Existing course: set isFree on its lessons to match seed.freeLessons. Only isFree is sent. */
 async function syncFreeLessons(seed: CourseSeed, course: any, cookie: string) {
-  // isFree in the lesson list is computed (flag or order <= freeLessonCount), so it only
-  // reflects the stored flag when the course has no free lesson count.
   if (course.freeLessonCount > 0) throw new Error(`「${seed.title}」 uses freeLessonCount=${course.freeLessonCount}; set it to 0 first.`);
   const courseId = course.id;
   const { json } = await api('GET', `/courses/${courseId}/lessons`, cookie);

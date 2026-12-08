@@ -13,7 +13,6 @@ export class MarkTourVideoViewedUseCase {
       throw new Error('User not found');
     }
 
-    // 🎯 MARK TOUR AS VIEWED - PREVENTS FUTURE AUTO-SHOWS
     user.hasSeedTourVideo = true;
     await this.userRepository.update(user);
     

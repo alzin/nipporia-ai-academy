@@ -41,7 +41,6 @@ export interface UpdateCommentData {
 }
 
 export const commentService = {
-  // Get comments for a post with pagination
   async getCommentsByPost(
     postId: string,
     page: number = 1,
@@ -63,7 +62,6 @@ export const commentService = {
     }
   },
 
-  // Create a new comment
   async createComment(postId: string, data: CreateCommentData): Promise<Comment> {
     try {
       const response = await api.post(`/community/posts/${postId}/comments`, data);
@@ -78,7 +76,6 @@ export const commentService = {
     }
   },
 
-  // Get a specific comment by ID
   async getCommentById(commentId: string): Promise<Comment> {
     try {
       const response = await api.get(`/community/comments/${commentId}`);
@@ -93,7 +90,6 @@ export const commentService = {
     }
   },
 
-  // Update a comment
   async updateComment(commentId: string, data: UpdateCommentData): Promise<Comment> {
     try {
       const response = await api.put(`/community/comments/${commentId}`, data);
@@ -108,7 +104,6 @@ export const commentService = {
     }
   },
 
-  // Delete a comment
   async deleteComment(commentId: string): Promise<void> {
     try {
       const response = await api.delete(`/community/comments/${commentId}`);
@@ -121,7 +116,6 @@ export const commentService = {
     }
   },
 
-  // Get replies for a comment
   async getReplies(commentId: string): Promise<Comment[]> {
     try {
       const response = await api.get(`/community/comments/${commentId}/replies`);
@@ -136,7 +130,6 @@ export const commentService = {
     }
   },
 
-  // Get comment count for a post
   async getCommentCount(postId: string): Promise<{ count: number }> {
     try {
       const response = await api.get(`/community/posts/${postId}/comments/count`);

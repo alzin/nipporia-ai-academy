@@ -1,4 +1,3 @@
-// backend/src/infrastructure/services/PaymentService.ts
 import Stripe from 'stripe';
 import { IPaymentService, PaymentIntent } from '../../domain/services/IPaymentService';
 import { ENV_CONFIG } from '../config/env.config';
@@ -8,7 +7,6 @@ export class PaymentService implements IPaymentService {
   private webhookSecret: string;
 
   constructor() {
-    // Without a key (local development) the app still starts; payment calls fail with a clear message.
     this.stripe = ENV_CONFIG.STRIPE_SECRET_KEY
       ? new Stripe(ENV_CONFIG.STRIPE_SECRET_KEY, { apiVersion: '2025-06-30.basil' })
       : (new Proxy({}, {
@@ -19,8 +17,6 @@ export class PaymentService implements IPaymentService {
     }
     this.webhookSecret = ENV_CONFIG.STRIPE_WEBHOOK_SECRET!;
   }
-
-  // ==================== Payment Intent Methods ====================
 
   async createPaymentIntent(amount: number, currency: string, metadata?: any): Promise<PaymentIntent> {
     const intent = await this.stripe.paymentIntents.create({
@@ -61,8 +57,6 @@ export class PaymentService implements IPaymentService {
     }
   }
 
-  // ==================== Customer Methods ====================
-
   async createCustomer(email: string): Promise<string> {
     const customer = await this.stripe.customers.create({ email });
     return customer.id;
@@ -98,8 +92,6 @@ export class PaymentService implements IPaymentService {
     }
   }
 
-  // ==================== Checkout Session Methods ====================
-
   async createCheckoutSession(params: {
     priceId: string;
     mode: 'payment' | 'subscription';
@@ -122,8 +114,6 @@ export class PaymentService implements IPaymentService {
         },
       },
       mode: params.mode,
-      // Always charge the JPY price (¥3,220 / ¥32,200) shown on the site and in 特商法,
-      // instead of Stripe converting it to the visitor's local currency.
       adaptive_pricing: { enabled: false },
       locale: 'ja',
       success_url: params.successUrl,
@@ -132,9 +122,6 @@ export class PaymentService implements IPaymentService {
       metadata: params.metadata,
     };
 
-    // During a campaign the discount is applied for the customer (no code to type). Otherwise
-    // the promotion code field is shown (used for the owner's purchase test). Stripe allows only
-    // one of the two on a session.
     const campaignCoupon = params.mode === 'subscription' ? await this.activeCampaignCoupon() : null;
     if (campaignCoupon) {
       sessionConfig.discounts = [{ coupon: campaignCoupon }];
@@ -148,15 +135,12 @@ export class PaymentService implements IPaymentService {
       sessionConfig.customer_email = params.metadata?.email;
     }
 
-    // No trial: subscription_data.trial_* is intentionally never set, so billing starts at checkout.
-
     const session = await this.stripe.checkout.sessions.create(sessionConfig);
     return session;
   }
 
   private campaignCache: { couponId: string | null; checkedAt: number } | null = null;
 
-  /** The campaign coupon id while Stripe still accepts it (checked at most once a minute). */
   private async activeCampaignCoupon(): Promise<string | null> {
     const id = ENV_CONFIG.STRIPE_CAMPAIGN_COUPON_ID;
     if (!id) return null;
@@ -185,7 +169,6 @@ export class PaymentService implements IPaymentService {
   }
 
   async verifyCheckoutSession(sessionId: string) {
-    // 1. Retrieve session AND expand subscription to check trial status
     const session = await this.stripe.checkout.sessions.retrieve(sessionId, {
       expand: ['subscription', 'line_items', 'payment_intent'],
     });
@@ -198,9 +181,7 @@ export class PaymentService implements IPaymentService {
     let planInterval = 'month';
     let planName = 'Subscription';
 
-    // 2. LOGIC: Determine if it is a Trial
     if (session.subscription && typeof session.subscription !== 'string') {
-      // Check if status is 'trialing' OR if there is a trial_end date in the future
       if (
         session.subscription.status === 'trialing' ||
         (session.subscription.trial_end && session.subscription.trial_end > Date.now() / 1000)
@@ -208,30 +189,24 @@ export class PaymentService implements IPaymentService {
         isTrial = true;
       }
 
-      // Get Plan details
       const item = session.subscription.items.data[0];
       if (item && item.price) {
         planInterval = item.price.recurring?.interval || 'month';
       }
     }
 
-    // 3. Return the payload matching your Frontend Interface
     return {
-      status: session.payment_status, // 'paid' or 'unpaid'
+      status: session.payment_status,
       customerEmail: session.customer_details?.email,
       transactionDetails: {
         transactionId: session.id,
-        // IMPORTANT: Send raw amount_total (e.g., 2000 for $20). 
-        // The frontend will handle the division.
         value: session.amount_total || 0,
         currency: session.currency?.toUpperCase() || 'USD',
 
-        // Subscription Details
         plan: session.metadata?.plan || 'unknown_plan',
         name: planName,
         interval: planInterval,
 
-        // The calculated boolean
         isTrial: isTrial,
 
         subscriptionId: typeof session.subscription === 'string'
@@ -285,8 +260,6 @@ export class PaymentService implements IPaymentService {
     return session;
   }
 
-  // ==================== Subscription Methods ====================
-
   async retrieveSubscription(subscriptionId: string): Promise<Stripe.Subscription | null> {
     try {
       const subscription = await this.stripe.subscriptions.retrieve(subscriptionId);
@@ -303,7 +276,6 @@ export class PaymentService implements IPaymentService {
   }): Promise<Stripe.Subscription> {
     const { subscriptionId, newPriceId, prorationBehavior = 'create_prorations' } = params;
 
-    // First, retrieve the current subscription to get the item ID
     const currentSubscription = await this.stripe.subscriptions.retrieve(subscriptionId);
 
     if (!currentSubscription || currentSubscription.items.data.length === 0) {
@@ -312,7 +284,6 @@ export class PaymentService implements IPaymentService {
 
     const subscriptionItemId = currentSubscription.items.data[0].id;
 
-    // Update the subscription with the new price
     const updatedSubscription = await this.stripe.subscriptions.update(subscriptionId, {
       items: [
         {
@@ -321,7 +292,6 @@ export class PaymentService implements IPaymentService {
         },
       ],
       proration_behavior: prorationBehavior,
-      // If on trial, this will end it and start billing
       trial_end: currentSubscription.trial_end ? 'now' : undefined,
     });
 
@@ -345,8 +315,6 @@ export class PaymentService implements IPaymentService {
     }
   }
 
-  // ==================== Portal Methods ====================
-
   async createCustomerPortalSession(
     customerId: string,
     returnUrl: string
@@ -365,8 +333,6 @@ export class PaymentService implements IPaymentService {
       return undefined;
     }
   }
-
-  // ==================== Webhook Methods ====================
 
   constructWebhookEvent(payload: string, signature: string): Stripe.Event {
     if (!this.webhookSecret) {

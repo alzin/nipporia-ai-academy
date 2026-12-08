@@ -29,36 +29,32 @@ export class RegisterUserUseCase {
 
   async execute(dto: RegisterUserDTO): Promise<{ user: User; temporaryPassword: string }> {
 
-    // Check if user already exists
     const existingUser = await this.userRepository.findByEmail(dto.email);
     if (existingUser) {
       throw new Error('User already exists');
     }
 
-    // Generate temporary password
     const temporaryPassword = this.passwordService.generateTemporaryPassword();
     const hashedPassword = await this.passwordService.hash(temporaryPassword);
 
-    // Generate verification code and expiration date
     const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
     const expirationDate = new Date();
     expirationDate.setMinutes(expirationDate.getMinutes() + 10);
 
-    // Create user
     const user = new User(
       `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
       dto.email.trim(),
       hashedPassword,
       UserRole.STUDENT,
       true,
-      false, // isverify
+      false,
       verificationCode,
       expirationDate,
-      false, // hasSeedTourVideo
+      false,
       dto.marketingEmails || false,
-      null, // trialStartDate - set on email verification
-      null, // trialEndDate - set on email verification
-      false, // trialConvertedToPaid
+      null,
+      null,
+      false,
       false,
       new Date(),
       new Date()
@@ -76,17 +72,13 @@ export class RegisterUserUseCase {
       throw new Error('User not found');
     }
 
-    // Hash the provided password
     const hashedPassword = await this.passwordService.hash(dto.password);
 
-    // Update the existing user's password
     existingUser.password = hashedPassword;
     existingUser.updatedAt = new Date();
 
-    // Update the user in the database
     await this.userRepository.update(existingUser);
 
-    // Create profile with the provided name
     const profile = new Profile(
       `${Date.now()}-${Math.random().toString(36).substring(2, 10)}`,
       existingUser.id,
@@ -98,7 +90,6 @@ export class RegisterUserUseCase {
 
     await this.profileRepository.create(profile);
 
-    // Send welcome email (without password since user created it)
     await this.emailService.sendWelcomeEmailWithoutPassword(dto.email, dto.name);
 
     return { user: existingUser };

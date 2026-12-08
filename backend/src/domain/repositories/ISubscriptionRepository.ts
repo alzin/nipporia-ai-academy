@@ -1,4 +1,3 @@
-// backend/src/domain/repositories/ISubscriptionRepository.ts
 import { Subscription } from '../entities/Subscription';
 
 export interface ISubscriptionRepository {
@@ -13,5 +12,5 @@ export interface ISubscriptionRepository {
     upsert(subscription: Subscription): Promise<Subscription>;
     update(subscription: Subscription): Promise<Subscription>;
     delete(id: string): Promise<boolean>;
-    getAllAcivePayment(): Promise<Subscription[]>; // For discount counting
+    getAllAcivePayment(): Promise<Subscription[]>;
 }

@@ -1,6 +1,5 @@
 import api from './api';
 
-// Display name (header, posts) and profile photo (posts, comments).
 export interface Profile {
   id: string;
   userId: string;

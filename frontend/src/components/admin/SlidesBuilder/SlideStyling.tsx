@@ -77,7 +77,6 @@ export const SlideStyling: React.FC<SlideStylingProps> = memo(
           </Grid>
         </Grid>
 
-        {/* 背景のプレビュー */}
         {(slide.backgroundColor || slide.backgroundImage) && (
           <Paper
             sx={{
@@ -110,7 +109,6 @@ export const SlideStyling: React.FC<SlideStylingProps> = memo(
           </Paper>
         )}
 
-        {/* Layout Options */}
         <Box>
           <Typography variant="subtitle2" gutterBottom>
             文字の配置
@@ -134,7 +132,6 @@ export const SlideStyling: React.FC<SlideStylingProps> = memo(
           </RadioGroup>
         </Box>
 
-        {/* Animation Options */}
         <Box>
           <Typography variant="subtitle2" gutterBottom>
             切り替え効果

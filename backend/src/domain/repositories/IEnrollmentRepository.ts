@@ -1,4 +1,3 @@
-// backend/src/domain/repositories/IEnrollmentRepository.ts
 import { Enrollment } from '../entities/Enrollment';
 
 export interface IEnrollmentRepository {

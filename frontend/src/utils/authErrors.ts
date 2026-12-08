@@ -1,4 +1,3 @@
-// The API sends English error text. These are the Japanese messages shown on screen.
 const AUTH_ERROR_MESSAGES: Array<[RegExp, string]> = [
   [/google account email is not verified/i, 'この Google アカウントのメールアドレスは確認されていません。別の方法で登録してください。'],
   [/invalid google credential/i, 'Google での確認がうまくいきませんでした。もう一度お試しください。'],
@@ -22,13 +21,11 @@ export const toJapaneseAuthError = (
   fallback = 'うまくいきませんでした。もう一度お試しください。',
 ): string => {
   if (typeof message !== 'string' || !message.trim()) return fallback;
-  // Already Japanese (contains kana or kanji): show as is.
   if (/[぀-ヿ一-鿿]/.test(message)) return message;
   const hit = AUTH_ERROR_MESSAGES.find(([pattern]) => pattern.test(message));
   return hit ? hit[1] : fallback;
 };
 
-// Pulls the error text out of an axios-style error and translates it.
 export const authErrorFrom = (error: any, fallback?: string): string =>
   toJapaneseAuthError(
     error?.response?.data?.error || error?.response?.data?.message || error?.message,

@@ -1,8 +1,3 @@
-// frontend/src/pages/PrivacyPolicyPage.tsx
-//
-// NOTE: This Japanese text is a translation of the earlier English policy.
-// It has NOT been reviewed by a lawyer. Get a legal review before launch
-// (contents, the contact address and the 最終更新日 date).
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -99,7 +94,6 @@ export const PrivacyPolicyPage: React.FC = () => {
 
     return (
         <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-            {/* Header */}
             <Box
                 component="header"
                 sx={{ borderBottom: `1px solid ${colors.lineStrong}`, py: { xs: 3, md: 5 } }}
@@ -123,7 +117,6 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
                 <Grid container spacing={4}>
-                    {/* Table of Contents */}
                     <Grid size={{ xs: 12, md: 3 }}>
                         <Box
                             component="nav"
@@ -158,7 +151,6 @@ export const PrivacyPolicyPage: React.FC = () => {
                         </Box>
                     </Grid>
 
-                    {/* Content */}
                     <Grid size={{ xs: 12, md: 9 }}>
                         <Stack spacing={3}>
                             <Section id="introduction" title="はじめに">

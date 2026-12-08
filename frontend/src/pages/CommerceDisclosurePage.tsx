@@ -1,6 +1,3 @@
-// frontend/src/pages/CommerceDisclosurePage.tsx
-// 特定商取引法に基づく表記. Business details are the same as on nipporia.com/ja/commerce-disclosure.
-// NOTE: the refund wording is a draft for a digital subscription. Confirm it before launch.
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, Button, Container, Link, Typography } from '@mui/material';

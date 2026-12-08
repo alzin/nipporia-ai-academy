@@ -17,14 +17,11 @@ export const useSlideManagement = ({ initialSlides, onChange }: UseSlideManageme
 
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // Track if this is the initial mount to avoid calling onChange on mount
   const isInitialMount = useRef(true);
 
-  // Store the latest onChange in a ref to avoid stale closures
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
-  // Sync slides changes to parent via useEffect (avoids synchronous state update loops)
   useEffect(() => {
     if (isInitialMount.current) {
       isInitialMount.current = false;
