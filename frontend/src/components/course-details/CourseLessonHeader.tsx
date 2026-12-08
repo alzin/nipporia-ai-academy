@@ -3,7 +3,9 @@ import { Box, Stack, Typography } from "@mui/material";
 import { CheckCircle, LockOutlined } from "@mui/icons-material";
 import { Lesson } from "./types";
 import { lessonTypeLabel } from "./LessonsList";
+import { useSelector } from "react-redux";
 import { colors } from "../../theme/theme";
+import { selectIsMember } from "../../store/slices/authSlice";
 
 interface Props {
   selectedLesson: Lesson;
@@ -13,7 +15,9 @@ interface Props {
 }
 
 export const CourseLessonHeader: React.FC<Props> = ({ selectedLesson, getLessonTypeIcon }) => {
-  const access = selectedLesson.isLocked ? "メンバー限定" : selectedLesson.isFree ? "無料公開" : "";
+  // Members can open every lesson, so "無料公開" is only shown to non-members.
+  const isMember = useSelector(selectIsMember);
+  const access = selectedLesson.isLocked ? "メンバー限定" : selectedLesson.isFree && !isMember ? "無料公開" : "";
 
   return (
     <Box component="header" sx={{ mb: { xs: 2.5, md: 3 } }}>
