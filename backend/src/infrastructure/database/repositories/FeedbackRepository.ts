@@ -1,5 +1,6 @@
 // backend/src/infrastructure/database/repositories/FeedbackRepository.ts
 import { Repository } from 'typeorm';
+import { loadAuthor, loadAuthors } from './authorInfo';
 import { AppDataSource } from '../config/database.config';
 import { FeedbackEntity } from '../entities/Feedback.entity';
 import { UserEntity } from '../entities/User.entity';
@@ -51,23 +52,20 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
       skip: offset,
     });
 
-    // Get liked feedback for current user
     const feedbackIds = entities.map(e => e.id);
-    const likedFeedbackIds = currentUserId ?
-      await this.feedbackLikeRepository.findLikedFeedbackByUser(currentUserId, feedbackIds) : [];
+    // Likes, comment counts and authors don't depend on each other: one round trip, not three.
+    const [likedFeedbackIds, commentsCountMap, authors] = await Promise.all([
+      currentUserId ? this.feedbackLikeRepository.findLikedFeedbackByUser(currentUserId, feedbackIds) : Promise.resolve([] as string[]),
+      this.getCommentsCountForFeedback(feedbackIds),
+      loadAuthors(this.profileRepository, entities.map(e => e.userId)),
+    ]);
 
-    // Get comments count for all feedback at once
-    const commentsCountMap = await this.getCommentsCountForFeedback(feedbackIds);
-
-    // Get author info for all feedback
-    const feedback = await Promise.all(
-      entities.map(async (entity) => {
-        const author = await this.getAuthorInfo(entity.userId);
-        const isLiked = likedFeedbackIds.includes(entity.id);
-        const commentsCount = commentsCountMap.get(entity.id) || 0;
-        return this.toDomain(entity, author, isLiked, commentsCount);
-      })
-    );
+    const feedback = entities.map((entity) => this.toDomain(
+      entity,
+      authors.get(entity.userId)!,
+      likedFeedbackIds.includes(entity.id),
+      commentsCountMap.get(entity.id) || 0
+    ));
 
     return { feedback, total };
   }
@@ -143,25 +141,7 @@ export class FeedbackRepository implements IFeedbackRepository, ICommentableRepo
   }
 
   private async getAuthorInfo(userId: string): Promise<IAuthor> {
-    try {
-      const user = await this.userRepository.findOne({ where: { id: userId } });
-      const profile = await this.profileRepository.findOne({ where: { userId } });
-
-      return {
-        userId,
-        name: profile?.name || 'メンバー',
-        email: '',
-        avatar: profile?.avatarUrl || '',
-      };
-    } catch (error) {
-      console.error('Error fetching author info:', error);
-      return {
-        userId,
-        name: 'メンバー',
-        email: '',
-        avatar: '',
-      };
-    }
+    return loadAuthor(this.profileRepository, userId);
   }
 
   private toDomain(entity: FeedbackEntity, author: IAuthor, isLiked: boolean, commentsCount: number): Feedback {

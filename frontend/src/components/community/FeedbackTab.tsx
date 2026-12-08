@@ -68,7 +68,8 @@ export const FeedbackTab: React.FC<FeedbackTabProps> = ({
   return (
     <>
       {/* Items */}
-      <AnimatePresence>
+      {/* initial={false}: the first page appears in place of the skeletons without sliding in. */}
+      <AnimatePresence initial={false}>
         {feedback.map((feedbackItem) => (
           <PostCard
             key={feedbackItem.id}

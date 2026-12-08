@@ -37,16 +37,51 @@ export class CourseRepository implements ICourseRepository {
     const where: any = {};
     if (isActive !== undefined) where.isActive = isActive;
 
-    const entities = await this.repository.find({
-      where,
-      order: { order: 'ASC' },
-      relations: ['lessons']
-    });
+    // Two small queries side by side. This used to load every lesson with all its columns
+    // (slides, quiz data, ...) just to count them.
+    const [entities, lessonRows] = await Promise.all([
+      this.repository.find({ where, order: { order: 'ASC' } }),
+      this.repository.manager.query(
+        `SELECT "courseId", "order", "isFree" FROM "lessons"`
+      ) as Promise<{ courseId: string; order: number; isFree: boolean }[]>,
+    ]);
 
-    return entities.map(e => ({
-      ...this.toDomain(e),
-      lessonCount: e.lessons?.length || 0,
-      freeLessonTotal: (e.lessons || []).filter((l) => l.isFree || l.order <= (e.freeLessonCount || 0)).length
+    const lessonsByCourse = new Map<string, { order: number; isFree: boolean }[]>();
+    for (const row of lessonRows) {
+      const list = lessonsByCourse.get(row.courseId) || [];
+      list.push(row);
+      lessonsByCourse.set(row.courseId, list);
+    }
+
+    return entities.map(e => {
+      const lessons = lessonsByCourse.get(e.id) || [];
+      return {
+        ...this.toDomain(e),
+        lessonCount: lessons.length,
+        freeLessonTotal: lessons.filter((l) => l.isFree || l.order <= (e.freeLessonCount || 0)).length
+      };
+    });
+  }
+
+  /**
+   * For each course the user is enrolled in: how many lessons it has and how many the user has
+   * completed. One query, in place of the course list page asking for every course's full lesson list.
+   */
+  async findProgressSummaryForUser(userId: string): Promise<{ courseId: string; totalLessons: number; completedLessons: number }[]> {
+    const rows: { courseId: string; totalLessons: string; completedLessons: string }[] = await this.repository.manager.query(
+      `SELECT e."courseId",
+              (SELECT COUNT(*) FROM "lessons" l WHERE l."courseId" = e."courseId") AS "totalLessons",
+              (SELECT COUNT(DISTINCT p."lessonId") FROM "progress" p
+                 JOIN "lessons" l ON l."id" = p."lessonId"
+                WHERE p."userId" = $1 AND l."courseId" = e."courseId" AND p."isCompleted" = true) AS "completedLessons"
+         FROM "enrollments" e
+        WHERE e."userId" = $1`,
+      [userId]
+    );
+    return rows.map((r) => ({
+      courseId: r.courseId,
+      totalLessons: Number(r.totalLessons) || 0,
+      completedLessons: Number(r.completedLessons) || 0,
     }));
   }
 
@@ -90,4 +125,4 @@ export class CourseRepository implements ICourseRepository {
     entity.updatedAt = course.updatedAt;
     return entity;
   }
-}
+}

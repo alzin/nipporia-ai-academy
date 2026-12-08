@@ -69,7 +69,8 @@ export const AnnouncementsTab: React.FC<AnnouncementsTabProps> = ({
   return (
     <>
       {/* Items */}
-      <AnimatePresence>
+      {/* initial={false}: the first page appears in place of the skeletons without sliding in. */}
+      <AnimatePresence initial={false}>
         {announcements.map((announcement) => (
           <PostCard
             key={announcement.id}

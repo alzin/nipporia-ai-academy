@@ -30,7 +30,8 @@ export const CourseCard = memo(
         }}
         onClick={onClick}
       >
-        <CourseCover src={course.coverImageUrl} title={course.title} />
+        {/* eager: the covers are at the top of the page, so fetch them straight away. */}
+        <CourseCover src={course.coverImageUrl} title={course.title} eager />
         <CardContent
           sx={{
             p: { xs: 2.5, sm: 3 },
