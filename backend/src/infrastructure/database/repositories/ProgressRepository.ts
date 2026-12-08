@@ -87,6 +87,18 @@ export class ProgressRepository implements IProgressRepository {
     return result ? parseInt(result.count) : 0;
   }
 
+  async getCompletedLessonCountsByCourse(userId: string): Promise<Map<string, number>> {
+    const rows: { courseId: string; count: string }[] = await this.repository
+      .createQueryBuilder('progress')
+      .select('progress.courseId', 'courseId')
+      .addSelect('COUNT(DISTINCT progress.lessonId)', 'count')
+      .where({ userId, isCompleted: true })
+      .groupBy('progress.courseId')
+      .getRawMany();
+
+    return new Map(rows.map((r) => [r.courseId, parseInt(r.count) || 0]));
+  }
+
   // New method: Get recent completed lessons from enrolled courses only
   async getRecentCompletedLessons(userId: string, courseIds: string[], limit: number = 10): Promise<Progress[]> {
     if (courseIds.length === 0) {
