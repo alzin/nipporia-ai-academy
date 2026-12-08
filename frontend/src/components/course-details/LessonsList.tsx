@@ -1,7 +1,9 @@
 import React from "react";
 import { Box, List, ListItem, ListItemButton, Skeleton, Stack, Tooltip, Typography } from "@mui/material";
 import { CheckCircle, LockOutlined } from "@mui/icons-material";
+import { useSelector } from "react-redux";
 import { colors } from "../../theme/theme";
+import { selectIsMember } from "../../store/slices/authSlice";
 
 interface LessonsListProps {
   lessonLoading: boolean;
@@ -40,6 +42,9 @@ export const LessonsList: React.FC<LessonsListProps> = ({
   setDrawerOpen,
   activeItemRef,
 }) => {
+  // Members can open every lesson, so the "無料" tag means nothing to them.
+  const isMember = useSelector(selectIsMember);
+
   if (lessonLoading) {
     return (
       <Stack spacing={1} aria-busy="true" aria-label="読み込み中…">
@@ -73,7 +78,8 @@ export const LessonsList: React.FC<LessonsListProps> = ({
         const isSelected = selectedLesson?.id === lesson.id;
         const status = lesson.isCompleted ? "完了" : lesson.isLocked ? "メンバー限定" : "";
         const typeLabel = lessonTypeLabel(lesson.lessonType);
-        const freeLabel = lesson.isFree ? "無料" : "";
+        const showFree = lesson.isFree && !isMember;
+        const freeLabel = showFree ? "無料" : "";
         const accessibleLabel = [lessonNumber(lesson.order), lesson.title, typeLabel, freeLabel, status]
           .filter(Boolean)
           .join("、");
@@ -149,7 +155,7 @@ export const LessonsList: React.FC<LessonsListProps> = ({
                         {lesson.title}
                       </Typography>
                       <Stack direction="row" alignItems="center" spacing={0.75} sx={{ mt: 0.25 }}>
-                        {lesson.isFree && (
+                        {showFree && (
                           <Box
                             component="span"
                             sx={{
