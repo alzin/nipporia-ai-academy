@@ -1,21 +1,25 @@
 import React from "react";
-import { Card, CardContent, Typography, List, ListItemButton, ListItemText, Divider } from "@mui/material";
+import { Card, CardContent, Typography, List, ListItemButton, ListItemText, Divider, Skeleton } from "@mui/material";
 import { ChevronRight } from "@mui/icons-material";
 import { CourseProgress } from "../../services/dashboardService";
 
 interface QuickActionsProps {
   courseProgress: CourseProgress[];
+  /** While loading, the course-dependent line is a placeholder instead of a guess. */
+  loading?: boolean;
   onNavigate: (path: string) => void;
 }
 
-export const QuickActions: React.FC<QuickActionsProps> = ({ courseProgress, onNavigate }) => {
+export const QuickActions: React.FC<QuickActionsProps> = ({ courseProgress, onNavigate, loading }) => {
   const hasProgress = courseProgress && courseProgress.length > 0;
 
   const items = [
     {
       key: "learn",
       primary: "学習を続ける",
-      secondary: hasProgress
+      secondary: loading ? (
+        <Skeleton width="70%" />
+      ) : hasProgress
         ? `「${courseProgress[0].courseTitle}」の続きから`
         : "最初のレッスンを見てみましょう",
       path: "/classroom",

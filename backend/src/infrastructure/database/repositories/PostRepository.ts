@@ -88,6 +88,10 @@ export class PostRepository implements IPostRepository {
     return { posts, total };
   }
 
+  async countByUserId(userId: string): Promise<number> {
+    return this.repository.count({ where: { userId } });
+  }
+
   async findByUserId(userId: string, currentUserId?: string): Promise<Post[]> {
     const entities = await this.repository.find({
       where: { userId },

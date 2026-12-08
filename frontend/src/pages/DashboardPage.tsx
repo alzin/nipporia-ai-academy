@@ -61,6 +61,7 @@ export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
+  const authUser = useSelector((state: RootState) => state.auth.user);
 
   const {
     data: dashboardData,
@@ -82,7 +83,11 @@ export const DashboardPage: React.FC = () => {
     return <GuestDashboard />;
   }
 
-  if (error) {
+  // Placeholders only the first time. When there is data already (coming back to Home, or the
+  // refresh button) it stays on screen while the new data loads, so nothing blinks.
+  const showSkeletons = loading && !dashboardData;
+
+  if (error && !dashboardData) {
     return (
       <Container maxWidth="lg" sx={{ py: 4 }}>
         <Alert
@@ -103,8 +108,8 @@ export const DashboardPage: React.FC = () => {
     <Container maxWidth="lg" sx={{ py: { xs: 2, sm: 3, md: 4 } }}>
       {/* Welcome Section */}
       <WelcomeSection
-        userName={dashboardData?.user?.name}
-        userEmail={dashboardData?.user?.email}
+        userName={dashboardData?.user?.name || authUser?.name || undefined}
+        userEmail={dashboardData?.user?.email || authUser?.email}
         onRefresh={handleRefresh}
       />
 
@@ -117,7 +122,7 @@ export const DashboardPage: React.FC = () => {
             dashboardData?.stats?.totalLessonsAvailable || 0,
           communityPostsCount: dashboardData?.stats?.communityPostsCount || 0,
         }}
-        loading={loading}
+        loading={showSkeletons}
         onNavigate={navigate}
       />
 
@@ -127,12 +132,13 @@ export const DashboardPage: React.FC = () => {
           <ProgressSection
             courseProgress={dashboardData?.courseProgress || []}
             recentActivity={dashboardData?.recentActivity || []}
-            loading={loading}
+            loading={showSkeletons}
           />
         </Grid>
 
         <Grid size={GRID_SIZES.SIDEBAR}>
           <QuickActions
+            loading={showSkeletons}
             courseProgress={dashboardData?.courseProgress || []}
             onNavigate={navigate}
           />

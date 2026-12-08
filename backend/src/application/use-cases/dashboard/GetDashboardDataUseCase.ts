@@ -75,25 +75,37 @@ export class GetDashboardDataUseCase {
 
     async execute(dto: DashboardDataDTO): Promise<DashboardData> {
         const onlyActive = dto.userRole === 'ADMIN' ? undefined : true;
-        const courses: DashboardCourse[] = (await this.courseRepository.findAllWithLessonCounts(onlyActive))
-            .map(c => ({
-                id: c.id,
-                title: c.title,
-                description: c.description,
-                icon: c.icon,
-                coverImageUrl: c.coverImageUrl ?? null,
-                isActive: c.isActive,
-                freeLessonCount: c.freeLessonCount,
-                order: c.order,
-                lessonCount: c.lessonCount,
-                freeLessonTotal: c.freeLessonTotal,
-            }));
+        const userId = dto.userId;
+
+        // Everything at once. This used to run about 14 queries one after another (two per
+        // course, then every post the user wrote with its likes and comments, ...), and with the
+        // database a network hop away the Home page waited well over a second for them.
+        const [courseRows, user, profile, completedByCourse, communityPostsCount, recentActivity] = await Promise.all([
+            this.courseRepository.findAllWithLessonCounts(onlyActive),
+            userId ? this.userRepository.findById(userId) : Promise.resolve(null),
+            userId ? this.profileRepository.findByUserId(userId) : Promise.resolve(null),
+            userId ? this.progressRepository.getCompletedLessonCountsByCourse(userId) : Promise.resolve(new Map<string, number>()),
+            userId ? this.postRepository.countByUserId(userId) : Promise.resolve(0),
+            userId ? this.activityRepository.findByUserId(userId, 10) : Promise.resolve([] as RecentActivity[]),
+        ]);
+
+        const courses: DashboardCourse[] = courseRows.map(c => ({
+            id: c.id,
+            title: c.title,
+            description: c.description,
+            icon: c.icon,
+            coverImageUrl: c.coverImageUrl ?? null,
+            isActive: c.isActive,
+            freeLessonCount: c.freeLessonCount,
+            order: c.order,
+            lessonCount: c.lessonCount,
+            freeLessonTotal: c.freeLessonTotal,
+        }));
 
         const totalLessonsAvailable = courses.reduce((sum, c) => sum + c.lessonCount, 0);
 
         // Guest: course list + empty progress
-        const user = dto.userId ? await this.userRepository.findById(dto.userId) : null;
-        if (!dto.userId || !user) {
+        if (!userId || !user) {
             return {
                 user: null,
                 courses,
@@ -108,35 +120,21 @@ export class GetDashboardDataUseCase {
             };
         }
 
-        const profile = await this.profileRepository.findByUserId(user.id);
-
         // Progress for every visible course
-        const courseProgress: CourseProgress[] = [];
         let totalLessonsCompleted = 0;
-
-        for (const course of courses) {
-            const lessons = await this.lessonRepository.findByCourseId(course.id);
-            const completedLessons = await this.progressRepository.getCompletedLessonCount(
-                user.id,
-                course.id
-            );
+        const courseProgress: CourseProgress[] = courses.map((course) => {
+            const completedLessons = completedByCourse.get(course.id) || 0;
             totalLessonsCompleted += completedLessons;
-
-            courseProgress.push({
+            return {
                 courseId: course.id,
                 courseTitle: course.title,
-                totalLessons: lessons.length,
+                totalLessons: course.lessonCount,
                 completedLessons,
-                progressPercentage: lessons.length > 0
-                    ? Math.round((completedLessons / lessons.length) * 100)
+                progressPercentage: course.lessonCount > 0
+                    ? Math.round((completedLessons / course.lessonCount) * 100)
                     : 0,
-            });
-        }
-
-        const userPosts = await this.postRepository.findByUserId(user.id);
-        const communityPostsCount = userPosts.length;
-
-        const recentActivity: RecentActivity[] = await this.activityRepository.findByUserId(user.id, 10);
+            };
+        });
 
         return {
             user: {
