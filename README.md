@@ -79,6 +79,12 @@ The 「みんなの投稿」 tab has 10 labeled example threads (questions about
 
 「Google で続ける」 on the login and registration pages uses Google Identity Services. The browser gets an ID token from Google and posts it to `POST /api/auth/google`; the server checks it against `GOOGLE_CLIENT_ID` and signs the user in, creating the account on first use (email already verified by Google, no password; they can set one later with "forgot password"). Email lookups are case-insensitive, so an existing email account and a Google account with the same address are the same user. The client ID is public and is served to the pages by `GET /api/auth/config`; no client secret is used. The OAuth client lives in GCP project `nipporia-lp-493210` (Google Auth Platform → Clients), with `https://academy.nipporia.com`, `http://localhost:3000` and `http://localhost` as JavaScript origins.
 
+## Blog (SEO and AI search)
+
+`blog/` holds the articles at https://academy.nipporia.com/blog/. Each article is a Markdown file in `blog/posts/<slug>/index.md` with its images next to it; `npm run build` in `blog/` turns them into static HTML with structured data, and also writes `/sitemap.xml`, `/llms.txt` and `/blog/feed.xml`. The Docker build runs it, and the deploy workflow runs for any change under `blog/`, including Markdown, so merging an article publishes it. How to write, fact-check and publish an article: `blog/GUIDE.md`. What to write next: `blog/content-calendar.md`.
+
+Locally: `cd blog && npm ci && npm run dev` (preview at http://localhost:4321/blog/), `npm run check` to validate articles.
+
 ## Production (Cloud Run)
 
 One Cloud Run service, `nipporia-academy` in `asia-northeast1`, project `nipporia-lp-493210`, mapped to **academy.nipporia.com**. The root `Dockerfile` builds the React app and the API into one image; Express serves the site, the API under `/api`, and the course landing page under `/claude-code/` (from `landing/`). The bare domain redirects to `/claude-code/`. Saved LP designs live under `landing/claude-code/samples/<name>/` and are served at `/claude-code/samples/`. They carry `noindex` and no tracking, and they reuse the live page's `media/` and `js/` through `../../` paths. To try one live, copy its `index.html` up to `landing/claude-code/`, switch the `../../` paths back, and paste the tracking block from the current page.

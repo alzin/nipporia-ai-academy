@@ -108,6 +108,18 @@ export class Server {
 
     const webRoot = path.resolve(process.env.WEB_ROOT || path.join(__dirname, '../../../public'));
     if (fs.existsSync(path.join(webRoot, 'index.html'))) {
+      const blog = path.join(webRoot, 'blog');
+      if (fs.existsSync(path.join(blog, 'index.html'))) {
+        this.app.use('/blog', express.static(blog, {
+          setHeaders: (res, filePath) => {
+            res.setHeader('Cache-Control', /\.(html|xml)$/.test(filePath) ? 'public, max-age=300' : 'public, max-age=86400');
+          },
+        }));
+        this.app.use('/blog', (_req, res) => {
+          res.status(404).setHeader('Cache-Control', 'no-cache');
+          res.sendFile(path.join(blog, '404.html'));
+        });
+      }
       this.app.use(express.static(webRoot, {
         index: false,
         setHeaders: (res, filePath) => {
@@ -126,7 +138,7 @@ export class Server {
             res.setHeader('Cache-Control', filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=86400');
           },
         }));
-        this.app.get('/', (_req, res) => res.redirect(302, '/claude-code/'));
+        this.app.get('/', (_req, res) => res.redirect(301, '/claude-code/'));
       }
       this.app.get(/.*/, (_req, res) => {
         res.setHeader('Cache-Control', 'no-cache');
