@@ -3,8 +3,10 @@ name: Deploy to Cloud Run
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - '**.md'
+    paths:
+      - '**'
+      - '!**.md'
+      - 'blog/**'
   workflow_dispatch:
 
 concurrency:
