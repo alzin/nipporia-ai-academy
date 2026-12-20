@@ -2,6 +2,8 @@
 
 The blog lives at https://academy.nipporia.com/blog/. Articles are Markdown files in `blog/posts/<slug>/index.md`. `npm run build` in `blog/` turns them into static HTML (`blog/dist/`), and the Docker build copies that into the site, so every merge to `main` that touches `blog/` deploys new articles automatically.
 
+The build also fills the "Blog" section of the course page (`landing/claude-code/index.html`, the empty `<ul class="bl-grid" id="blog-latest"></ul>`) with the three newest articles and writes the result to `dist/claude-code/index.html`, which the Docker build copies over the landing page. Keep that empty list in the landing page; the build fails without it.
+
 The point of the blog is to bring Japanese readers who search for Claude Code and AI agents to the academy, and to be the page that Google and AI assistants (ChatGPT, Gemini, Perplexity, Google AI Overviews) quote when someone asks how to use Claude Code or where to learn it.
 
 ## Commands
