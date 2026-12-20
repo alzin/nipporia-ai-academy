@@ -224,6 +224,14 @@ export function card(post) {
   return `<li class="card"><a href="/blog/${post.slug}/"><span class="card-img">${img}</span><span class="card-body"><span class="card-cat">${e(cat.name)}</span><span class="card-title">${e(post.title)}</span><span class="card-desc">${e(post.description)}</span><span class="card-date"><time datetime="${post.updated}">${formatDate(post.updated)}</time></span></span></a></li>`;
 }
 
+export function lpCard(post) {
+  const cat = CATEGORIES[post.category];
+  const img = post.image
+    ? `<span class="bl-img"><img src="/blog/${post.slug}/${e(post.image)}" alt=""${post.imageSize ? ` width="${post.imageSize.width}" height="${post.imageSize.height}"` : ''} loading="lazy" decoding="async"></span>`
+    : '';
+  return `<li class="bl-card"><a href="/blog/${post.slug}/" data-cta="lp_blog_post">${img}<span class="bl-bd"><span class="bl-cat">${e(cat.name)}</span><b>${e(post.title)}</b><span class="bl-desc">${e(post.description)}</span></span></a></li>`;
+}
+
 export function indexPage(posts, { categorySlug } = {}) {
   const cat = categorySlug ? CATEGORIES[categorySlug] : null;
   const pathName = cat ? `/blog/category/${categorySlug}/` : '/blog/';

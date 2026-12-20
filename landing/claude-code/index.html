@@ -248,6 +248,18 @@ section{padding:72px 0;position:relative}
 .make .kind .i{width:18px;height:18px}
 .make h3{font-size:clamp(18px,2.8vw,22px);font-weight:900}
 .make .link{margin-top:auto}
+.bl-grid{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.bl-grid:empty{display:none}
+@media (min-width:768px){.bl-grid{grid-template-columns:repeat(auto-fit,minmax(220px,340px));justify-content:center}}
+.bl-card a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 20px 40px -30px rgba(26,38,89,.45);transition:transform .2s,box-shadow .2s}
+.bl-card a:hover{transform:translateY(-2px);box-shadow:0 24px 44px -28px rgba(26,38,89,.55)}
+.bl-card .bl-img{display:block;aspect-ratio:1200/630;background:var(--navy)}
+.bl-card img{display:block;width:100%;height:100%;object-fit:cover}
+.bl-card .bl-bd{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.bl-card .bl-cat{font-size:12px;font-weight:700;color:var(--cta)}
+.bl-card b{font-size:16px;line-height:1.6;color:var(--ink)}
+.bl-card .bl-desc{font-size:13px;line-height:1.75;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bl-more{display:flex;justify-content:center;margin-top:28px}
 
 .gain-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:600px){.gain-grid{grid-template-columns:1fr 1fr}}
@@ -500,8 +512,8 @@ footer p{text-wrap:pretty}
   <a class="xbar" href="#price" data-campaign data-snow="14" data-cta="xmas_bar"><span class="xt"><svg class="i gift" aria-hidden="true"><use href="#i-gift"/></svg><span>クリスマスキャンペーン　最初のお支払いが<b>半額</b></span></span><span class="cd">終了まで あと <span class="t" data-countdown>12月25日まで</span></span><span class="go">料金を見る<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a>
   <div class="wrap">
     <a class="brand" href="#top"><span class="mark"><svg class="i" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span>Nipporia<span class="sub"> AI Academy</span></span></a>
-    <nav class="gnav" aria-label="ページ内">
-      <a href="#sample">無料動画</a><a href="#curriculum">講座</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    <nav class="gnav" aria-label="メニュー">
+      <a href="#sample">無料動画</a><a href="#curriculum">講座</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="/blog/" data-cta="nav_blog">ブログ</a>
     </nav>
     <div class="top-actions">
       <a class="login" href="/login">ログイン</a>
@@ -1087,6 +1099,18 @@ footer p{text-wrap:pretty}
   </div>
 </section>
 
+<section class="mist" id="blog">
+  <div class="wrap">
+    <div class="head" data-r>
+      <span class="lbl"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg>Blog</span>
+      <h2>Claude Code の使い方を、<span class="mk">記事でも</span></h2>
+      <p>インストールの手順や、よくあるつまずきの解決方法を、公式ドキュメントで確かめながら記事にまとめています。動画の前に読んでおくと、講座がもっとわかりやすくなります。</p>
+    </div>
+    <ul class="bl-grid" id="blog-latest"></ul>
+    <div class="bl-more"><a class="btn line" href="/blog/" data-cta="lp_blog_all">ブログの記事をすべて見る<span class="go" aria-hidden="true"><svg class="i"><use href="#i-arrow-right"/></svg></span></a></div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <img class="art-sq" src="media/gen-relief.webp" width="1254" height="1254" alt="" loading="lazy">
@@ -1106,6 +1130,7 @@ footer p{text-wrap:pretty}
 <footer>
   <div class="wrap">
     <nav>
+      <a href="/blog/" data-cta="footer_blog">ブログ</a>
       <a href="/tokushoho">特定商取引法に基づく表記</a>
       <a href="/terms">利用規約</a>
       <a href="/privacy-policy">プライバシーポリシー</a>

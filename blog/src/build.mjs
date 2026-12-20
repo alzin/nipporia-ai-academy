@@ -5,12 +5,14 @@ import matter from 'gray-matter';
 import { imageSize } from 'image-size';
 import { SITE, LINKS, COURSES, AUTHORS, CATEGORIES } from './site.mjs';
 import { createRenderer, getHighlighter, renderInline } from './markdown.mjs';
-import { postPage, indexPage, notFoundPage } from './templates.mjs';
+import { postPage, indexPage, notFoundPage, lpCard } from './templates.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = path.join(ROOT, 'posts');
 const ASSETS = path.join(ROOT, 'assets');
 const OUT = path.join(ROOT, 'dist');
+const LANDING = path.join(ROOT, '..', 'landing', 'claude-code', 'index.html');
+const LP_SLOT = '<ul class="bl-grid" id="blog-latest"></ul>';
 const args = new Set(process.argv.slice(2));
 const CHECK_ONLY = args.has('--check');
 const WITH_DRAFTS = args.has('--drafts');
@@ -228,6 +230,19 @@ function llmsTxt(posts) {
   return lines.join('\n');
 }
 
+function landingWithPosts(posts) {
+  if (!fs.existsSync(LANDING)) {
+    warnings.push(`landing page not found at ${LANDING}: the course page will not list articles`);
+    return null;
+  }
+  const html = fs.readFileSync(LANDING, 'utf8');
+  if (!html.includes(LP_SLOT)) {
+    errors.push(`landing page has no ${LP_SLOT} slot for the latest articles`);
+    return null;
+  }
+  return html.replace(LP_SLOT, `<ul class="bl-grid" id="blog-latest">${posts.slice(0, 3).map(lpCard).join('')}</ul>`);
+}
+
 async function main() {
   const highlighter = await getHighlighter();
   const dirs = fs.existsSync(POSTS) ? fs.readdirSync(POSTS).filter((d) => fs.statSync(path.join(POSTS, d)).isDirectory() && !d.startsWith('_')) : [];
@@ -243,6 +258,8 @@ async function main() {
     }
   }
   const posts = live.sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : a.slug.localeCompare(b.slug)));
+
+  const landing = landingWithPosts(posts);
 
   warnings.forEach((w) => console.warn(`warning  ${w}`));
   if (errors.length) {
@@ -270,6 +287,7 @@ async function main() {
   write('blog/feed.xml', feed(posts));
   write('sitemap.xml', sitemap(posts));
   write('llms.txt', llmsTxt(posts));
+  if (landing) write('claude-code/index.html', landing);
   console.log(`Built ${posts.length} article(s) into ${path.relative(process.cwd(), OUT) || OUT}. ${warnings.length} warning(s).`);
 }
 
