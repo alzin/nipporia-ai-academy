@@ -83,7 +83,10 @@ Every article must be 100% correct. Nothing is published on memory alone.
 ## Images
 
 - Diagrams that explain something (where a setting lives, how a flow works) should be drawn as SVG or HTML and exported to WebP, so every label is exact.
-- Cover images can be generated with an image model. Don't put text or UI that could look like a real screenshot into a generated image, and never show a fake Claude interface.
+- Cover images are generated with ChatGPT in Ghaith's Chrome (Claude in Chrome tools), when the browser is reachable. Ask for a 1200x630 flat illustration on the navy #1A2659 background with orange #CC3D0A and yellow accents, with no text, letters, logos or fake screenshots, and never a fake Claude interface.
+- To save it: in the ChatGPT tab, draw the generated `<img>` onto a 1200x630 canvas inside a full-screen fixed overlay at the top-left of the page, take a `zoom` screenshot of exactly that region with `save_to_disk`, remove the overlay, then convert the saved PNG to `cover.webp` (Pillow, quality about 82) and set `image` and `imageAlt`. Look at the result before using it.
+- If the browser is not reachable or the image has text or looks wrong, publish without a cover; the site's default image is used.
+- ChatGPT can also be used for topic ideas, outlines and a reader's-eye review of a draft. Nothing ChatGPT says counts as a source: every fact still comes from a page fetched in the same run.
 - Real screenshots must be taken from the real product, with nothing private in them.
 
 ## Publishing flow

@@ -7,6 +7,8 @@ factChecked: 2026-12-20
 category: claude-code-basics
 keyword: claude code 始め方
 tags: [Claude Code, インストール, 初心者, Windows, Mac]
+image: cover.webp
+imageAlt: 紺色の背景に、ターミナル画面を開いたノートパソコンと光るきらめきを描いたイラスト
 summary:
   - Claude Code を使うには、Claude の有料プラン（Pro・Max・Ultra・Team・Enterprise）か Claude Console のアカウントが必要です。無料プランでは使えません。
   - ターミナルが苦手なら、デスクトップアプリから始めるのがいちばん簡単です。Claude アプリを入れて、**Code** タブを開くだけで使えます。
