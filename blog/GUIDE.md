@@ -90,6 +90,7 @@ Every article must be 100% correct. Nothing is published on memory alone.
 
 1. Pick the next `todo` row in `blog/content-calendar.md` and set it to `writing`.
 2. Research, write, fact-check, humanize, add images.
-3. `npm run check` with no errors and no warnings left that can be fixed.
-4. Open a pull request titled `Blog: <title>` with the claims list in the description. After review, merge it: the deploy workflow publishes it.
+3. A second, independent fact-check pass: re-read every source and confirm each claim word by word.
+4. `npm run check` with no errors and no warnings left that can be fixed.
 5. Set the row to `published` with the date, and add links to the new article from 1–3 older related articles.
+6. Open a pull request titled `Blog: <title>` with the claims list in the description. Publishing is automatic: when every check passes, the scheduled writer merges its own pull request and the deploy workflow publishes the article. When a fact can't be confirmed or a check fails, the pull request stays open with `[要確認]` at the start of its title, for a person to look at.
