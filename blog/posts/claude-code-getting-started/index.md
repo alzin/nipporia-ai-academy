@@ -62,7 +62,7 @@ Claude Code を使うには、次のどれかが必要です。
 公式ドキュメントには「無料の claude.ai プランには Claude Code アクセスは含まれていません」と書かれています。Claude のアプリにログインできても、無料プランのままでは Claude Code は使えないので気をつけてください。
 :::
 
-プランの料金は変わることがあるので、契約する前に [Claude の料金ページ](https://claude.com/pricing) で最新の金額を確かめてください。
+プランごとの料金や違いは、[Claude Code の料金はいくら？](/blog/claude-code-pricing/) にまとめました。料金は変わることがあるので、契約する前に [Claude の料金ページ](https://claude.com/pricing) で最新の金額を確かめてください。
 
 ### パソコンの条件
 
