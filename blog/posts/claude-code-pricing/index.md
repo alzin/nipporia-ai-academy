@@ -7,6 +7,8 @@ factChecked: 2026-12-21
 category: claude-code-basics
 keyword: claude code 料金
 tags: [Claude Code, 料金, Pro, Max, Ultra]
+image: cover.webp
+imageAlt: 「Claude Code の料金はいくら？ Pro・Max・Ultra の違いと選び方」という記事タイトルと、高さの違う3つのコインの山とノートパソコンを描いたイラスト
 author: editorial
 draft: false
 summary:

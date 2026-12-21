@@ -13,7 +13,7 @@ RUN npm run build
 FROM node:24-alpine AS blog
 WORKDIR /blog
 COPY blog/package.json blog/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --omit=dev --no-audit --no-fund
 COPY blog/ ./
 COPY landing/claude-code/index.html /landing/claude-code/index.html
 RUN npm run build
