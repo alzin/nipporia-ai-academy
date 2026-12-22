@@ -48,13 +48,19 @@ export const COURSES = [
     url: '/classroom/course/1796005166937-z4oe23nt',
     description: 'Claude Code に頼みながら、Flutter でスマホアプリ「やることメモ」を作ります。コードを書くのは Claude Code。あなたは、やりたいことを伝えて、変わったところを読んで、動かして確かめます。',
   },
+  {
+    name: 'Claude Code で動画を作る',
+    lessons: 18,
+    url: '/classroom/course/1797950000000-aivideo1',
+    description: '動画の編集をしたことがない人のための講座です。Claude Code に動画用のスキルを入れて、お店や仕事のお知らせ動画を文章で頼んで作ります。ナレーション、音楽、字幕、縦型のショートまで、実際の画面を見ながら進めます。',
+  },
 ];
 
 export const AUTHORS = {
   editorial: {
     name: 'Nipporia AI Academy 編集部',
     role: 'Claude Code 講座の制作チーム',
-    bio: 'Claude Code の動画講座（4講座・全56回）を作っているチームです。記事に書いた手順や数字は、公式ドキュメントと照らし合わせてから公開しています。',
+    bio: 'Claude Code の動画講座（5講座・全74回）を作っているチームです。記事に書いた手順や数字は、公式ドキュメントと照らし合わせてから公開しています。',
     url: '/claude-code/',
   },
 };

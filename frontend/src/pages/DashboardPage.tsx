@@ -50,6 +50,7 @@ const GuestDashboard: React.FC = () => {
         enrollments={[]}
         progressData={[]}
         onCourseClick={(course) => navigate(`/classroom/course/${course.id}`)}
+        onCourseResume={(course) => navigate(`/classroom/course/${course.id}/learn`)}
         isMobile={isMobile}
       />
     </Container>

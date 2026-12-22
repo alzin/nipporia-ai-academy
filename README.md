@@ -1,6 +1,6 @@
 # Nipporia AI Academy
 
-Japanese video courses for AI tools, with a member community. Live at https://academy.nipporia.com. Courses: 「Claude Code 入門」 (20 short lessons), 「Claude Code を自分仕様にする」 (8 lessons) and 「コードを書かずに、自分のサイトを作って公開する」 (11 lessons).
+Japanese video courses for AI tools, with a member community. Live at https://academy.nipporia.com. Courses: 「Claude Code 入門」 (20 short lessons), 「Claude Code を自分仕様にする」 (8 lessons), 「コードを書かずに、自分のサイトを作って公開する」 (11 lessons), 「Claude Code と作る、はじめてのスマホアプリ」 (17 lessons) and 「Claude Code で動画を作る」 (18 lessons).
 
 - `frontend/` — React (CRA) + MUI + Redux Toolkit, all UI in Japanese
 - `backend/` — Express + TypeORM + PostgreSQL (Neon), S3 for media, Stripe for subscriptions
@@ -61,7 +61,22 @@ This stops copied links and the browser's download button. It can't stop someone
 
 `npm run seed:claude-code -- <folder>` uploads the lesson videos and creates the courses: 「Claude Code 入門」 (`<folder>/lesson-NN/out/video.mp4`, 20 lessons), 「Claude Code を自分仕様にする」 (`<folder>/c2-NN/out/video.mp4`, 8 lessons) 「コードを書かずに、自分のサイトを作って公開する」 (`<folder>/c3-NN/out/video.mp4`, 11 lessons) and 「Claude Code と作る、はじめてのスマホアプリ」 (`<folder>/c4-NN/out/video.mp4`, 17 lessons). Courses that already exist are not created again; the script only sets their lessons' `isFree` flags to match its `freeLessons` lists (and stops without changes if the lesson count or titles don't match). Needs `ADMIN_EMAIL` and `ADMIN_PASSWORD`; `SEED_API_URL` picks the server (default `http://localhost:5000/api`). Run `npm run video:hls` afterwards.
 
-Free lessons (about 30% of each course, spread out so visitors see a bit of everything; the final review lessons stay for members): 入門 1, 4, 10, 12, 15, 18 · 自分仕様 1, 2, 7 · サイト 1, 2, 6, 9 · スマホアプリ 1, 4, 9, 13, 16. The course cards show the count (「うちN本は無料」) and the lesson list marks them 無料.
+Free lessons (about 30% of each course, spread out so visitors see a bit of everything; the final review lessons stay for members): 入門 1, 4, 10, 12, 15, 18 · 自分仕様 1, 2, 7 · サイト 1, 2, 6, 9 · スマホアプリ 1, 4, 9, 13, 16 · 動画 1, 4, 7, 13, 16. The course cards show the count (「N回分は無料」) and the lesson list marks them 無料.
+
+## Course pages
+
+`/classroom/course/:courseId` is the course page: level, length, cover, この講座でできるようになること, この講座について, こんな人に向いています, レッスン一覧 and a details card. The player is at `/classroom/course/:courseId/learn/:lessonId?`; without a lesson id it opens the next unfinished one.
+
+The page text lives in `backend/src/scripts/courseContent.data.ts` and is stored in `courses.overview`. Each lesson has a `thumbnailUrl` (1280×720) and `durationSeconds`. A course without `overview` still works: the page shows its description and lesson list only.
+
+To publish text, thumbnails and lengths, or to create a course that isn't in the database yet, run in `backend` (needs ffprobe):
+
+1. `npm run migration:run`
+2. `npm run courses:publish -- <videos folder> <images folder> --dry`, then again without `--dry`. Images are `<images folder>/<slug>/lesson-NN.webp`, plus `cover.webp` for a new course. A new course stays hidden.
+3. `npm run video:hls`
+4. `npm run courses:publish -- --activate` makes new courses visible.
+
+The script writes to the database in `DATABASE_URL` and the bucket directly. It stops if a course doesn't have the expected number of lessons.
 
 ## Course cover images
 

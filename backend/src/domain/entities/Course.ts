@@ -1,3 +1,14 @@
+export interface CourseOverview {
+  level: string;
+  outcomes: string[];
+  about: string[];
+  topics: string[];
+  audience: string[];
+  requirements: string[];
+  hasCaptions: boolean;
+  contentUpdatedOn: string;
+}
+
 export interface ICourse {
   id: string;
   title: string;
@@ -7,6 +18,7 @@ export interface ICourse {
   freeLessonCount: number;
   order: number;
   coverImageUrl?: string | null;
+  overview?: CourseOverview | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -22,6 +34,7 @@ export class Course implements ICourse {
     public order: number,
     public createdAt: Date,
     public updatedAt: Date,
-    public coverImageUrl: string | null = null
+    public coverImageUrl: string | null = null,
+    public overview: CourseOverview | null = null
   ) { }
 }

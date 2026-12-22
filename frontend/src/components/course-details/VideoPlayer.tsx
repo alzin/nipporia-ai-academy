@@ -4,13 +4,14 @@ import Hls from "hls.js";
 import api from "../../services/api";
 import { isYouTubeUrl, toYouTubeEmbedUrl } from "../../utils/youtub";
 
-type Props =
+type Props = { poster?: string } & (
   | { lessonId: string; url?: undefined }
-  | { url: string; lessonId?: undefined };
+  | { url: string; lessonId?: undefined }
+);
 
 const MAX_RELOADS = 3;
 
-export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
+export const VideoPlayer: React.FC<Props> = ({ url, lessonId, poster }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -138,6 +139,7 @@ export const VideoPlayer: React.FC<Props> = ({ url, lessonId }) => {
             aria-label="レッスン動画"
             controls
             playsInline
+            poster={poster}
             controlsList="nodownload noremoteplayback"
             disablePictureInPicture
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}

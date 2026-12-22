@@ -7,7 +7,7 @@ import { AppDispatch, RootState } from "../store/store";
 import { Course, Lesson, Enrollment, CourseProgress } from "../types/course-details.types";
 
 export const useCourseDetails = () => {
-  const { courseId } = useParams();
+  const { courseId, lessonId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
@@ -16,7 +16,7 @@ export const useCourseDetails = () => {
   const [courseProgress, setCourseProgress] = useState<CourseProgress[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [rawLessons, setRawLessons] = useState<Lesson[]>([]);
-  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(lessonId ?? null);
 
   const [loading, setLoading] = useState(true);
   const [lessonLoading, setLessonLoading] = useState(false);
@@ -69,6 +69,10 @@ export const useCourseDetails = () => {
   const lessons = useMemo(() => {
     return [...rawLessons].sort((a, b) => a.order - b.order);
   }, [rawLessons]);
+
+  useEffect(() => {
+    if (lessonId) setSelectedLessonId(lessonId);
+  }, [lessonId]);
 
   const selectedLesson = useMemo(() => {
     return lessons.find((l) => l.id === selectedLessonId) || null;
@@ -159,7 +163,8 @@ export const useCourseDetails = () => {
   }, [courseId, rawLessons]);
 
   useEffect(() => {
-    if (lessons.length > 0 && !selectedLessonId) {
+    const known = lessons.some((l) => l.id === selectedLessonId);
+    if (lessons.length > 0 && !known) {
       const next = lessons.find((l) => !l.isCompleted && !l.isLocked);
       const first = lessons.find((l) => l.order === 1);
       const target = next || first;
@@ -186,7 +191,10 @@ export const useCourseDetails = () => {
     selectedCourse,
     lessons,
     selectedLesson,
-    setSelectedLesson: (l: Lesson) => setSelectedLessonId(l.id),
+    setSelectedLesson: (l: Lesson) => {
+      setSelectedLessonId(l.id);
+      navigate(`/classroom/course/${courseId}/learn/${l.id}`, { replace: true });
+    },
     enrollments,
     courseProgress,
     loading,

@@ -107,7 +107,7 @@ function ctaBox(slug, position) {
   return `<section class="cta-box" aria-labelledby="cta-${position}">
   <p class="cta-eyebrow">Nipporia AI Academy</p>
   <h2 id="cta-${position}" class="cta-title">Claude Code を、動画で見ながら覚える</h2>
-  <p>1本1〜2分の短い動画で、画面を見ながら同じ操作をたどれます。いまは4講座・全56回。どの講座も約3割の回は、登録しなくても無料で見られます。</p>
+  <p>1本1〜2分ほどの短い動画で、画面を見ながら同じ操作をたどれます。いまは5講座・全74回。どの講座も約3割の回は、登録しなくても無料で見られます。</p>
   <ul class="cta-courses">${free}</ul>
   <p class="cta-actions"><a class="btn" href="${LINKS.freeLessons}" data-cta="blog_${slug}_${position}_free">無料の動画を見る<span class="go"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></a><a class="btn line" href="${LINKS.register}" data-cta="blog_${slug}_${position}_register">無料で登録</a></p>
 </section>`;

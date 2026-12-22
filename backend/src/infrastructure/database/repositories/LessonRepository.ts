@@ -62,7 +62,9 @@ export class LessonRepository implements ILessonRepository {
       entity.isFree ?? false,
       entity.passingScore ?? undefined,
       entity.createdAt,
-      entity.updatedAt
+      entity.updatedAt,
+      entity.thumbnailUrl ?? null,
+      entity.durationSeconds ?? null
     );
   }
 
@@ -88,6 +90,8 @@ export class LessonRepository implements ILessonRepository {
     entity.requiresReflection = lesson.requiresReflection;
     entity.isFree = !!lesson.isFree;
     entity.passingScore = lesson.passingScore || null;
+    entity.thumbnailUrl = lesson.thumbnailUrl ?? null;
+    entity.durationSeconds = lesson.durationSeconds ?? null;
     return entity;
   }
 }

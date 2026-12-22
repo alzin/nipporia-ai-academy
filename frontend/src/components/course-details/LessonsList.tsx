@@ -4,6 +4,7 @@ import { CheckCircle, LockOutlined } from "@mui/icons-material";
 import { useSelector } from "react-redux";
 import { colors } from "../../theme/theme";
 import { selectIsMember } from "../../store/slices/authSlice";
+import { formatLessonLength } from "../../utils/duration";
 
 interface LessonsListProps {
   lessonLoading: boolean;
@@ -131,19 +132,35 @@ export const LessonsList: React.FC<LessonsListProps> = ({
                   </Stack>
                 ) : (
                   <>
-                    <Typography
-                      variant="body2"
-                      fontWeight={700}
-                      sx={{
-                        minWidth: "3.6em",
-                        flexShrink: 0,
-                        color: colors.accentHover,
-                        fontVariantNumeric: "tabular-nums",
-                      }}
-                    >
-                      {lessonNumber(lesson.order)}
-                    </Typography>
+                    {lesson.thumbnailUrl && (
+                      <Box
+                        component="img"
+                        src={lesson.thumbnailUrl}
+                        alt=""
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        sx={{
+                          width: 92,
+                          height: "auto",
+                          aspectRatio: "16 / 9",
+                          objectFit: "cover",
+                          flexShrink: 0,
+                          borderRadius: "6px",
+                          border: `1px solid ${colors.line}`,
+                        }}
+                      />
+                    )}
                     <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                      <Typography
+                        variant="caption"
+                        component="p"
+                        fontWeight={700}
+                        sx={{ color: colors.accentHover, lineHeight: 1.5, fontVariantNumeric: "tabular-nums" }}
+                      >
+                        {lessonNumber(lesson.order)}
+                      </Typography>
                       <Typography
                         variant="body2"
                         fontWeight={isSelected ? 700 : 500}
@@ -170,7 +187,7 @@ export const LessonsList: React.FC<LessonsListProps> = ({
                           </Box>
                         )}
                         <Typography variant="caption" color="text.secondary" component="p">
-                          {[typeLabel, status].filter(Boolean).join("・")}
+                          {[[typeLabel, formatLessonLength(lesson.durationSeconds)].filter(Boolean).join(" "), status].filter(Boolean).join("・")}
                         </Typography>
                       </Stack>
                     </Box>
