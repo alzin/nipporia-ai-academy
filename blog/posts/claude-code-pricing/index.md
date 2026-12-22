@@ -204,4 +204,4 @@ Claude Code の中で `/usage` を実行すると、`Estimated cost` という�
 - 使った分だけ払いたいなら、Claude Console の API で使えます。
 - `ANTHROPIC_API_KEY` が設定されていると、API の料金で請求されることがあります。`/status` で確かめましょう。
 
-プランを決めたら、次はインストールです。[Claude Code の始め方](/blog/claude-code-getting-started/) で、インストールから最初のお願いまでを順番に説明しています。
+プランを決めたら、次はインストールです。[Claude Code の始め方](/blog/claude-code-getting-started/) で、インストールから最初のお願いまでを順番に説明しています。もう入れてある人は、[Claude Code の使い方](/blog/claude-code-how-to-use/) で毎日の頼み方と変更の確かめ方を見てください。

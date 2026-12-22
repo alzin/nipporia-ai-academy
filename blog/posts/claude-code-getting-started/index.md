@@ -275,4 +275,4 @@ Remove-Item -Path "$env:USERPROFILE\.local\share\claude" -Recurse -Force
 - ターミナルなら、公式のコマンドを1行貼り付けるだけで入ります。確かめるのは `claude --version`、困ったら `claude doctor`。
 - 最初は質問から。慣れたら小さな変更を頼んで、変更の中身を確かめてから受け入れましょう。
 
-次は、頼み方や結果の確かめ方を身につけると、Claude Code をぐっと安心して使えるようになります。[Claude Code 入門の講座](/claude-code/) では、そのあたりを短い動画で順番に見られます。
+次は、頼み方や結果の確かめ方を身につけると、Claude Code をぐっと安心して使えるようになります。続きは [Claude Code の使い方](/blog/claude-code-how-to-use/) にまとめました。[Claude Code 入門の講座](/claude-code/) では、そのあたりを短い動画で順番に見られます。

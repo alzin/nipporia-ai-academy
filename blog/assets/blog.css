@@ -95,7 +95,8 @@ a:hover{text-decoration-thickness:2px}
 .prose strong{color:var(--ink);background:linear-gradient(transparent 62%,var(--yellow-soft) 62%)}
 .prose blockquote{margin:1.4em 0;padding:4px 0 4px 18px;border-left:4px solid var(--line);color:var(--muted)}
 .prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
-.prose :not(pre)>code{padding:.12em .4em;border-radius:6px;background:var(--mist);border:1px solid var(--line);font-family:var(--mono);font-size:.88em;color:var(--ink);word-break:break-all}
+.prose :not(pre)>code{padding:.12em .4em;border-radius:6px;background:var(--mist);border:1px solid var(--line);font-family:var(--mono);font-size:.88em;color:var(--ink);word-break:normal;overflow-wrap:anywhere}
+.prose td>code:only-child{white-space:nowrap}
 .prose kbd{display:inline-block;padding:0 .45em;border:1px solid #C9CEDB;border-bottom-width:2px;border-radius:6px;background:#fff;font-family:var(--mono);font-size:.85em;line-height:1.6}
 figure{margin:1.6em 0}
 figure img{border-radius:var(--r);border:1px solid var(--line);margin:0 auto}
@@ -109,6 +110,7 @@ figcaption{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
 .copy.done{border-color:#2E7D4F;color:#2E7D4F}
 .code pre{margin:0;padding:14px 16px;overflow-x:auto;background:transparent!important;font-family:var(--mono);font-size:14px;line-height:1.7;tab-size:2}
 .code pre code{font-family:inherit}
+.code-text pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .code-term{background:var(--term-bg);border-color:var(--term-bg)}
 .code-term .code-head{background:#262B40;border-color:#30364D;color:#C7CBDA}
 .code-term .copy{background:#30364D;border-color:#454C66;color:#E8EAF2}
