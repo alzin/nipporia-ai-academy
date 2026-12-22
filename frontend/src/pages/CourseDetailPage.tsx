@@ -9,6 +9,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { ArrowBack } from "@mui/icons-material";
+import { useParams } from "react-router-dom";
 
 import { getCourseColors, getLessonIcon } from "../utils/course-details";
 import { useCourseDetails } from "../hooks/useCourseDetails";
@@ -20,6 +21,7 @@ import { LessonPrevNext } from "../components/course-details/LessonPrevNext";
 
 export const CourseDetailPage: React.FC = () => {
   const theme = useTheme();
+  const { courseId } = useParams();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -88,8 +90,8 @@ export const CourseDetailPage: React.FC = () => {
       <Box sx={{ p: 2, borderBottom: "1px solid", borderColor: "divider" }}>
         <Button
           startIcon={<ArrowBack />}
-          onClick={() => navigate("/classroom")}
-          aria-label="講座一覧へ戻る"
+          onClick={() => navigate(`/classroom/course/${courseId}`)}
+          aria-label="講座の紹介へ戻る"
           color="inherit"
           sx={{
             ...(sidebarCollapsed && {
@@ -99,7 +101,7 @@ export const CourseDetailPage: React.FC = () => {
             }),
           }}
         >
-          {!sidebarCollapsed && "講座一覧へ戻る"}
+          {!sidebarCollapsed && "講座の紹介へ戻る"}
         </Button>
       </Box>
       <LessonSidebar

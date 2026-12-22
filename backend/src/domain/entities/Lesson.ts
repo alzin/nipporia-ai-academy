@@ -19,6 +19,8 @@ export interface ILesson {
   requiresReflection: boolean;
   isFree: boolean;
   passingScore?: number;
+  thumbnailUrl?: string | null;
+  durationSeconds?: number | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -39,7 +41,9 @@ export class Lesson implements ILesson {
     public isFree: boolean,
     public passingScore: number | undefined,
     public createdAt: Date,
-    public updatedAt: Date
+    public updatedAt: Date,
+    public thumbnailUrl: string | null = null,
+    public durationSeconds: number | null = null
   ) {}
 
   isFirstLesson(): boolean {

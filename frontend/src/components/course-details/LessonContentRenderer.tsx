@@ -58,10 +58,10 @@ export const LessonContentRenderer: React.FC<Props> = ({
     return (
       <>
         {selectedLesson.lessonType === "VIDEO" && selectedLesson.hasProtectedVideo ? (
-          <VideoPlayer lessonId={selectedLesson.id} />
+          <VideoPlayer lessonId={selectedLesson.id} poster={selectedLesson.thumbnailUrl || undefined} />
         ) : selectedLesson.contentUrl ? (
           selectedLesson.lessonType === "VIDEO" ? (
-            <VideoPlayer url={selectedLesson.contentUrl} />
+            <VideoPlayer url={selectedLesson.contentUrl} poster={selectedLesson.thumbnailUrl || undefined} />
           ) : selectedLesson.contentUrl ? (
             <SimplePDFViewer
               url={selectedLesson.contentUrl}

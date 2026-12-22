@@ -4,6 +4,13 @@ import { CourseEntity } from '../entities/Course.entity';
 import { ICourseRepository } from '../../../domain/repositories/ICourseRepository';
 import { Course } from '../../../domain/entities/Course';
 
+interface LessonCountRow {
+  courseId: string;
+  order: number;
+  isFree: boolean;
+  durationSeconds: number | null;
+}
+
 export class CourseRepository implements ICourseRepository {
   private repository: Repository<CourseEntity>;
 
@@ -31,18 +38,18 @@ export class CourseRepository implements ICourseRepository {
     return entities.map(e => this.toDomain(e));
   }
 
-  async findAllWithLessonCounts(isActive?: boolean): Promise<(Course & { lessonCount: number; freeLessonTotal: number })[]> {
+  async findAllWithLessonCounts(isActive?: boolean): Promise<(Course & { lessonCount: number; freeLessonTotal: number; totalDurationSeconds: number })[]> {
     const where: any = {};
     if (isActive !== undefined) where.isActive = isActive;
 
     const [entities, lessonRows] = await Promise.all([
       this.repository.find({ where, order: { order: 'ASC' } }),
       this.repository.manager.query(
-        `SELECT "courseId", "order", "isFree" FROM "lessons"`
-      ) as Promise<{ courseId: string; order: number; isFree: boolean }[]>,
+        `SELECT "courseId", "order", "isFree", "durationSeconds" FROM "lessons"`
+      ) as Promise<LessonCountRow[]>,
     ]);
 
-    const lessonsByCourse = new Map<string, { order: number; isFree: boolean }[]>();
+    const lessonsByCourse = new Map<string, LessonCountRow[]>();
     for (const row of lessonRows) {
       const list = lessonsByCourse.get(row.courseId) || [];
       list.push(row);
@@ -54,7 +61,8 @@ export class CourseRepository implements ICourseRepository {
       return {
         ...this.toDomain(e),
         lessonCount: lessons.length,
-        freeLessonTotal: lessons.filter((l) => l.isFree || l.order <= (e.freeLessonCount || 0)).length
+        freeLessonTotal: lessons.filter((l) => l.isFree || l.order <= (e.freeLessonCount || 0)).length,
+        totalDurationSeconds: lessons.reduce((sum, l) => sum + (l.durationSeconds || 0), 0)
       };
     });
   }
@@ -99,7 +107,8 @@ export class CourseRepository implements ICourseRepository {
       entity.order,
       entity.createdAt,
       entity.updatedAt,
-      entity.coverImageUrl ?? null
+      entity.coverImageUrl ?? null,
+      entity.overview ?? null
     );
   }
 
@@ -113,6 +122,7 @@ export class CourseRepository implements ICourseRepository {
     entity.freeLessonCount = course.freeLessonCount;
     entity.order = course.order;
     entity.coverImageUrl = course.coverImageUrl ?? null;
+    entity.overview = course.overview ?? null;
     entity.createdAt = course.createdAt;
     entity.updatedAt = course.updatedAt;
     return entity;

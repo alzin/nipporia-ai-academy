@@ -1,5 +1,6 @@
 import { Entity, PrimaryColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
 import { LessonEntity } from './Lesson.entity';
+import { CourseOverview } from '../../../domain/entities/Course';
 
 @Entity('courses')
 export class CourseEntity {
@@ -26,6 +27,9 @@ export class CourseEntity {
 
   @Column({ type: 'varchar', nullable: true })
   coverImageUrl!: string | null;
+
+  @Column({ type: 'jsonb', nullable: true })
+  overview!: CourseOverview | null;
 
   @OneToMany(() => LessonEntity, lesson => lesson.course)
   lessons!: LessonEntity[];

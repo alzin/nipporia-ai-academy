@@ -67,6 +67,7 @@ export const ClassroomPage: React.FC = () => {
         enrollments={(data?.progress ?? []).map((p) => p.courseId)}
         progressData={data?.progress ?? []}
         onCourseClick={(course) => navigate(`/classroom/course/${course.id}`)}
+        onCourseResume={(course) => navigate(`/classroom/course/${course.id}/learn`)}
         isMobile={isMobile}
         showProgressPlaceholder={isAuthenticated}
       />

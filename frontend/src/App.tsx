@@ -36,6 +36,7 @@ import { SubscriptionPage } from './pages/SubscriptionPage';
 import { Layout } from './components/layout/Layout';
 import { ProtectedRoute, GuestAllowedRoute } from './components/common/ProtectedRoute';
 import { CourseDetailPage } from './pages/CourseDetailPage';
+import { CourseOverviewPage } from './pages/CourseOverviewPage';
 import { AdminCourseDetailPage } from './pages/admin/AdminCourseDetailPage';
 import { AdminVideoPage } from './pages/admin/AdminVideoPage';
 import { SubscriptionSuccessPage } from './pages/SubscriptionSuccessPage';
@@ -126,6 +127,16 @@ function AppContent() {
 
         <Route
           path="/classroom/course/:courseId"
+          element={
+            <GuestAllowedRoute>
+              <Layout>
+                <CourseOverviewPage />
+              </Layout>
+            </GuestAllowedRoute>
+          }
+        />
+        <Route
+          path="/classroom/course/:courseId/learn/:lessonId?"
           element={
             <GuestAllowedRoute>
               <Layout>

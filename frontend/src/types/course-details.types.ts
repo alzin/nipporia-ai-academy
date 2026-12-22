@@ -1,3 +1,5 @@
+import { CourseOverview } from "./course.types";
+
 export interface Course {
   id: string;
   title: string;
@@ -6,6 +8,7 @@ export interface Course {
   coverImageUrl?: string | null;
   isActive: boolean;
   freeLessonCount?: number;
+  overview?: CourseOverview | null;
 }
 
 export type LessonType = "VIDEO" | "PDF" | "QUIZ" | "SLIDES";
@@ -26,6 +29,8 @@ export interface Lesson {
   completedAt?: string;
   isFree?: boolean;
   isLocked?: boolean;
+  thumbnailUrl?: string | null;
+  durationSeconds?: number | null;
 }
 
 export interface Enrollment {

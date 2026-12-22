@@ -18,6 +18,8 @@ export interface LockedLessonView {
     lessonType: string;
     isFree: boolean;
     isLocked: true;
+    thumbnailUrl?: string | null;
+    durationSeconds?: number | null;
     isCompleted: boolean;
     completedAt?: Date;
 }
@@ -38,6 +40,8 @@ export interface UnlockedLessonView {
     resources: string[];
     requiresReflection: boolean;
     passingScore?: number;
+    thumbnailUrl?: string | null;
+    durationSeconds?: number | null;
     isCompleted: boolean;
     completedAt?: Date;
 }
@@ -80,6 +84,8 @@ export function toLessonView(
             isLocked: true,
             isCompleted,
             completedAt,
+            thumbnailUrl: lesson.thumbnailUrl,
+            durationSeconds: lesson.durationSeconds,
         };
     }
 
@@ -101,6 +107,8 @@ export function toLessonView(
         passingScore: lesson.passingScore,
         isCompleted,
         completedAt,
+        thumbnailUrl: lesson.thumbnailUrl,
+        durationSeconds: lesson.durationSeconds,
     };
 }
 

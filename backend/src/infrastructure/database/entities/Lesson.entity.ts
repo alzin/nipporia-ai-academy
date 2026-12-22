@@ -54,6 +54,12 @@ export class LessonEntity {
   @Column({ type: 'int', nullable: true })
   passingScore!: number | null;
 
+  @Column({ type: 'varchar', nullable: true })
+  thumbnailUrl!: string | null;
+
+  @Column({ type: 'int', nullable: true })
+  durationSeconds!: number | null;
+
   @CreateDateColumn()
   createdAt!: Date;
 

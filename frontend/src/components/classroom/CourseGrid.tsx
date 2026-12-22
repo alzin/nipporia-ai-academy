@@ -11,6 +11,7 @@ interface CourseGridProps {
   enrollments: string[];
   progressData: CourseProgress[];
   onCourseClick: (course: Course) => void;
+  onCourseResume: (course: Course) => void;
   isMobile: boolean;
   showProgressPlaceholder?: boolean;
 }
@@ -82,6 +83,7 @@ export const CourseGrid = ({
   enrollments,
   progressData,
   onCourseClick,
+  onCourseResume,
   isMobile,
   showProgressPlaceholder,
 }: CourseGridProps) => {
@@ -139,6 +141,7 @@ export const CourseGrid = ({
               lessonCount={progress.totalLessons || course.lessonCount || 0}
               completedCount={progress.completedLessons}
               onClick={() => onCourseClick(course)}
+              onResume={() => onCourseResume(course)}
             />
           </Grid>
         );

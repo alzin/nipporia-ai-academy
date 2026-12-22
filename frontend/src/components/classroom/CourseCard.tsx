@@ -1,18 +1,22 @@
 import React, { memo } from "react";
-import { Box, Card, CardContent, Typography, LinearProgress, Stack, Button } from "@mui/material";
+import { Box, Card, CardContent, Typography, LinearProgress, Link as MuiLink, Stack, Button } from "@mui/material";
+import { Link } from "react-router-dom";
 import { CheckCircle, PlayCircleOutline } from "@mui/icons-material";
 import { CourseCardProps } from "../../types/course.types";
 import { colors } from "../../theme/theme";
 import { CourseCover } from "../common/CourseCover";
+import { formatTotalLength } from "../../utils/duration";
 
 export const CourseCard = memo(
-  ({ course, onClick, isEnrolled, progress = 0, lessonCount = 0, completedCount = 0 }: CourseCardProps) => {
+  ({ course, onClick, onResume, isEnrolled, progress = 0, lessonCount = 0, completedCount = 0 }: CourseCardProps) => {
     const isCompleted = progress === 100;
     const freeCount = course.freeLessonTotal ?? course.freeLessonCount ?? 0;
 
     const meta = [
-      lessonCount > 0 ? `全${lessonCount}本のレッスン` : null,
-      freeCount > 0 ? `うち${freeCount}本は無料` : null,
+      course.overview?.level ?? null,
+      lessonCount > 0 ? `全${lessonCount}回` : null,
+      course.totalDurationSeconds ? formatTotalLength(course.totalDurationSeconds) : null,
+      freeCount > 0 ? `${freeCount}回分は無料` : null,
     ].filter(Boolean);
 
     return (
@@ -40,7 +44,15 @@ export const CourseCard = memo(
           }}
         >
           <Typography variant="h5" component="h2" sx={{ mb: 1, overflowWrap: "anywhere" }}>
-            {course.title}
+            <MuiLink
+              component={Link}
+              to={`/classroom/course/${course.id}`}
+              color="inherit"
+              underline="none"
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
+            >
+              {course.title}
+            </MuiLink>
           </Typography>
 
           {meta.length > 0 && (
@@ -94,9 +106,14 @@ export const CourseCard = memo(
               fullWidth
               variant={isEnrolled && isCompleted ? "outlined" : "contained"}
               color="primary"
-              startIcon={<PlayCircleOutline />}
+              startIcon={isEnrolled ? <PlayCircleOutline /> : undefined}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (isEnrolled) onResume();
+                else onClick();
+              }}
             >
-              {isEnrolled ? (isCompleted ? "もう一度見る" : "続きから見る") : "講座を見る"}
+              {isEnrolled ? (isCompleted ? "もう一度見る" : "続きから見る") : "講座の内容を見る"}
             </Button>
           </Box>
         </CardContent>
