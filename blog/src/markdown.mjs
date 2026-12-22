@@ -119,7 +119,7 @@ export function createRenderer({ postDir, slug, highlighter, errors }) {
           : `<pre class="shiki"><code>${escapeHtml(text)}</code></pre>`;
         const label = title || LANG_LABELS[l] || l.toUpperCase();
         const isTerm = l === 'bash' || l === 'powershell' || l === 'bat';
-        return `<div class="code${isTerm ? ' code-term' : ''}"><div class="code-head"><span class="code-title">${escapeHtml(label)}</span><button class="copy" type="button" data-copy>コピー</button></div>${html}</div>\n`;
+        return `<div class="code${isTerm ? ' code-term' : ''}${l === 'text' ? ' code-text' : ''}"><div class="code-head"><span class="code-title">${escapeHtml(label)}</span><button class="copy" type="button" data-copy>コピー</button></div>${html}</div>\n`;
       },
       paragraph({ tokens }) {
         const meaningful = tokens.filter((t) => !(t.type === 'text' && !t.text.trim()));

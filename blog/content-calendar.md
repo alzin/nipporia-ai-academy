@@ -6,7 +6,7 @@ Volumes are average monthly Google searches in Japan (Google Ads Keyword Planner
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | claude-code-getting-started | claude code 始め方 (6,600, +122%) | claude code インストール 5,400 / claude code 入門 1,000 / claude code 初心者 720 | claude-code-basics | Install to first request, desktop app and terminal, Windows and Mac | published 2026-12-20 |
 | 2 | claude-code-pricing | claude code 料金 (33,100, +311%) | claude 料金 18,100 / claude code pro 2,900 / claude code max 1,600 | claude-code-basics | Which plan to pick, what each includes, from the official pricing and support pages only | published 2026-12-21 |
-| 3 | claude-code-how-to-use | claude code 使い方 (22,200, +403%) | クロードコード 使い方 2,900 / claude code できること 3,600 | claude-code-basics | Daily workflow: ask, review the diff, accept, plan first, resume sessions | todo |
+| 3 | claude-code-how-to-use | claude code 使い方 (22,200, +403%) | クロードコード 使い方 2,900 / claude code できること 3,600 | claude-code-basics | Daily workflow: ask, review the diff, accept, plan first, resume sessions | published 2026-12-23 |
 | 4 | claude-code-free | claude code 無料 (4,400, +177%) | claude 無料 5,400 | claude-code-basics | Honest answer: not on the free plan; what you can try for free (official free courses, our free lessons) | todo |
 | 5 | claude-md | claude md (3,600) | claude code 自分仕様 | claude-code-features | What CLAUDE.md is, where it lives, a template, common mistakes | todo |
 | 6 | claude-code-windows | claude code windows (2,900) | claude code インストール windows | claude-code-basics | Native vs WSL, Git for Windows, PowerShell errors | todo |
