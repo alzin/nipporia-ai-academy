@@ -10,6 +10,7 @@ import { errorHandler } from './middleware/errorHandler';
 import { signS3UrlsInResponse, stripS3SignaturesInRequest } from './middleware/s3Urls.middleware';
 
 import authRouter from './routes/auth.routes';
+import certificateRouter from './routes/certificate.routes';
 import courseRouter from './routes/course.routes';
 import communityRouter from './routes/community.routes';
 import adminRouter from './routes/admin.routes';
@@ -91,6 +92,7 @@ export class Server {
     this.app.use('/api/auth', authRouter(this.dependencies.controllers.auth));
     this.app.use('/api/profile', profileRouter(this.dependencies.controllers.profile));
     this.app.use('/api/courses', courseRouter(this.dependencies.controllers.course));
+    this.app.use('/api/certificates', certificateRouter(this.dependencies.controllers.certificate));
     this.app.use('/api/community', communityRouter(this.dependencies.controllers.community));
     this.app.use('/api/payment', paymentRouter(this.dependencies.controllers.payment));
     this.app.use('/api/admin', adminRouter(this.dependencies.controllers.admin));

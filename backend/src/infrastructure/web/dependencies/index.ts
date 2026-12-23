@@ -1,6 +1,7 @@
 import { AnnouncementLikeRepository } from "../../database/repositories/AnnouncementLikeRepository";
 import { AnnouncementRepository } from "../../database/repositories/AnnouncementRepository";
 import { CommentRepository } from "../../database/repositories/CommentRepository";
+import { CertificateRepository } from "../../database/repositories/CertificateRepository";
 import { CourseRepository } from "../../database/repositories/CourseRepository";
 import { EnrollmentRepository } from "../../database/repositories/EnrollmentRepository";
 import { FeedbackLikeRepository } from "../../database/repositories/FeedbackLikeRepository";
@@ -99,6 +100,8 @@ import { GetRepliesUseCase as CommunityGetRepliesUseCase } from "../../../applic
 import { GetCommentCountUseCase as CommunityGetCommentCountUseCase } from "../../../application/use-cases/community/GetCommentCountUseCase";
 import { CreateCommentForAllUseCase } from "../../../application/use-cases/community/CreateCommentForAllUseCase";
 
+import { GetCertificatesUseCase } from "../../../application/use-cases/certificate/GetCertificatesUseCase";
+import { IssueCertificateUseCase } from "../../../application/use-cases/certificate/IssueCertificateUseCase";
 import { EnrollInCourseUseCase } from "../../../application/use-cases/course/EnrollInCourseUseCase";
 import { GetAllCoursesUseCase } from "../../../application/use-cases/course/GetAllCoursesUseCase";
 import { GetCourseByIdUseCase } from "../../../application/use-cases/course/GetCourseByIdUseCase";
@@ -154,6 +157,7 @@ import { AnnouncementController } from "../controllers/announcement.controller";
 import { AuthController } from "../controllers/auth.controller";
 import { CommentController } from "../controllers/comment.controller";
 import { CommunityController } from "../controllers/community.controller";
+import { CertificateController } from "../controllers/certificate.controller";
 import { CourseController } from "../controllers/course.controller";
 import { DashboardController } from "../controllers/dashboard.controller";
 import { FeedbackController } from "../controllers/feedback.controller";
@@ -167,6 +171,7 @@ export interface DependencyContainer {
         announcementLike: AnnouncementLikeRepository;
         announcement: AnnouncementRepository;
         comment: CommentRepository;
+        certificate: CertificateRepository;
         course: CourseRepository;
         enrollment: EnrollmentRepository;
         feedbackLike: FeedbackLikeRepository;
@@ -269,6 +274,8 @@ export interface DependencyContainer {
         communityGetCommentCount: CommunityGetCommentCountUseCase;
         createCommentForAll: CreateCommentForAllUseCase;
 
+        issueCertificate: IssueCertificateUseCase;
+        getCertificates: GetCertificatesUseCase;
         enrollInCourse: EnrollInCourseUseCase;
         getAllCourses: GetAllCoursesUseCase;
         getCourseById: GetCourseByIdUseCase;
@@ -323,6 +330,7 @@ export interface DependencyContainer {
         auth: AuthController;
         comment: CommentController;
         community: CommunityController;
+        certificate: CertificateController;
         course: CourseController;
         dashboard: DashboardController;
         feedback: FeedbackController;
@@ -345,6 +353,7 @@ export const setupDependencies = (): DependencyContainer => {
         announcementLike: new AnnouncementLikeRepository(),
         announcement: new AnnouncementRepository(),
         comment: new CommentRepository(),
+        certificate: new CertificateRepository(),
         course: new CourseRepository(),
         enrollment: new EnrollmentRepository(),
         feedbackLike: new FeedbackLikeRepository(),
@@ -652,6 +661,15 @@ export const setupDependencies = (): DependencyContainer => {
             repositories.comment,
         ),
 
+        issueCertificate: new IssueCertificateUseCase(
+            repositories.certificate,
+            repositories.course,
+            repositories.lesson,
+            repositories.progress
+        ),
+        getCertificates: new GetCertificatesUseCase(
+            repositories.certificate
+        ),
         enrollInCourse: new EnrollInCourseUseCase(
             repositories.course,
             repositories.enrollment,
@@ -898,6 +916,11 @@ export const setupDependencies = (): DependencyContainer => {
             useCases.communityDeleteComment,
             useCases.communityGetReplies,
             useCases.communityGetCommentCount
+        ),
+
+        certificate: new CertificateController(
+            useCases.issueCertificate,
+            useCases.getCertificates
         ),
 
         course: new CourseController(

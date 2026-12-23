@@ -11,6 +11,7 @@ import { CourseCover } from "../components/common/CourseCover";
 import { CheckList, CourseSection, DotList } from "../components/course-overview/CourseSection";
 import { CourseOutline } from "../components/course-overview/CourseOutline";
 import { CourseFactsCard } from "../components/course-overview/CourseFactsCard";
+import { CertificatePanel } from "../components/certificate/CertificatePanel";
 
 const SITE_TITLE = "Nipporia AI Academy";
 
@@ -185,6 +186,12 @@ export const CourseOverviewPage: React.FC = () => {
       </Box>
 
       <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
+        {isAuthenticated && allDone && (
+          <Box sx={{ mb: { xs: 3, md: 4 } }}>
+            <CertificatePanel courseId={course.id} />
+          </Box>
+        )}
+
         <Box
           sx={{
             display: "grid",

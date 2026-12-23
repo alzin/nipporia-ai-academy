@@ -17,6 +17,7 @@ import { AppDispatch, RootState } from "../store/store";
 import { setUserProfile } from "../store/slices/authSlice";
 import { profileService } from "../services/profileService";
 import { MemberAvatar } from "../components/common/MemberAvatar";
+import { CertificateList } from "../components/certificate/CertificateList";
 
 const SOURCE_MAX_BYTES = 20 * 1024 * 1024;
 const OUTPUT_SIZE = 512;
@@ -232,6 +233,8 @@ export const ProfilePage: React.FC = () => {
           </Button>
         </Stack>
       </Paper>
+
+      <CertificateList />
 
       <Snackbar
         open={Boolean(saved)}
