@@ -4,6 +4,23 @@ import { brandFontFamily, colors } from "../../theme/theme";
 
 export const LANDING_PATH = "/claude-code";
 
+export const BrandMark = ({ size = 36 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <rect width="64" height="64" rx="14" fill={colors.navy} />
+    <path
+      d="M16.5 49V15.5M16.5 30.5a15.5 15.5 0 0 1 31 0V49"
+      fill="none"
+      stroke="#fff"
+      strokeWidth="8"
+      strokeLinecap="round"
+    />
+    <path
+      d="M27.2 32.1v13.8a1.6 1.6 0 0 0 2.4 1.4l10.9-6.9a1.6 1.6 0 0 0 0-2.8l-10.9-6.9a1.6 1.6 0 0 0-2.4 1.4z"
+      fill={colors.yellow}
+    />
+  </svg>
+);
+
 interface IBrandLogoProps {
   to?: string;
   compact?: boolean;
@@ -12,35 +29,7 @@ interface IBrandLogoProps {
 export const BrandLogo = ({ to, compact = false }: IBrandLogoProps) => {
   const content = (
     <>
-      <Box
-        component="span"
-        aria-hidden="true"
-        sx={{
-          display: "grid",
-          placeItems: "center",
-          width: 34,
-          height: 34,
-          borderRadius: "10px",
-          bgcolor: colors.navy,
-          color: colors.yellow,
-          flexShrink: 0,
-        }}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
-          <path d="M22 10v6" />
-          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
-        </svg>
-      </Box>
+      <BrandMark size={36} />
       <Box component="span" sx={{ whiteSpace: "nowrap" }}>
         Nipporia
         <Box

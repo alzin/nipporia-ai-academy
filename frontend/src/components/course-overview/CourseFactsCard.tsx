@@ -7,6 +7,7 @@ import {
   LockOpenOutlined,
   OndemandVideoOutlined,
   SignalCellularAlt,
+  WorkspacePremiumOutlined,
 } from "@mui/icons-material";
 import { colors } from "../../theme/theme";
 
@@ -49,6 +50,7 @@ export const CourseFactsCard: React.FC<CourseFactsCardProps> = ({
     { icon: <OndemandVideoOutlined />, label: "動画", value: `${lessonCount}本` },
     freeCount > 0 && { icon: <LockOpenOutlined />, label: "無料で見られる回", value: `${freeCount}回` },
     hasCaptions && { icon: <ClosedCaptionOutlined />, label: "字幕", value: "全回あり" },
+    { icon: <WorkspacePremiumOutlined />, label: "修了証", value: "全回の修了で発行" },
     updated && { icon: <EventOutlined />, label: "更新日", value: updated },
   ].filter(Boolean) as { icon: React.ReactElement; label: string; value: string }[];
 

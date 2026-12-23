@@ -39,7 +39,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <meta name="twitter:title" content="${e(title)}">
 <meta name="twitter:description" content="${e(description)}">
 <meta name="twitter:image" content="${e(ogImage)}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -52,9 +54,9 @@ ${ICONS}
 <a class="skip" href="#main">本文へ移動</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="${LINKS.landing}"><span class="mark"><svg class="i" aria-hidden="true"><use href="#i-graduation-cap"/></svg></span><span>Nipporia<span class="sub"> AI Academy</span></span></a>
+    <a class="brand" href="${LINKS.landing}"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1A2659"/><path d="M16.5 49V15.5M16.5 30.5a15.5 15.5 0 0 1 31 0V49" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M27.2 32.1v13.8a1.6 1.6 0 0 0 2.4 1.4l10.9-6.9a1.6 1.6 0 0 0 0-2.8l-10.9-6.9a1.6 1.6 0 0 0-2.4 1.4z" fill="#FFD43B"/></svg><span>Nipporia<span class="sub"> AI Academy</span></span></a>
     <nav class="gnav" aria-label="サイト">
-      <a href="${LINKS.landing}">講座</a><a href="/blog/">ブログ</a>
+      <a href="${LINKS.landing}">講座</a><a href="/blog/">ブログ</a><a href="${LINKS.landing}#contact">お問い合わせ</a>
     </nav>
     <div class="top-actions">
       <a class="login" href="${LINKS.login}">ログイン</a>
@@ -73,7 +75,7 @@ ${body}
       <a href="${LINKS.tokushoho}">特定商取引法に基づく表記</a>
       <a href="${LINKS.terms}">利用規約</a>
       <a href="${LINKS.privacy}">プライバシーポリシー</a>
-      <a href="mailto:${SITE.email}">お問い合わせ</a>
+      <a href="${LINKS.landing}#contact">お問い合わせ</a>
     </nav>
     <p>運営：Nipporia（ニッポリア）</p>
     <p>Claude および Claude Code は Anthropic の商標です。本サイトは Anthropic が提供・承認するものではありません。</p>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import {
+  Alert,
   Box,
   Container,
   Paper,
@@ -9,7 +10,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { ArrowBack } from "@mui/icons-material";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import { getCourseColors, getLessonIcon } from "../utils/course-details";
 import { useCourseDetails } from "../hooks/useCourseDetails";
@@ -49,6 +50,8 @@ export const CourseDetailPage: React.FC = () => {
   const currentIndex = selectedLesson ? lessons.findIndex((l) => l.id === selectedLesson.id) : -1;
   const prevLesson = currentIndex > 0 ? lessons[currentIndex - 1] : undefined;
   const nextLesson = currentIndex >= 0 ? lessons[currentIndex + 1] : undefined;
+
+  const allDone = isAuthenticated && lessons.length > 0 && lessons.every((l) => l.isCompleted);
 
   const mainRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -177,6 +180,31 @@ export const CourseDetailPage: React.FC = () => {
               totalLessons={lessons.length}
               onOpenDrawer={() => setDrawerOpen(true)}
             />
+          )}
+
+          {allDone && (
+            <Alert
+              severity="success"
+              sx={{
+                mb: 2,
+                alignItems: "center",
+                flexWrap: { xs: "wrap", sm: "nowrap" },
+                "& .MuiAlert-message": { flex: "1 1 0", minWidth: 0 },
+                "& .MuiAlert-action": {
+                  flexBasis: { xs: "100%", sm: "auto" },
+                  justifyContent: { xs: "flex-end", sm: "flex-start" },
+                  p: 0,
+                  m: 0,
+                },
+              }}
+              action={
+                <Button component={Link} to={`/classroom/course/${courseId}`} color="inherit" sx={{ flexShrink: 0 }}>
+                  修了証へ
+                </Button>
+              }
+            >
+              すべてのレッスンを修了しました。講座のページで修了証を受け取れます。
+            </Alert>
           )}
 
           <LessonView
