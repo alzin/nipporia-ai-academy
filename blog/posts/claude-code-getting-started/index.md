@@ -59,7 +59,7 @@ Claude Code を使うには、次のどれかが必要です。
 | Amazon Bedrock・Google Cloud・Microsoft Foundry | 会社がこれらのクラウド経由で Claude を使っている場合 |
 
 :::warning 無料プランでは使えません
-公式ドキュメントには「無料の claude.ai プランには Claude Code アクセスは含まれていません」と書かれています。Claude のアプリにログインできても、無料プランのままでは Claude Code は使えないので気をつけてください。
+公式ドキュメントには「無料の claude.ai プランには Claude Code アクセスは含まれていません」と書かれています。Claude のアプリにログインできても、無料プランのままでは Claude Code は使えないので気をつけてください。無料で試せる条件は、[Claude Code は無料で使える？](/blog/claude-code-free/) にまとめています。
 :::
 
 プランごとの料金や違いは、[Claude Code の料金はいくら？](/blog/claude-code-pricing/) にまとめました。料金は変わることがあるので、契約する前に [Claude の料金ページ](https://claude.com/pricing) で最新の金額を確かめてください。

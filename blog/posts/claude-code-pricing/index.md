@@ -73,7 +73,7 @@ Claude Code を使う方法は、大きく分けて2つあります。毎月決�
 | Claude Console（API） | 使ったトークンの分だけ | 使える |
 
 :::warning 無料プランでは使えません
-公式ドキュメントには「無料の claude.ai プランには Claude Code アクセスは含まれていません」とあります。Claude のアプリにログインできても、Free プランのままでは Claude Code は使えません。
+公式ドキュメントには「無料の claude.ai プランには Claude Code アクセスは含まれていません」とあります。Claude のアプリにログインできても、Free プランのままでは Claude Code は使えません。無料で試せる条件は、[Claude Code は無料で使える？](/blog/claude-code-free/) にまとめています。
 :::
 
 公式の料金ページの金額は米ドルで、税は含まれていません。また、料金とプランは Anthropic の判断で変わることがあると書かれています。契約する前に、[Claude の料金ページ](https://claude.com/pricing) で最新の金額を確かめてください。
