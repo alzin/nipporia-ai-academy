@@ -182,7 +182,7 @@ Claude Code は使えなくても、Claude の無料プランでできること�
 | 教材 | 内容 |
 | --- | --- |
 | [Claude Code の公式ドキュメント](https://code.claude.com/docs/ja/overview) | 日本語で読める。インストールから各機能の説明まで |
-| [Claude Code 101](https://academy.claude.com/courses/claude-code-101)（Claude Academy） | 英語。Anthropic の無料の自習コース。インストールから CLAUDE.md やスキルまで |
+| [Claude Code 101](https://academy.claude.com/courses/claude-code-101)（Claude Academy） | 英語。Anthropic の無料の自習コース。インストールから [CLAUDE.md](/blog/claude-md/) やスキルまで |
 | [Claude Code 入門](/claude-code/)（Nipporia AI Academy） | 日本語。当サイトの動画講座で、全20回のうち6回が無料 |
 
 手を動かして練習する段階になったら、Claude Code を使えるアカウントが必要です。
