@@ -83,7 +83,7 @@ Claude Code（クロードコード）を入れてはみたものの、入力欄
 
 使い方の基本は、**言葉で頼む、変更を確かめる、違うところを直してもらう**、の繰り返しです。この記事では、毎日の作業でこの順番に出てくる操作を、ターミナルとデスクトップアプリの両方で説明します。内容は2026年12月23日に Anthropic の公式ドキュメントで確かめました。
 
-インストールがまだなら、先に [Claude Code の始め方](/blog/claude-code-getting-started/) を見てください。
+インストールがまだなら、先に [Claude Code の始め方](/blog/claude-code-getting-started/) を見てください。Windows で入らないときは、[Claude Code を Windows で使う](/blog/claude-code-windows/) にエラーごとの直し方があります。
 
 ## 毎日の流れは「頼む・確かめる・直す・区切る」 {#daily-flow}
 

@@ -136,7 +136,7 @@ CMD の場合はこちらです。
 curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-管理者として実行する必要はありません。
+管理者として実行する必要はありません。WSL との選び方や、Windows で出るエラーごとの直し方は、[Claude Code を Windows で使う](/blog/claude-code-windows/)にまとめました。
 
 :::tip コマンドを間違えたときのエラー
 `The token '&&' is not a valid statement separator` と出たら、CMD 用のコマンドを PowerShell で実行しています。`'irm' is not recognized as an internal or external command` と出たら、その逆です。もう片方のコマンドを試してください。
