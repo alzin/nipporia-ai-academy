@@ -227,7 +227,7 @@ CLAUDE.md は1つのファイルにつき200行以下が目安です。すべて
 | スキル | 長い手順 | 呼び出したとき、または Claude が必要と判断したとき |
 | フックの設定 | 必ず実行したいこと | 決めたタイミングで自動で動く |
 
-ルールのファイルは `.claude/rules/`、スキルは `.claude/skills/` に置きます。ルールのファイルの先頭に `paths` を書くと、読まれる場面を絞れます。次の例なら、`src/api/` の TypeScript ファイルを扱うときだけです。
+ルールのファイルは `.claude/rules/`、スキルは `.claude/skills/` に置きます。スキルの作り方は、[Claude Code Skills の記事](/blog/claude-code-skills/)にまとめました。ルールのファイルの先頭に `paths` を書くと、読まれる場面を絞れます。次の例なら、`src/api/` の TypeScript ファイルを扱うときだけです。
 
 ```markdown title=".claude/rules/api.md"
 ---
