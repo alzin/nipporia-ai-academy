@@ -10,7 +10,7 @@ Volumes are average monthly Google searches in Japan (Google Ads Keyword Planner
 | 4 | claude-code-free | claude code 無料 (4,400, +177%) | claude 無料 5,400 | claude-code-basics | Honest answer: not on the free plan; what you can try for free (official free courses, our free lessons) | published 2026-12-25 |
 | 5 | claude-md | claude md (3,600) | claude code 自分仕様 | claude-code-features | What CLAUDE.md is, where it lives, a template, common mistakes | published 2026-12-28 |
 | 6 | claude-code-windows | claude code windows (2,900) | claude code インストール windows | claude-code-basics | Native vs WSL, Git for Windows, PowerShell errors | published 2026-12-30 |
-| 7 | claude-code-skills | claude code skills (8,100) | claude code スキル 590 | claude-code-features | Make your first skill, step by step | todo |
+| 7 | claude-code-skills | claude code skills (8,100) | claude code スキル 590 | claude-code-features | Make your first skill, step by step | published 2027-01-01 |
 | 8 | claude-code-vscode | claude code vscode (4,400) | claude code cursor 1,000 | claude-code-features | Install and use the VS Code extension | todo |
 | 9 | claude-code-safety | claude code セキュリティ (720, +191%) | 権限モード / claude code 制限 480 | claude-code-features | Permission modes, what to allow, protecting data. Matches the course's promise | todo |
 | 10 | mcp-explained | mcp とは (18,100, +174%) | mcp サーバー 14,800 / claude code mcp 1,600 / mcp サーバー 作り方 880 | ai-agents | MCP for non-engineers, then connecting one to Claude Code | todo |
