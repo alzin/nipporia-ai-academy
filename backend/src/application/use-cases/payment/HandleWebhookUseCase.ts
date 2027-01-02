@@ -2,6 +2,7 @@ import { HandleSubscriptionWebhookUseCase } from '../subscription/HandleSubscrip
 import { SubscriptionRepository } from '../../../infrastructure/database/repositories/SubscriptionRepository';
 import { UserRepository } from '../../../infrastructure/database/repositories/UserRepository';
 import { PaymentService } from '../../../infrastructure/services/PaymentService';
+import { belongsToAnotherApp } from '../../../domain/services/stripeEventOwner';
 
 export interface HandleWebhookRequest {
     rawBody: any;
@@ -19,6 +20,7 @@ export class HandleWebhookUseCase {
         const { rawBody, signature } = request;
 
         const event = this.paymentService.constructWebhookEvent(rawBody, signature);
+        if (belongsToAnotherApp(event)) return;
         console.log(`📍 Webhook received: ${event.type}`);
 
         const subscriptionWebhookHandler = new HandleSubscriptionWebhookUseCase(
